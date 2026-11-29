@@ -257,6 +257,7 @@ Object.assign(A,{wbuy(d){
   const pl=mkPlayer(p.role,p.ovr,p.age,c.id,p.n,false);
   try{NATF[p.n]=p.nat}catch(e){}pl.nat=p.nat;
   G.fin.caixa=+(G.fin.caixa-p.fee).toFixed(2);c.squad.push(pl.id);pl.mor=75;
+  if(p.pot)pl.pot=Math.max(pl.ovr,p.pot);try{if(typeof wsqRemove==='function')wsqRemove(p.club,p.n)}catch(e){}   /* v144: sai do elenco do clube de lá */
   W.mk.l.splice(+d.i,1);wLog(`${p.n} (${p.club}) → ${c.sig} (você)`,p.fee);
   paperLine(`${c.name} contrata ${p.n}, do ${p.club}`,`Negócio de R$ ${p.fee.toFixed(1)} mi.`);
   try{autoPick(c)}catch(e){}

@@ -150,7 +150,7 @@ hookAround('vComp','vc104',function(next,__a){
       const hist=(W.scr&&W.scr[k]||[]).slice().reverse().slice(0,5);
       if(hist.length)add+=`<div class="card"><div class="k">Artilheiros de temporadas anteriores</div>${hist.map(x=>`<div class="res"><span>T${x.s}</span><b>${esc(x.t[0].n)} (${x.t[0].g})</b></div>`).join('')}</div>`;
     }else{
-      const all=[];for(const L of WLD)for(const x of scorers(L.k,3))all.push(Object.assign({f:L.f},x));all.sort((a,b)=>b.g-a.g||b.o-a.o);
+      const all=[];for(const L of WLD)if(L.k!=='SEL'&&L.k!=='SEU')for(const x of scorers(L.k,3))all.push(Object.assign({f:L.f},x));all.sort((a,b)=>b.g-a.g||b.o-a.o);
       if(all.length)add+=`<div class="card"><div class="k">⚽ Artilheiros do mundo · T${G.season}</div>${all.slice(0,10).map((x,i)=>`<div class="res"><span>${i+1}. ${esc(x.n)} ${x.f}<br><small>${esc(x.club)}</small></span><b>${x.g}</b></div>`).join('')}</div>`;
     }
     if(!add)return h;const i=h.lastIndexOf('</div>');return i<0?h:h.slice(0,i)+add+h.slice(i);

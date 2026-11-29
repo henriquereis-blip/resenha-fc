@@ -257,6 +257,7 @@ function xMarket37(n,when){
     try{autoPick(c)}catch(e){}
     out++;G.aix=(G.aix||0)+1;
     wLog(`${p.name} (${c.sig}) → ${by.c.n} (${by.k})`,fee);
+    try{if(typeof wsqAdd==='function')wsqAdd(by.c,by.k,p)}catch(e){}   /* v144: o jogador passa a existir no elenco do clube de fora */
     if((p.ovr>=76||fee>=18)&&heads<3){heads++;paperLine(`${p.name} deixa o ${c.name} e vai para o ${by.c.n}`,`Negócio de R$ ${fee.toFixed(1)} mi fecha a saída para ${WLD.find(x=>x.k===by.k).n}.`)}
   }
   /* 2) chegadas: estrangeiros reforçam clubes brasileiros */
@@ -270,17 +271,19 @@ function xMarket37(n,when){
     const same=bs.filter(x=>x.pos===pos).sort((a,b2)=>b2.ovr-a.ovr);
     const base=same.length?same[Math.min(same.length-1,pos==='GK'?0:2)].ovr:b.rep-8;
     const ovr=clamp(Math.round(base+ri(2,6)),44,b.rep+8);
-    const nat=wNatPick();const role=wRole(b,pos);
-    const nm=wName(nat);
-    const p=mkPlayer(role,ovr,ri(22,31),b.id,nm,false);
+    const role=wRole(b,pos);let nat,nm,p,src=null;
+    /* v144: o estrangeiro sai de um elenco real do mundo (ext105); sem candidato, cai no jogador gerado de antes */
+    try{src=typeof wsqTake==='function'?wsqTake(role,ovr):null}catch(e){src=null}
+    if(src){nat=src.p[5];nm=src.p[0];p=mkPlayer(role,src.p[3],src.p[2],b.id,nm,!!src.p[8]);p.pot=Math.max(p.ovr,src.p[4])}
+    else{nat=wNatPick();nm=wName(nat);p=mkPlayer(role,ovr,ri(22,31),b.id,nm,false)}
     const fee=+(valueOf(p)*rnd(.7,1)).toFixed(1);
-    if(fee>b.caixa*.6){delete G.players[p.id];continue}
+    if(fee>b.caixa*.6){delete G.players[p.id];if(src){try{G.wd.sq[src.c.id].push(src.p)}catch(e){}}continue}
     b.caixa=+(b.caixa-fee).toFixed(1);b.squad.push(p.id);
     try{NATF[nm]=nat}catch(e){}p.nat=nat;
     if(b.squad.length>30){const extra=b.squad.map(P).filter(Boolean).sort((a,b2)=>a.ovr-b2.ovr)[0];if(extra&&extra.id!==p.id){b.squad=b.squad.filter(i=>i!==extra.id);extra.club=-1;G.free.push(extra.id)}}
     try{autoPick(b)}catch(e){}
     inn++;
-    if(p.ovr>=74)wLog(`${nm} (${nat}) → ${b.name}`,fee);
+    if(p.ovr>=74)wLog(`${nm} (${src?src.c.n:nat}) → ${b.name}`,fee);
   }
   /* 3) propostas de fora para o seu elenco, por e-mail */
   try{
@@ -309,6 +312,7 @@ Object.assign(MACT,{
     wLog(`${pl.name} (${c.sig}) → ${p.cn} (${p.ck})`,p.fee);
     if(typeof fanSale100==='function')fanSale100(pl,c,top.includes(p.pid));   // v139: ídolo/xodó pesa pelo carinho da torcida (ext100)
     paperLine(`${pl.name} deixa o ${c.name} e vai para o ${p.cn}`,`Negócio de R$ ${p.fee.toFixed(1)} mi.`);
+    try{if(typeof wsqAddByName==='function')wsqAddByName(p.ck,p.cn,pl)}catch(e){}   /* v144 */
     delete G.players[p.pid];G.offers=G.offers.filter(o=>o.pid!==p.pid);
     try{autoPick(c)}catch(e){}
     return {ok:true,t:'Venda fechada: '+mi(p.fee)};
