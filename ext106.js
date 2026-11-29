@@ -114,10 +114,10 @@ hookAround('vComp','vc106',function(next,__a){
       const cl=W.lg[k].cl.slice().sort((a,b)=>b.r-a.r);
       add+=`<div class="card"><div class="k">🧢 Técnicos da liga</div>${cl.map(c=>c.co?`<div class="res"><span>${esc(c.n)}<br><small>${esc(c.co.n)} · ${esc(nn(c.co.nat))} · ${c.co.a} anos · desde T${c.co.s}${c.co.t?' · '+c.co.t+' título(s)':''}</small></span><b>${c.co.q}</b></div>`:'').join('')}</div>`;
       const cx=(W.cx||[]).filter(x=>x.k===k).slice(0,8);
-      if(cx.length)add+=`<div class="card"><div class="k">🔄 Trocas de técnico na liga</div>${cx.map(x=>`<div class="res"><span>${esc(x.club)}: ${esc(x.old)} → ${esc(x.nw)}<br><small>${esc(x.why)} · T${x.s} r${x.r}</small></span></div>`).join('')}</div>`;
+      if(cx.length)add+=`<div class="card"><div class="k">🔄 Trocas de técnico na liga</div>${cx.map(x=>`<div class="res"><span>${esc(x.club)}: ${esc(x.old)} → ${esc(x.nw)}<br><small>${esc(x.why)} · T${x.s} · ${x.r>=30?'fim da temporada':'rodada '+x.r}</small></span></div>`).join('')}</div>`;
     }else if(!k){
       const cx=(W.cx||[]).slice(0,12);
-      if(cx.length)add+=`<div class="card"><div class="k">🔄 Dança das cadeiras no mundo</div>${cx.map(x=>`<div class="res"><span>${esc(x.club)}: ${esc(x.old)} → ${esc(x.nw)}${x.nn&&x.nn!==x.k?' <small>('+esc(nn(x.nn))+')</small>':''}<br><small>${esc(x.why)} · T${x.s} r${x.r}</small></span></div>`).join('')}</div>`;
+      if(cx.length)add+=`<div class="card"><div class="k">🔄 Dança das cadeiras no mundo</div>${cx.map(x=>`<div class="res"><span>${esc(x.club)}: ${esc(x.old)} → ${esc(x.nw)}${x.nn&&x.nn!==x.k?' <small>('+esc(nn(x.nn))+')</small>':''}<br><small>${esc(x.why)} · T${x.s} · ${x.r>=30?'fim da temporada':'rodada '+x.r}</small></span></div>`).join('')}</div>`;
       const all=[];for(const kk in W.lg){if(NT[kk])continue;for(const c of W.lg[kk].cl)if(c.co)all.push([c,kk])}all.sort((a,b)=>(b[0].co.q+(b[0].co.t||0)*2)-(a[0].co.q+(a[0].co.t||0)*2));
       add+=`<div class="card"><div class="k">🏅 Melhores técnicos do mundo</div>${all.slice(0,10).map(([c],i)=>`<div class="res"><span>${i+1}. ${esc(c.co.n)} <small>${esc(nn(c.co.nat))} · ${esc(c.n)}${c.co.t?' · '+c.co.t+' título(s)':''}</small></span><b>${c.co.q}</b></div>`).join('')}</div>`;
     }

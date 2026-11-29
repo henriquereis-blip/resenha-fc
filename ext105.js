@@ -108,7 +108,7 @@ hookAround('vComp','vc105',function(next,__a){
   try{const W=wd();const k=S.wc;let tx=(W.tx||[]);
     if(k&&W.lg[k])tx=tx.filter(x=>x.fk===k||x.tk===k);
     if(!tx.length)return h;
-    const card=`<div class="card"><div class="k">💸 Transferências ${k&&W.lg[k]?'da liga':'do mundo'} (últimas)</div>${tx.slice(0,15).map(x=>`<div class="res"><span>${esc(x.n)} <small>${x.o} · ${x.a}a</small><br><small>${esc(x.f)} → ${esc(x.t)} · T${x.s} r${x.r}</small></span><b>${x.fee?mi(x.fee):'—'}</b></div>`).join('')}</div>`;
+    const card=`<div class="card"><div class="k">💸 Transferências ${k&&W.lg[k]?'da liga':'do mundo'} (últimas)</div>${tx.slice(0,15).map(x=>`<div class="res"><span>${esc(x.n)} <small>${x.o} · ${x.a}a</small><br><small>${esc(x.f)} → ${esc(x.t)} · T${x.s} · ${x.r?'rodada '+x.r:'janela de verão'}</small></span><b>${x.fee?mi(x.fee):'—'}</b></div>`).join('')}</div>`;
     const i=h.lastIndexOf('</div>');return i<0?h:h.slice(0,i)+card+h.slice(i);
   }catch(e){return h}
 });
