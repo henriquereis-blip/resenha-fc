@@ -7094,6 +7094,7 @@ function xMarket37(n,when){
     try{autoPick(c)}catch(e){}
     out++;G.aix=(G.aix||0)+1;
     wLog(`${p.name} (${c.sig}) → ${by.c.n} (${by.k})`,fee);
+    try{if(typeof wsqAdd==='function')wsqAdd(by.c,by.k,p)}catch(e){}   /* v144: o jogador passa a existir no elenco do clube de fora */
     if((p.ovr>=76||fee>=18)&&heads<3){heads++;paperLine(`${p.name} deixa o ${c.name} e vai para o ${by.c.n}`,`Negócio de R$ ${fee.toFixed(1)} mi fecha a saída para ${WLD.find(x=>x.k===by.k).n}.`)}
   }
   /* 2) chegadas: estrangeiros reforçam clubes brasileiros */
@@ -7107,17 +7108,19 @@ function xMarket37(n,when){
     const same=bs.filter(x=>x.pos===pos).sort((a,b2)=>b2.ovr-a.ovr);
     const base=same.length?same[Math.min(same.length-1,pos==='GK'?0:2)].ovr:b.rep-8;
     const ovr=clamp(Math.round(base+ri(2,6)),44,b.rep+8);
-    const nat=wNatPick();const role=wRole(b,pos);
-    const nm=wName(nat);
-    const p=mkPlayer(role,ovr,ri(22,31),b.id,nm,false);
+    const role=wRole(b,pos);let nat,nm,p,src=null;
+    /* v144: o estrangeiro sai de um elenco real do mundo (ext105); sem candidato, cai no jogador gerado de antes */
+    try{src=typeof wsqTake==='function'?wsqTake(role,ovr):null}catch(e){src=null}
+    if(src){nat=src.p[5];nm=src.p[0];p=mkPlayer(role,src.p[3],src.p[2],b.id,nm,!!src.p[8]);p.pot=Math.max(p.ovr,src.p[4])}
+    else{nat=wNatPick();nm=wName(nat);p=mkPlayer(role,ovr,ri(22,31),b.id,nm,false)}
     const fee=+(valueOf(p)*rnd(.7,1)).toFixed(1);
-    if(fee>b.caixa*.6){delete G.players[p.id];continue}
+    if(fee>b.caixa*.6){delete G.players[p.id];if(src){try{G.wd.sq[src.c.id].push(src.p)}catch(e){}}continue}
     b.caixa=+(b.caixa-fee).toFixed(1);b.squad.push(p.id);
     try{NATF[nm]=nat}catch(e){}p.nat=nat;
     if(b.squad.length>30){const extra=b.squad.map(P).filter(Boolean).sort((a,b2)=>a.ovr-b2.ovr)[0];if(extra&&extra.id!==p.id){b.squad=b.squad.filter(i=>i!==extra.id);extra.club=-1;G.free.push(extra.id)}}
     try{autoPick(b)}catch(e){}
     inn++;
-    if(p.ovr>=74)wLog(`${nm} (${nat}) → ${b.name}`,fee);
+    if(p.ovr>=74)wLog(`${nm} (${src?src.c.n:nat}) → ${b.name}`,fee);
   }
   /* 3) propostas de fora para o seu elenco, por e-mail */
   try{
@@ -7146,6 +7149,7 @@ Object.assign(MACT,{
     wLog(`${pl.name} (${c.sig}) → ${p.cn} (${p.ck})`,p.fee);
     if(typeof fanSale100==='function')fanSale100(pl,c,top.includes(p.pid));   // v139: ídolo/xodó pesa pelo carinho da torcida (ext100)
     paperLine(`${pl.name} deixa o ${c.name} e vai para o ${p.cn}`,`Negócio de R$ ${p.fee.toFixed(1)} mi.`);
+    try{if(typeof wsqAddByName==='function')wsqAddByName(p.ck,p.cn,pl)}catch(e){}   /* v144 */
     delete G.players[p.pid];G.offers=G.offers.filter(o=>o.pid!==p.pid);
     try{autoPick(c)}catch(e){}
     return {ok:true,t:'Venda fechada: '+mi(p.fee)};
@@ -7445,6 +7449,7 @@ Object.assign(A,{wbuy(d){
   const pl=mkPlayer(p.role,p.ovr,p.age,c.id,p.n,false);
   try{NATF[p.n]=p.nat}catch(e){}pl.nat=p.nat;
   G.fin.caixa=+(G.fin.caixa-p.fee).toFixed(2);c.squad.push(pl.id);pl.mor=75;
+  if(p.pot)pl.pot=Math.max(pl.ovr,p.pot);try{if(typeof wsqRemove==='function')wsqRemove(p.club,p.n)}catch(e){}   /* v144: sai do elenco do clube de lá */
   W.mk.l.splice(+d.i,1);wLog(`${p.n} (${p.club}) → ${c.sig} (você)`,p.fee);
   paperLine(`${c.name} contrata ${p.n}, do ${p.club}`,`Negócio de R$ ${p.fee.toFixed(1)} mi.`);
   try{autoPick(c)}catch(e){}
@@ -12150,13 +12155,255 @@ hookAround('vComp','vc104',function(next,__a){
       const hist=(W.scr&&W.scr[k]||[]).slice().reverse().slice(0,5);
       if(hist.length)add+=`<div class="card"><div class="k">Artilheiros de temporadas anteriores</div>${hist.map(x=>`<div class="res"><span>T${x.s}</span><b>${esc(x.t[0].n)} (${x.t[0].g})</b></div>`).join('')}</div>`;
     }else{
-      const all=[];for(const L of WLD)for(const x of scorers(L.k,3))all.push(Object.assign({f:L.f},x));all.sort((a,b)=>b.g-a.g||b.o-a.o);
+      const all=[];for(const L of WLD)if(L.k!=='SEL'&&L.k!=='SEU')for(const x of scorers(L.k,3))all.push(Object.assign({f:L.f},x));all.sort((a,b)=>b.g-a.g||b.o-a.o);
       if(all.length)add+=`<div class="card"><div class="k">⚽ Artilheiros do mundo · T${G.season}</div>${all.slice(0,10).map((x,i)=>`<div class="res"><span>${i+1}. ${esc(x.n)} ${x.f}<br><small>${esc(x.club)}</small></span><b>${x.g}</b></div>`).join('')}</div>`;
     }
     if(!add)return h;const i=h.lastIndexOf('</div>');return i<0?h:h.slice(0,i)+add+h.slice(i);
   }catch(e){console.error('vc104 '+e.message);return h}
 });
 Object.assign(A,{wsq(d){S.wq=S.wq===+d.id?null:+d.id;S.ctab='mundo';render()}});
+})();
+/* ext105 (v144): MUNDO VIVO, parte 2 — transferências entre os clubes de todas as ligas (e com o Brasil).
+   · Janelas: verão (virada de temporada, depois da evolução dos jogadores) e inverno (rodada 19). Os clubes do mundo compram
+     onde o time é mais fraco (titular de uma função muito abaixo da média do elenco), com dinheiro próprio (W.cash: receita da liga
+     por força + vendas). Vender titular só para clube maior; reserva sai mais fácil. Preferência por jogador do mesmo país.
+   · Brasil: quem sai do Brasil (xMarket37) entra no elenco do clube comprador no mundo; os estrangeiros que chegam ao Brasil
+     saem de um elenco real do mundo (quando existe um que sirva).
+   · Usuário: o mercado mundial (Mercado > Mundo) passa a listar jogadores dos elencos do mundo; ao contratar, o jogador sai do clube de lá.
+     Venda do usuário para fora (proposta por e-mail) põe o jogador no elenco do comprador.
+   · Força do clube (r) se ajusta ao elenco depois de cada janela. Registro: G.wd.tx (últimas 300), manchetes nas grandes. */
+(function(){
+const N=0,R=1,AGE=2,OVR=3,POT=4,NAT=5,GOL=6,AST=7,REAL=8;
+const START={G:1,Z:2,L:2,V:1,M:2,P:2,A:1},NEED={G:3,Z:5,L:4,V:3,M:4,P:3,A:3},MAXSQ=30;
+const RLET={GOL:'G',ZAG:'Z',LAT:'L',VOL:'V',MEI:'M',PNT:'P',ATA:'A'},LETR={G:'GOL',Z:'ZAG',L:'LAT',V:'VOL',M:'MEI',P:'PNT',A:'ATA'};
+const val=p=>{try{return Math.max(.1,valueOf({ovr:p[OVR],age:p[AGE],pot:p[POT]}))}catch(e){return Math.max(.1,Math.pow(Math.max(0,p[OVR]-55),2)/20)}};
+const inc=(c,k)=>Math.max(4,(15+(c.r-62)*5.5)*(LFAC[k]||.8));   /* receita anual de referência (mesma conta da TV do clube completo) */
+const NT={SEL:1,SEU:1};   /* seleções não entram no mercado */
+function allClubs(W){const a=[];for(const k in W.lg){if(NT[k]||(W.nat&&W.nat.k===k&&G.abroad))continue;for(const c of W.lg[k].cl)if(W.sq[c.id])a.push({c,k})}return a}
+function weakest(sq,r){const l=sq.filter(p=>p[R]===r).map(p=>p[OVR]).sort((a,b)=>b-a);return l.length>=START[r]?l[START[r]-1]:0}
+function need(sq){
+  const L=wsqTop14(sq);let best=null,bv=-99;
+  for(const r in START){const cnt=sq.filter(p=>p[R]===r).length;const v=(L-weakest(sq,r))+(cnt<NEED[r]?6:0)+Math.random()*3;if(v>bv){bv=v;best=r}}
+  return {r:best,cur:weakest(sq,best),L};
+}
+function isStarter(sq,i){const p=sq[i],r=p[R];const l=sq.map((x,j)=>[x,j]).filter(x=>x[0][R]===r).sort((a,b)=>b[0][OVR]-a[0][OVR]).slice(0,START[r]);return l.some(x=>x[1]===i)}
+function logTx(W,t){W.tx=W.tx||[];W.tx.unshift(t);if(W.tx.length>300)W.tx.length=300}
+function window105(kind){
+  const W=wd();if(!W.sq)return 0;W.cash=W.cash||{};
+  const AC=allClubs(W);
+  /* dinheiro da janela */
+  for(const {c,k} of AC){const base=inc(c,k);W.cash[c.id]=+((W.cash[c.id]||base*0.3)*(kind==='verao'?0.6:1)+base*(kind==='verao'?0.45:0.12)).toFixed(1)}
+  /* oferta: índice por função */
+  const byR={},byKR={};for(const x of AC){const sq=W.sq[x.c.id];sq.forEach((p,i)=>{const e={x,p};(byR[p[R]]=byR[p[R]]||[]).push(e);const kk=x.k+p[R];(byKR[kk]=byKR[kk]||[]).push(e)})}
+  const pBuy=kind==='verao'?0.85:0.3,rounds=kind==='verao'?2:1;let made=0,heads=0;
+  for(let rr=0;rr<rounds;rr++)for(const b of shuffle(AC.slice())){
+    if(Math.random()>pBuy)continue;
+    const bsq=W.sq[b.c.id];if(bsq.length>=MAXSQ+2)continue;
+    const nd=need(bsq),lo=Math.max(nd.cur+2,nd.L-4),hi=Math.max(lo+3,nd.cur+9);
+    const pool=byR[nd.r]||[],home=byKR[b.k+nd.r]||[];if(!pool.length)continue;
+    let best=null,bs=-1e9;
+    for(let t=0;t<220;t++){const src=(home.length&&Math.random()<0.55)?home:pool;const e=src[ri(0,src.length-1)];   /* 55% das buscas no próprio país */if(!e||e.x.c.id===b.c.id)continue;const p=e.p;
+      if(p[OVR]<lo||p[OVR]>hi||p[AGE]>32)continue;
+      const ssq=W.sq[e.x.c.id],si=ssq.indexOf(p);if(si<0)continue;
+      const fee=+(val(p)*rnd(1.0,1.35)).toFixed(1);if(fee>W.cash[b.c.id])continue;
+      if(ssq.filter(q=>q[R]===p[R]).length<=NEED[p[R]]-1)continue;
+      const st=isStarter(ssq,si);if(st&&b.c.r<e.x.c.r+2)continue;            /* titular só sai para clube maior */
+      let s=(p[OVR]-nd.cur)*2-fee/Math.max(1,W.cash[b.c.id])*6+(p[NAT]===b.k?3:0)+(e.x.k===b.k?1.5:0)+(p[AGE]<=25?1:0)+Math.random()*2;
+      if(st&&Math.random()<0.35)continue;                                       /* às vezes o clube segura o titular */
+      if(s>bs){bs=s;best={e,p,fee,si}}}
+    if(!best)continue;
+    const s=best.e.x,ssq=W.sq[s.c.id],p=best.p,fee=best.fee;
+    const i=ssq.indexOf(p);if(i<0)continue;ssq.splice(i,1);p[GOL]=p[GOL]||0;bsq.push(p);
+    W.cash[b.c.id]=+(W.cash[b.c.id]-fee).toFixed(1);W.cash[s.c.id]=+((W.cash[s.c.id]||0)+fee*0.9).toFixed(1);
+    try{wsqFill(s.c,s.k,ssq)}catch(e){}
+    if(bsq.length>MAXSQ){const cnt={};for(const q of bsq)cnt[q[R]]=(cnt[q[R]]||0)+1;let w=-1;for(let j=0;j<bsq.length;j++){const q=bsq[j];if(q!==p&&cnt[q[R]]>NEED[q[R]]&&(w<0||q[OVR]<bsq[w][OVR]))w=j}if(w>=0)bsq.splice(w,1)}
+    made++;
+    logTx(W,{s:G.season,r:G.round,n:p[N],o:p[OVR],a:p[AGE],f:s.c.n,fk:s.k,t:b.c.n,tk:b.k,fee});
+    if(s.k!==b.k&&(p[OVR]>=80||fee>=25))try{wLog(`${p[N]} (${s.c.sig||s.c.n}) → ${b.c.n} (${b.k})`,fee)}catch(e){}
+    if((p[OVR]>=85||fee>=70)&&heads<3){heads++;try{paperLine(`${p[N]} troca o ${s.c.n} pelo ${b.c.n}`,`Negócio de R$ ${fee.toFixed(1)} mi no mercado ${kind==='verao'?'de verão':'de inverno'}.`)}catch(e){}}
+  }
+  try{wsqRecouple()}catch(e){}
+  W.txN=W.txN||[];W.txN.push({s:G.season,kind,n:made});if(W.txN.length>20)W.txN.shift();
+  return made;
+}
+globalThis.window105=window105;
+/* verão: depois da evolução da nova temporada (ext104 roda dentro de wNew); inverno: rodada 19 */
+hookAround('wNew','wn105',function(next,__a){const r=next();try{if(G.wd&&G.wd.sq&&G.user!=null)window105('verao')}catch(e){console.error('mercado verão '+e.message)}return r});
+hookAfter('finishRound','fr105',function(){try{if(G.round===19&&G.wd&&G.wd.sq)window105('inverno')}catch(e){console.error('mercado inverno '+e.message)}});
+
+/* ---------- ponte com o Brasil e com o usuário ---------- */
+function liteByName(k,name){const W=G.wd;if(!W||!W.sq)return null;const ks=k&&W.lg[k]?[k]:Object.keys(W.lg);for(const kk of ks){const c=W.lg[kk].cl.find(x=>x.n===name);if(c&&W.sq[c.id])return {c,k:kk}}return null}
+/* jogador completo do Brasil vai para um clube do mundo */
+function wsqAdd(lc,k,p){
+  const W=G.wd;if(!W||!W.sq||!lc||!W.sq[lc.id]||!p)return;
+  const sq=W.sq[lc.id];sq.push([p.name,RLET[p.role]||'M',p.age,p.ovr,Math.max(p.ovr,p.pot||p.ovr),p.nat||'BRA',0,0,p.real?1:0]);
+  if(sq.length>MAXSQ+2){let w=0;for(let j=1;j<sq.length-1;j++)if(sq[j][OVR]<sq[w][OVR])w=j;sq.splice(w,1)}
+  logTx(W,{s:G.season,r:G.round,n:p.name,o:p.ovr,a:p.age,f:(C(p.club)||{}).name||'Brasil',fk:'BRA',t:lc.n,tk:k,fee:0});W.brx=(W.brx||0)+1;
+}
+globalThis.wsqAdd=wsqAdd;
+globalThis.wsqAddByName=function(k,name,p){const x=liteByName(k,name);if(x)wsqAdd(x.c,x.k,p)};
+/* um jogador real do mundo para um clube brasileiro (posição e nível); devolve {p,c,k} e tira do elenco de lá */
+function wsqTake(role,ovr,nat){
+  const W=G.wd;if(!W||!W.sq)return null;const r=RLET[role]||'M';
+  const AC=allClubs(W);let best=null,bd=99;
+  for(let t=0;t<400;t++){const x=AC[ri(0,AC.length-1)],sq=W.sq[x.c.id];const i=ri(0,sq.length-1),p=sq[i];
+    if(!p||p[R]!==r||p[AGE]>31||sq.filter(q=>q[R]===r).length<=NEED[r]-1)continue;
+    if(isStarter(sq,i)&&x.c.r>70)continue;
+    const d=Math.abs(p[OVR]-ovr)+(nat&&p[NAT]===nat?-1:0);if(d<bd){bd=d;best={x,p}}if(bd<=1)break}
+  if(!best||bd>4)return null;
+  W.bri=(W.bri||0)+1;
+  const sq=W.sq[best.x.c.id];sq.splice(sq.indexOf(best.p),1);try{wsqFill(best.x.c,best.x.k,sq)}catch(e){}
+  return {p:best.p,c:best.x.c,k:best.x.k};
+}
+globalThis.wsqTake=wsqTake;
+globalThis.wsqRemove=function(clubName,name){const x=liteByName(null,clubName);if(!x)return;const sq=G.wd.sq[x.c.id],i=sq.findIndex(p=>p[N]===name);if(i>=0){sq.splice(i,1);try{wsqFill(x.c,x.k,sq)}catch(e){}}};
+/* mercado mundial do usuário: lista sai dos elencos do mundo */
+hookAround('wmRefresh','wm105',function(next,__a){
+  next();
+  try{const W=G.wd;if(!W||!W.sq)return;const rep=userClub().rep,AC=allClubs(W),out=[],seen=new Set();
+    for(let t=0;t<3000&&out.length<36;t++){const x=AC[ri(0,AC.length-1)],sq=W.sq[x.c.id],p=sq[ri(0,sq.length-1)];
+      if(!p||seen.has(p[N])||p[OVR]<rep-14||p[OVR]>rep+6||p[AGE]>33)continue;
+      seen.add(p[N]);out.push({n:p[N],role:LETR[p[R]]||'MEI',ovr:p[OVR],age:p[AGE],nat:p[NAT],club:x.c.n,ck:x.k,fee:+(val(p)*rnd(1.0,1.3)).toFixed(1),pot:p[POT]})}
+    if(out.length>=10)W.mk={s:G.season,r:G.round,l:out.sort((a,b)=>b.ovr-a.ovr)};
+  }catch(e){console.error('wm105 '+e.message)}
+});
+/* tela Mundo: transferências do mundo */
+hookAround('vComp','vc105',function(next,__a){
+  const h=next();if(S.ctab!=='mundo'||typeof h!=='string')return h;
+  try{const W=wd();const k=S.wc;let tx=(W.tx||[]);
+    if(k&&W.lg[k])tx=tx.filter(x=>x.fk===k||x.tk===k);
+    if(!tx.length)return h;
+    const card=`<div class="card"><div class="k">💸 Transferências ${k&&W.lg[k]?'da liga':'do mundo'} (últimas)</div>${tx.slice(0,15).map(x=>`<div class="res"><span>${esc(x.n)} <small>${x.o} · ${x.a}a</small><br><small>${esc(x.f)} → ${esc(x.t)} · T${x.s} r${x.r}</small></span><b>${x.fee?mi(x.fee):'—'}</b></div>`).join('')}</div>`;
+    const i=h.lastIndexOf('</div>');return i<0?h:h.slice(0,i)+card+h.slice(i);
+  }catch(e){return h}
+});
+})();
+/* ext106 (v145): MUNDO VIVO, parte 3 — técnicos em todos os clubes do mundo: demissão, contratação, dança das cadeiras.
+   · Cada clube do mundo tem técnico (c.co = {n: nome, nat, q: qualidade 45-92, a: idade, s: temporada em que chegou, t: títulos}).
+     Começa com 80% do próprio país e 20% de escolas que exportam técnico (ARG, POR, ESP, ITA, GER, NED, BRA, URU, FRA).
+   · Pressão nas rodadas 10, 20 e 30 e no fim da temporada: posição contra a esperada pela força, zona de rebaixamento, clube grande
+     longe do topo. Demitido vai para o banco de desempregados (W.cp); a vaga vira proposta para o seu técnico também.
+   · Contratação: desempregados do mundo e do Brasil (G.cpool do ext32) e, para clube grande, técnico de clube menor que está indo
+     bem (o clube menor fica sem técnico e contrata também). Preferência pelo próprio país, mas estrangeiro é comum.
+   · Clubes brasileiros da IA também contratam técnico estrangeiro desempregado às vezes (12%).
+   · Efeito em campo: qualidade do técnico mexe na forma do time (±1,7%) e técnico novo dá um pequeno gás até o fim da temporada.
+   · Títulos: o técnico campeão ganha título e qualidade; técnicos envelhecem e se aposentam. */
+(function(){
+const NT={SEL:1,SEU:1};
+const SCHOOL=['ARG','ARG','POR','POR','ESP','ESP','ITA','ITA','GER','NED','BRA','BRA','URU','FRA'];
+const BRWELCOME={POR:1,KSA:1,JPN:1,URU:1,PAR:1,BOL:1,ECU:1,PER:1,VEN:1,CHI:1,COL:1,ARG:1,MEX:1,USA:1,CHN:1,EGY:1,MAR:1,RSA:1};   /* onde técnico brasileiro costuma trabalhar */
+function cname(nat){try{if(nat==='BRA'||!NMP[nat])return pick(FN)+' '+pick(LN);return wName(nat)}catch(e){return pick(FN)+' '+pick(LN)}}
+function newCoach(nat,q){return {n:cname(nat),nat,q:clamp(Math.round(q),45,92),a:ri(38,62),s:G.season,t:0}}
+function coInit(){
+  const W=G&&G.wd;if(!W||W.coInit)return;
+  for(const k in W.lg){if(NT[k])continue;for(const c of W.lg[k].cl)if(!c.co){const nat=Math.random()<0.8?k:pick(SCHOOL);c.co=newCoach(nat,c.r-8+gauss()*6);c.co.s=G.season-ri(0,3)}}
+  W.cp=W.cp||[];for(let i=0;i<40;i++){const nat=Math.random()<0.5?pick(Object.keys(W.lg).filter(k=>!NT[k])):pick(SCHOOL);W.cp.push(newCoach(nat,58+gauss()*9))}
+  W.cx=W.cx||[];W.vac=W.vac||[];W.coInit=1;
+}
+globalThis.coInit106=coInit;
+hookAfter('wMissing','co106',function(){try{if(G&&G.wd&&!G.wd.coInit)coInit()}catch(e){console.error('coInit '+e.message)}});
+
+/* ---------- contratação ---------- */
+function brPool(){return (G.cpool||[]).filter(x=>x&&x.co).map(x=>({br:x,n:x.co.name,nat:'BRA',q:clamp(Math.round(55+(x.co.titles||0)*4+(x.co.pts||0)/40),50,86),a:ri(40,60),t:x.co.titles||0}))}
+function hire(W,c,k,why){
+  const big=c.r>=Math.max(...W.lg[k].cl.map(x=>x.r))-4;
+  /* mercado do país: sempre há técnicos locais disponíveis (assistentes, base, divisões de baixo) */
+  const loc=[0,1,2].map(()=>({x:newCoach(k,c.r-9+gauss()*5),src:'local'}));
+  const cands=W.cp.map(x=>({x,src:'pool'})).concat(brPool().map(x=>({x,src:'br'})),loc);
+  let best=null,bs=-1e9;
+  for(const e of cands){const x=e.x;const s=x.q*(big?1.4:1)+(x.nat===k?14:0)+(x.t||0)*2+Math.random()*8-(x.a>64?6:0)+(e.src==='br'?(BRWELCOME[k]?5:-12):0);if(s>bs){bs=s;best=e}}
+  /* clube grande pode tirar técnico de clube menor que está indo bem */
+  let poach=null;
+  if(big&&Math.random()<0.35){const T=wTable(k);for(const o of W.lg[k].cl.concat(...Object.keys(W.lg).filter(kk=>kk!==k&&!NT[kk]).map(kk=>W.lg[kk].cl).slice(0,6))){
+      if(o===c||!o.co||o.r>c.r-4)continue;const q=o.co.q+(T.indexOf(o)>=0&&T.indexOf(o)<4?6:0);if(q>(best?best.x.q+4:0)&&(!poach||q>poach.co.q))poach=o}}
+  let co,src;
+  if(poach){co=poach.co;poach.co=null;src='tirou do '+poach.n;W.cx.unshift({s:G.season,r:G.round,club:poach.n,k:(Object.keys(W.lg).find(kk=>W.lg[kk].cl.includes(poach))||k),old:co.n,nw:'—',why:'Técnico saiu para o '+c.n});hireFor(W,poach,Object.keys(W.lg).find(kk=>W.lg[kk].cl.includes(poach))||k,'Técnico levado pelo '+c.n,true)}
+  else if(best){co=best.src==='br'?{n:best.x.n,nat:'BRA',q:best.x.q,a:best.x.a,s:G.season,t:best.x.t}:best.x;
+    if(best.src==='br')G.cpool=G.cpool.filter(y=>y!==best.x.br);else if(best.src==='pool')W.cp.splice(W.cp.indexOf(best.x),1);src=best.src==='br'?'desempregado no Brasil':best.src==='local'?'do país':'desempregado'}
+  else{co=newCoach(Math.random()<0.75?k:pick(SCHOOL),c.r-10+gauss()*5);src='novo'}
+  co.s=G.season;co.r0=G.round;c.co=co;c.f=+((c.f||1)*1.02).toFixed(3);   /* gás do técnico novo */
+  return {co,src};
+}
+function hireFor(W,c,k,why,silent){const h=hire(W,c,k,why);if(!silent){}return h}
+function fire(W,c,k,why){
+  const old=c.co;if(!old)return;
+  old.q=clamp(old.q-1,45,92);
+  c.co=null;const h=hire(W,c,k,why);
+  W.cp.push(old);if(W.cp.length>90)W.cp.splice(0,W.cp.length-90);   /* entra no banco DEPOIS da contratação: o clube não recontrata quem acabou de demitir */
+  const ent={s:G.season,r:G.round,club:c.n,k,old:old.n,on:old.nat,nw:h.co.n,nn:h.co.nat,src:h.src,why};
+  W.cx.unshift(ent);if(W.cx.length>200)W.cx.length=200;
+  W.cxN=W.cxN||{};W.cxN[G.season]=(W.cxN[G.season]||0)+1;if(h.co.nat!==k){W.cxE=W.cxE||{};W.cxE[G.season]=(W.cxE[G.season]||0)+1}
+  W.vac.unshift({s:G.season,r:G.round,id:c.id,k});if(W.vac.length>12)W.vac.length=12;
+  if(c.r>=82||(h.co.nat!==k&&c.r>=78)){try{paperLine(`${c.n} demite ${old.n} e anuncia ${h.co.n}`,`${why}. ${h.co.nat!==k?'Técnico estrangeiro ('+(NTN&&NTN[h.co.nat]||h.co.nat)+')':'Técnico do país'}${h.src.startsWith('tirou')?', '+h.src:''}.`)}catch(e){}}
+}
+/* ---------- pressão ---------- */
+function pressure(final){
+  const W=G.wd;if(!W||!W.coInit)return;
+  for(const k in W.lg){if(NT[k]||(G.abroad&&W.nat&&W.nat.k===k))continue;
+    const T=wTable(k),N=T.length,byR=W.lg[k].cl.slice().sort((a,b)=>b.r-a.r),rel=(WRULES[k]||{}).rel||3;
+    if(!T[0]||!T[0].J)continue;
+    for(const c of T){if(!c.co){hire(W,c,k,'vaga');continue}
+      const pos=T.indexOf(c)+1,exp=byR.indexOf(c)+1,d=pos-exp;
+      if(c.co.s===G.season&&(c.co.r0||0)>=G.round-8)continue;           /* acabou de chegar */
+      let p=0;
+      if(pos>N-rel&&d>=2)p+=0.25;if(d>=6)p+=0.2;else if(d>=4)p+=0.08;
+      if(exp<=3&&pos>=exp+4)p+=0.3;
+      if(final){p=d>=4?0.28+(d-4)*0.04:d>=2&&exp<=4?0.2:0;if(pos===1)p=0}else p*=0.8;
+      if(d<=0)p*=0.2;
+      if(Math.random()<p){const why=final?`Temporada terminou em ${pos}º, abaixo do esperado (${exp}º)`:pos>N-rel?`Time na zona de rebaixamento (${pos}º)`:`Time em ${pos}º, longe do esperado (${exp}º)`;fire(W,c,k,why)}
+    }}
+}
+hookAfter('finishRound','pr106',function(){try{if([10,20,30].includes(G.round))pressure(false)}catch(e){console.error('pressão '+e.message)}});
+/* fim de temporada: títulos, avaliação final, idade e aposentadoria */
+hookAround('wEnd','we106',function(next,__a){
+  const r=next();
+  try{const W=G.wd;if(!W||!W.coInit)return r;
+    for(const k in W.lg){if(NT[k])continue;const ti=W.lg[k].ti.slice(-1)[0];if(ti&&ti.s===G.season){const c=W.lg[k].cl.find(x=>x.n===ti.n||(ti.n||'').indexOf(x.n)>=0);if(c&&c.co){c.co.t=(c.co.t||0)+1;c.co.q=clamp(c.co.q+2,45,92)}}}
+    pressure(true);
+    for(const k in W.lg){if(NT[k])continue;for(const c of W.lg[k].cl)if(c.co){c.co.a++;if(c.co.a>=70){const old=c.co;c.co=null;hire(W,c,k,'aposentadoria');W.cx.unshift({s:G.season,r:G.round,club:c.n,k,old:old.n,on:old.nat,nw:c.co.n,nn:c.co.nat,src:'aposentadoria',why:old.n+' se aposentou'})}}}
+    for(const x of W.cp)x.a++;W.cp=W.cp.filter(x=>x.a<70);
+  }catch(e){console.error('we106 '+e.message)}
+  return r});
+/* efeito em campo: qualidade do técnico na forma do time */
+hookAfter('wFormReset','fr106',function(){try{const W=G.wd;if(!W)return;for(const k in W.lg)for(const c of W.lg[k].cl)if(c.co)c.f=+clamp(c.f*(1+(c.co.q-65)/1500),.9,1.1).toFixed(3)}catch(e){}});
+/* clubes brasileiros da IA às vezes contratam técnico estrangeiro desempregado */
+hookAround('coachHire32','ch106',function(next,__a){
+  try{const W=G.wd;const c=__a[0];
+    if(W&&W.cp&&W.cp.length&&Math.random()<0.12){const l=W.cp.filter(x=>x.nat!=='BRA').sort((a,b)=>b.q-a.q).slice(0,6);if(l.length){const x=pick(l);W.cp.splice(W.cp.indexOf(x),1);
+      const co={name:x.n,pts:0,V:0,E:0,D:0,titles:x.t||0,imp:rnd(0,12),cri:rnd(-4,6),tat:rnd(0,12)+(x.q-60)/4,hired:G.season,nat:x.nat};
+      if(c&&(c.div<=1))try{paperLine(`${c.name} aposta em técnico estrangeiro: ${x.n}`,`Treinador ${NTN&&NTN[x.nat]||x.nat} estava sem clube.`)}catch(e){}
+      return {co,from:'estrangeiro'}}}
+  }catch(e){}
+  return next()});
+/* clube completo (carreira no exterior) herda o técnico do mundo */
+hookAround('mkNat42','mk106',function(next,__a){const c=next();try{const lc=__a[0];if(lc&&lc.co&&c.coach)c.coach.name=lc.co.n}catch(e){}return c});
+/* propostas para o técnico do usuário: vagas abertas recentes no mundo entram na lista */
+hookAround('fjobOffers','fj106',function(next,__a){
+  const out=next()||[];
+  try{const W=G.wd;if(!W||!W.vac||!W.vac.length)return out;const cap=coachCap34(__a[0])-2,ref=userClub().rep;
+    for(const v of W.vac){if(out.length>=3)break;if(v.s!==G.season||G.round-v.r>6||(G.abroad&&G.abroad.k===v.k))continue;
+      const c=W.lg[v.k]&&W.lg[v.k].cl.find(x=>x.id===v.id);if(!c||c.r>cap||c.r<ref-10||out.includes(c.id))continue;out.unshift(c.id)}
+  }catch(e){}
+  return out});
+/* ---------- telas ---------- */
+hookAround('vComp','vc106',function(next,__a){
+  const h=next();if(S.ctab!=='mundo'||typeof h!=='string')return h;
+  try{const W=wd();if(!W.coInit)return h;const k=S.wc;let add='';
+    const nn=x=>(typeof NTN!=='undefined'&&NTN[x])||x;
+    if(k&&W.lg[k]&&!NT[k]){
+      const cl=W.lg[k].cl.slice().sort((a,b)=>b.r-a.r);
+      add+=`<div class="card"><div class="k">🧢 Técnicos da liga</div>${cl.map(c=>c.co?`<div class="res"><span>${esc(c.n)}<br><small>${esc(c.co.n)} · ${esc(nn(c.co.nat))} · ${c.co.a} anos · desde T${c.co.s}${c.co.t?' · '+c.co.t+' título(s)':''}</small></span><b>${c.co.q}</b></div>`:'').join('')}</div>`;
+      const cx=(W.cx||[]).filter(x=>x.k===k).slice(0,8);
+      if(cx.length)add+=`<div class="card"><div class="k">🔄 Trocas de técnico na liga</div>${cx.map(x=>`<div class="res"><span>${esc(x.club)}: ${esc(x.old)} → ${esc(x.nw)}<br><small>${esc(x.why)} · T${x.s} r${x.r}</small></span></div>`).join('')}</div>`;
+    }else if(!k){
+      const cx=(W.cx||[]).slice(0,12);
+      if(cx.length)add+=`<div class="card"><div class="k">🔄 Dança das cadeiras no mundo</div>${cx.map(x=>`<div class="res"><span>${esc(x.club)}: ${esc(x.old)} → ${esc(x.nw)}${x.nn&&x.nn!==x.k?' <small>('+esc(nn(x.nn))+')</small>':''}<br><small>${esc(x.why)} · T${x.s} r${x.r}</small></span></div>`).join('')}</div>`;
+      const all=[];for(const kk in W.lg){if(NT[kk])continue;for(const c of W.lg[kk].cl)if(c.co)all.push([c,kk])}all.sort((a,b)=>(b[0].co.q+(b[0].co.t||0)*2)-(a[0].co.q+(a[0].co.t||0)*2));
+      add+=`<div class="card"><div class="k">🏅 Melhores técnicos do mundo</div>${all.slice(0,10).map(([c],i)=>`<div class="res"><span>${i+1}. ${esc(c.co.n)} <small>${esc(nn(c.co.nat))} · ${esc(c.n)}${c.co.t?' · '+c.co.t+' título(s)':''}</small></span><b>${c.co.q}</b></div>`).join('')}</div>`;
+    }
+    if(!add)return h;const i=h.lastIndexOf('</div>');return i<0?h:h.slice(0,i)+add+h.slice(i);
+  }catch(e){console.error('vc106 '+e.message);return h}
+});
 })();
 newWorld();G.phase='start';render();
 </script>
