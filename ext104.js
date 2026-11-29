@@ -68,14 +68,16 @@ function evolve(p,rating){
   const a=p[AGE];let d;
   if(a<=21)d=Math.min(p[POT]-p[OVR],ri(1,4));
   else if(a<=25)d=Math.min(p[POT]-p[OVR],Math.round(gauss()*1.3+1));
-  else if(a<=29)d=Math.round(gauss()*1.4);
-  else if(a<=32)d=Math.round(gauss()*1.4-1.2);
-  else d=Math.round(gauss()*1.5-2.6);
+  else if(a<=29)d=Math.round(gauss()*1.2+0.3);
+  else if(a<=31)d=Math.round(gauss()*1.3-0.5);
+  else if(a<=33)d=Math.round(gauss()*1.4-1.3);
+  else d=Math.round(gauss()*1.5-2.4);   /* v146: veterano cai mais devagar (a faixa 80+ do mundo encolhia 33% em 12 anos) */
   p[OVR]=clamp(p[OVR]+d,38,95);if(p[POT]<p[OVR])p[POT]=p[OVR];
 }
 function youth(c,k,role){
   const nat=k,ovr=clamp(Math.round(c.r-15+gauss()*4),38,78);
-  return [wName(nat),role,ri(17,19),ovr,clamp(ovr+ri(6,18),ovr,92),nat,0,0,0];
+  const pot=clamp(ovr+ri(7,20)+(Math.random()<0.03?6:0),ovr,94);   /* v146: base com mais potencial; 3% de joia */
+  return [wName(nat),role,ri(17,19),ovr,pot,nat,0,0,0];
 }
 const NEED={G:3,Z:5,L:4,V:3,M:4,P:3,A:3};
 function fillSquad(c,k,sq){
