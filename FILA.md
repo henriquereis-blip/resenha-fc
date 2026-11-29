@@ -9,11 +9,11 @@ Regras (pedido do Henrique, 29/11/2026):
 
 ## Fila
 - [x] 1. Mundo vivo v143–v145 (elencos, artilheiros, transferências, técnicos): regressão completa e commit final.
-- [ ] 2. v146 Melhor do Mundo (`ext107.js`): ligar no build, testar, regressão.
-- [ ] 3. Estabilidade: 10 temporadas seguidas com tudo ligado (world_sim), sem erro no console; medir tempo da virada de temporada e do salvamento; otimizar se passar de 2 s.
+- [x] 2. v146 Melhor do Mundo (`ext107.js`): ligar no build, testar, regressão.
+- [x] 3. Estabilidade: 10 temporadas seguidas com tudo ligado (world_sim), sem erro no console; medir tempo da virada de temporada e do salvamento; otimizar se passar de 2 s.
 - [x] 4. Save/carregar: salvar e carregar no meio da temporada com o mundo vivo (elencos, técnicos, dinheiro) e conferir que volta igual.
-- [ ] 5. Telas no celular (390 px): Mundo (início, liga, elencos, técnicos, transferências, melhor do mundo), mercado mundial, prévia de clube estrangeiro. Sem estouro de layout.
+- [x] 5. Telas no celular (390 px): Mundo (início, liga, elencos, técnicos, transferências, melhor do mundo), mercado mundial, prévia de clube estrangeiro. Sem estouro de layout.
 - [x] 6. Carreira no exterior com o mundo vivo: assumir clube de fora, jogar meia temporada, voltar ao Brasil; elenco e técnico coerentes.
-- [ ] 7. Revisão de bugs: varrer console de erros em carreiras longas (Brasil e exterior), corrigir o que aparecer.
+- [x] 7. Revisão de bugs: varrer console de erros em carreiras longas (Brasil e exterior), corrigir o que aparecer.
 - [ ] 8. Documentos: CLAUDE.md (estado), relatório final, `PARA_CHECAR.md`.
 - [ ] 9. Publicar a versão final: merge da branch na `main` (o app lê a main) depois de tudo verde.
