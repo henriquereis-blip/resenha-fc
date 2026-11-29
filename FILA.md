@@ -16,4 +16,4 @@ Regras (pedido do Henrique, 29/11/2026):
 - [x] 6. Carreira no exterior com o mundo vivo: assumir clube de fora, jogar meia temporada, voltar ao Brasil; elenco e técnico coerentes.
 - [x] 7. Revisão de bugs: varrer console de erros em carreiras longas (Brasil e exterior), corrigir o que aparecer.
 - [ ] 8. Documentos: CLAUDE.md (estado), relatório final, `PARA_CHECAR.md`.
-- [ ] 9. Publicar a versão final: merge da branch na `main` (o app lê a main) depois de tudo verde.
+- [ ] 9. Publicar a versão final: merge da branch na `main` (o app lê a main) depois de tudo verde. BLOQUEADO: o push direto na main foi negado pela segurança do Claude Code; precisa do Henrique (liberar a permissão ou fazer o merge no GitHub).
