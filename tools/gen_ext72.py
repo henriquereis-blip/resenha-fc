@@ -154,6 +154,12 @@ js='/* ext72 (v89+, v132): elencos REAIS (ENG ESP ITA GER FRA POR ARG MEX KSA NE
 CJ={x['clube']:x for x in rd('clubes_jogo_v2.9.csv')}
 STAD72={g:CJ[d]['estadio'] for g,(k,d) in mp.items() if d in CJ and CJ[d]['estadio'].strip() and CJ[d]['gerado']=='0'}
 js+="\n/* v134: estádios reais (nome) por clube do jogo */\nconst STAD72="+json.dumps(STAD72,ensure_ascii=False)+";\n"
+def _cap(v):
+    try:v=int(float(v));return v if 3000<=v<=130000 else None
+    except:return None
+CAP72={g:_cap(CJ[d]['capacidade']) for g,(k,d) in mp.items() if d in CJ and CJ[d]['gerado']=='0' and _cap(CJ[d]['capacidade'])}
+js+="/* v142: capacidade real do estádio (pessoas) por clube do jogo, de clubes_jogo_v2.9.csv (só clubes reais da base) */\nconst CAP72="+json.dumps(CAP72,ensure_ascii=False)+";\n"
+print('capacidades:',len(CAP72),'| maior:',max(CAP72.items(),key=lambda x:x[1]),'| menor:',min(CAP72.items(),key=lambda x:x[1]))
 print('estádios:',len(STAD72))
 open('ext72.js','w',encoding='utf-8').write(js)
 print('ext72.js',len(js),'bytes')

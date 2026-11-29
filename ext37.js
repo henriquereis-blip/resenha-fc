@@ -120,6 +120,10 @@ function worldInit(){
   /* v121: força base comprimida 20% em torno da média de cada liga: o favorito dominante deixa de ser tão isolado.
      Medido com world_sim 8 temporadas: campeão mais frequente de uma liga 1,00 → 0,75 (média 0,46 → 0,44). */
   for(const k in lg){const cl=lg[k].cl;const m=cl.reduce((x,c)=>x+c.b,0)/cl.length;for(const c of cl){c.b=+(m+(c.b-m)*0.8).toFixed(2);c.r=c.b}}
+  /* v142: dominância. O favorito que abre mais de 2 pontos de folga sobre o 2º colocado tem o excesso cortado pela metade
+     (ex.: PSG 8 -> 5; Salzburg 4 -> 3). Continua dominante, mas deixa de ganhar quase tudo. Medição em tools/sim/exp_dominancia.js. */
+  for(const k in lg){const cl=lg[k].cl.slice().sort((a,b)=>b.b-a.b);if(cl.length<3)continue;const g=cl[0].b-cl[1].b;
+    if(g>2){cl[0].b=+(cl[1].b+2+(g-2)*0.5).toFixed(2);cl[0].r=cl[0].b}}
   G.wd={s:G.season,es:0,lg,hist:[],xp:[]};
   wFormReset();
 }
