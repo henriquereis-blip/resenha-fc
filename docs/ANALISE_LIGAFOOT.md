@@ -217,3 +217,31 @@ Gravação de ~10 min de uma partida Brasileirão (Série A, 15ª rodada) e menu
 2. Preço de bilhete por jogo e setor com demanda é um bom mecanismo de finanças; vale usar.
 3. A "projeção da época" e o "Observador" são ótimos para tomada de decisão; baratos de fazer com o motor atual.
 4. 2D como camada visual (opcional, com modo leve) deve ficar para depois do jogo estar divertido em texto.
+
+---
+
+## Crítica do Henrique ao concorrente: salários desbalanceados (registrada em 07/12/2026, trabalhar no futuro)
+
+**O que ele observou jogando o LigaFoot (média):**
+- Jogador comum: ~100 mil/mês de salário.
+- Estrela amarela: 160 a 200 mil/mês.
+- Estrela vermelha: 250 a 300 mil/mês.
+- Problema: a faixa é quase plana. Um garoto da base de força 30 recebe quase o mesmo que um jogador de força 50. Salário não acompanha a qualidade.
+- Exemplo dele: contratou João Pedro (do Chelsea) para o São Paulo por ~20 milhões, dinheiro que o clube não tem, e o salário dele equivale ao de 2 a 3 jogadores medianos. Foi divertido, mas o jogo deixa passar sem consequência.
+
+**Como o jogo é quebrado (exploit):** vende os próprios jogadores, depois pega 3 ou 4 melhores **por empréstimo**. No empréstimo o clube paga só 70%, 80% ou 90% do salário (o resto fica com o clube dono), então fica com jogadores melhores, folha menor e **caixa sobrando**. Vender o seu e emprestar um do mesmo nível ou melhor vira fluxo de caixa grátis.
+
+**O que ele gosta e quer trazer para o nosso:** o sistema de estrelas ao lado do nome: jogador normal, **estrela amarela** e **estrela vermelha**. Ele quer que isso mude ao longo do jogo, por mérito:
+- Vira **amarela** quando faz algo de destaque: entra no time do ano, é artilheiro da competição, melhor jogador da competição.
+- Se repete isso em nível mais alto várias vezes, ou mantém o destaque, precisa de regra (a definir com ele).
+- Vira **vermelha** se mantém a amarela por **vários anos seguidos** ou ganha prêmio grande (melhor do mundo, melhor da América etc.).
+- Estrela deve voltar a cair se o destaque acaba (a definir).
+
+**Princípios para o nosso jogo (decisão a tomar depois):**
+1. Salário tem que acompanhar a força e a estrela: garoto de força 30 ganha muito menos que jogador de força 50, e estrela vermelha custa várias vezes um comum. Curva progressiva, não faixa plana.
+2. Contratar um craque que o clube não aguenta tem que doer de verdade: a folha pesa, a diretoria reclama, o caixa aperta. Mas continuar divertido.
+3. Fechar o exploit do empréstimo: tabela de quanto cada lado paga com regra consistente (ex.: percentual pago pelo clube que empresta, teto de empréstimos simultâneos, jogador emprestado rende menos moral ou sem renovação, e empréstimo sem opção de compra não vira atalho de caixa). Medir por simulação se a estratégia "vender e pegar emprestado" ainda compensa.
+4. Realismo com graça: não pode ser tão realista que jogar com o São Paulo (ou o Corinthians), clubes endividados, fique sem graça por décadas. O clube grande endividado precisa de um caminho de recuperação jogável (metas, plano de dívida, SAF), sem o mundo ficar parado.
+5. Estrela amarela/vermelha entra no salário, no valor de mercado, na pressão da torcida e na Bola de Ouro.
+
+**Status:** só registrado. Entra no marco de Finanças e Mercado do `app/` (M4/M5 em `docs/PLANO_NOVO_JOGO.md`), com teste de simulação do exploit de empréstimo.
