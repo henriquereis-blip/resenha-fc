@@ -81,7 +81,7 @@ function condicaoOk(c: Condicao, minuto: number, eu: Lado, adv: Lado, lado: 'cas
   return true;
 }
 
-export interface OpcoesPartida { seed: number; campoNeutro?: boolean; }
+export interface OpcoesPartida { seed: number; campoNeutro?: boolean; /** mata-mata: empate vai para prorrogação e pênaltis */ mataMata?: boolean; }
 
 /** Joga a partida inteira (90 min + acréscimos) e devolve placar, eventos, estatísticas e notas. */
 export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): ResultadoPartida {
@@ -96,8 +96,11 @@ export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): Resulta
   const gols: Record<string, number> = {};
   for (const l of [L.casa, L.fora]) for (const p of [...l.em, ...l.banco]) nota[p.id] = 6.0;
   const acresc = rng.int(2, 5);
+  const lesionados: string[] = [];
+  let limite = 90 + acresc, prorrogacao = false;
 
-  for (let m = 1; m <= 90 + acresc; m++) {
+  for (let m = 1; m <= limite; m++) {
+    if (m === 91 + acresc && prorrogacao) eventos.push({ minuto: 90, tipo: 'prorrogacao', texto: 'Começa a prorrogação.' });
     if (m === 46) eventos.push({ minuto: 45, tipo: 'intervalo', texto: `Intervalo: ${L.casa.gols} x ${L.fora.gols}.` });
     for (const lado of ['casa', 'fora'] as const) {
       const eu = L[lado], adv = L[lado === 'casa' ? 'fora' : 'casa'];
@@ -170,8 +173,51 @@ export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): Resulta
       const gasto = (0.26 + (100 - p.attrs.resistencia) * 0.004) * MARC[l.tatica.marcacao].fadiga * (l.tatica.estilo === 'pressao_alta' ? 1.2 : 1);
       p.condicao = Math.max(20, p.condicao - gasto);
     }
+    /* lesões: mais provável com energia baixa e marcação pesada */
+    for (const lx of ['casa', 'fora'] as const) {
+      const l = L[lx];
+      for (let i = 0; i < l.em.length; i++) {
+        const p = l.em[i]!;
+        const risco = 0.00008 * (1 + (100 - p.condicao) / 60) * (l.tatica.marcacao === 'muito_pesada' ? 1.3 : l.tatica.marcacao === 'pesada' ? 1.1 : 1);
+        if (!rng.chance(risco)) continue;
+        lesionados.push(p.id);
+        const j = l.banco.findIndex((b) => b.pos === p.pos) >= 0 ? l.banco.findIndex((b) => b.pos === p.pos) : (p.pos === 'GK' ? -1 : l.banco.findIndex((b) => b.pos !== 'GK'));
+        if (j >= 0) {
+          const ent = l.banco[j]!; l.em[i] = ent; l.banco.splice(j, 1);
+          eventos.push({ minuto: m, tipo: 'lesao', time: lx, jogador: p.nome, texto: `${p.nome} se machuca e sai. Entra ${ent.nome}.` });
+        } else {
+          l.em.splice(i, 1);
+          eventos.push({ minuto: m, tipo: 'lesao', time: lx, jogador: p.nome, texto: `${p.nome} se machuca e o ${l.time.nome} segue com um a menos.` });
+        }
+        break;
+      }
+    }
+    if (m === limite && op.mataMata && !prorrogacao && L.casa.gols === L.fora.gols) { prorrogacao = true; limite = 120 + rng.int(1, 2); }
   }
-  eventos.push({ minuto: 90 + acresc, tipo: 'fim', texto: `Fim de jogo: ${L.casa.time.nome} ${L.casa.gols} x ${L.fora.gols} ${L.fora.time.nome}.` });
+  /* pênaltis */
+  let penaltis: [number, number] | undefined;
+  if (op.mataMata && L.casa.gols === L.fora.gols) {
+    const bate = (l: Lado, adv: Lado, k: number): boolean => {
+      const cand = l.em.filter((p) => p.pos !== 'GK').sort((a, b) => b.attrs.frieza + b.attrs.finalizacao - (a.attrs.frieza + a.attrs.finalizacao));
+      const b = cand[k % Math.max(1, cand.length)] ?? l.em[0]!;
+      const gk = adv.em.find((p) => p.pos === 'GK');
+      const p = Math.min(0.93, Math.max(0.55, 0.62 + 0.0022 * b.attrs.finalizacao + 0.0008 * b.attrs.frieza - 0.0015 * (gk ? gk.attrs.reflexos : 60)));
+      const gol = rng.chance(p);
+      eventos.push({ minuto: limite, tipo: 'penalti', time: l === L.casa ? 'casa' : 'fora', jogador: b.nome, texto: gol ? `${b.nome} converte o pênalti.` : `${b.nome} desperdiça o pênalti!` });
+      return gol;
+    };
+    let a = 0, b = 0, k = 0;
+    for (; k < 5; k++) {
+      if (bate(L.casa, L.fora, k)) a++;
+      if (a > b + (4 - k) || b > a + (4 - k)) break;
+      if (bate(L.fora, L.casa, k)) b++;
+      if (a > b + (4 - k) || b > a + (4 - k)) break;
+    }
+    while (a === b) { k++; if (bate(L.casa, L.fora, k)) a++; if (bate(L.fora, L.casa, k)) b++; if (k > 40) { a++; break; } }
+    penaltis = [a, b];
+    eventos.push({ minuto: limite, tipo: 'penalti', texto: `Disputa de pênaltis: ${L.casa.time.nome} ${a} x ${b} ${L.fora.time.nome}.` });
+  }
+  eventos.push({ minuto: limite, tipo: 'fim', texto: `Fim de jogo: ${L.casa.time.nome} ${L.casa.gols} x ${L.fora.gols} ${L.fora.time.nome}.` });
   const total = L.casa.posseMin + L.fora.posseMin || 1;
   /* nota final: bônus por resultado e pequena variação */
   for (const lado of ['casa', 'fora'] as const) {
@@ -189,7 +235,8 @@ export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): Resulta
       chutes: [L.casa.chutes, L.fora.chutes], noAlvo: [L.casa.noAlvo, L.fora.noAlvo], faltas: [L.casa.faltas, L.fora.faltas],
       amarelos: [L.casa.amarelos, L.fora.amarelos], vermelhos: [L.casa.vermelhos, L.fora.vermelhos],
     },
-    notas: nota, golsPorJogador: gols,
+    notas: nota, golsPorJogador: gols, lesionados,
+    ...(prorrogacao ? { prorrogacao } : {}), ...(penaltis ? { penaltis } : {}),
   };
 }
 export { SLOTS, notaDe };

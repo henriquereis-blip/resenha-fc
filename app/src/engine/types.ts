@@ -61,7 +61,7 @@ export type Acao =
   | { tipo: 'substituicao'; sai: string; entra: string };
 export interface Ordem { se: Condicao; entao: Acao[]; senao?: Acao[]; }
 
-export type EventoTipo = 'gol' | 'chute' | 'defesa' | 'falta' | 'amarelo' | 'vermelho' | 'substituicao' | 'ordem' | 'intervalo' | 'fim';
+export type EventoTipo = 'gol' | 'chute' | 'defesa' | 'falta' | 'amarelo' | 'vermelho' | 'substituicao' | 'ordem' | 'intervalo' | 'fim' | 'lesao' | 'prorrogacao' | 'penalti';
 export interface Evento { minuto: number; tipo: EventoTipo; time?: 'casa' | 'fora'; jogador?: string; assistencia?: string; texto: string; }
 
 export interface Estatisticas {
@@ -79,4 +79,7 @@ export interface ResultadoPartida {
   estatisticas: Estatisticas;
   notas: Record<string, number>;      // nota 0-10 por jogador
   golsPorJogador: Record<string, number>;
+  prorrogacao?: boolean;              // houve prorrogação (só mata-mata)
+  penaltis?: [number, number];        // disputa de pênaltis (só se empatou após a prorrogação)
+  lesionados: string[];               // ids de quem se machucou na partida
 }

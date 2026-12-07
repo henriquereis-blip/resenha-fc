@@ -1,0 +1,1 @@
+M1 70x70 mata-mata N=2000: lesoes/jogo=0.28 prorrogacao=28.8% penaltis=15.9% gols/jogo=2.58

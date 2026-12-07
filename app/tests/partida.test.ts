@@ -70,4 +70,28 @@ describe('partida', () => {
     const p = criarTime(14, 'a', 'A', 70).titulares.find((x) => x.pos === 'ST')!;
     expect(notaGeral('ST', p.attrs)).toBeGreaterThan(notaGeral('GK', p.attrs));
   });
+  it('mata-mata: empate vai à prorrogação e, se persistir, a pênaltis com vencedor', () => {
+    const a = criarTime(20, 'a', 'A', 70), b = criarTime(21, 'b', 'B', 70);
+    let pror = 0, pen = 0;
+    for (let i = 0; i < 300; i++) {
+      const r = jogarPartida(a, b, { seed: i, mataMata: true });
+      if (r.prorrogacao) pror++;
+      if (r.penaltis) { pen++; expect(r.penaltis[0]).not.toBe(r.penaltis[1]); expect(r.placar[0]).toBe(r.placar[1]); }
+      else expect(r.placar[0]).not.toBe(r.placar[1]);
+    }
+    expect(pror).toBeGreaterThan(40);
+    expect(pen).toBeGreaterThan(10);
+    expect(pen).toBeLessThan(pror);
+  });
+  it('sem mata-mata, empate fica empate e não há pênaltis', () => {
+    const r = jogarPartida(criarTime(22, 'a', 'A', 70), criarTime(23, 'b', 'B', 70), { seed: 5 });
+    expect(r.penaltis).toBeUndefined();
+  });
+  it('lesões acontecem com frequência realista (0,1 a 0,6 por jogo)', () => {
+    const a = criarTime(24, 'a', 'A', 70), b = criarTime(25, 'b', 'B', 70);
+    let n = 0; const N = 400;
+    for (let i = 0; i < N; i++) n += jogarPartida(a, b, { seed: i }).lesionados.length;
+    expect(n / N).toBeGreaterThan(0.1);
+    expect(n / N).toBeLessThan(0.6);
+  });
 });
