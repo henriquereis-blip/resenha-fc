@@ -16,6 +16,24 @@ com teste grátis e desbloqueio pago (mais barato que o concorrente). Qualidade 
 | Servidor (saves na nuvem) | 0 a US$ 25/mês | O Supabase grátis **pausa** por inatividade (aconteceu em 01/12). Num produto pago: Supabase Pro ou saves só no aparelho + iCloud/Google. |
 | Gestão de compras | 0 no começo | RevenueCat (grátis até um faturamento mensal pequeno) cuida de compra, restauração e teste grátis nas duas lojas. |
 
+### 1.1b Plano "Android primeiro" (decisão do Henrique, 07/12/2026)
+Lançar só no Android no começo; iPhone depois, quando o jogo já estiver rodando e dando retorno.
+
+| Fase | Custo | Quando |
+|---|---|---|
+| Desenvolvimento (TypeScript, Vite, Capacitor, testes, GitHub Actions) | R$ 0 (tudo gratuito/open source) | agora |
+| Testar no celular Android próprio (APK de teste) | R$ 0 | a partir do M5/M6 |
+| Conta Google Play Console | US$ 25 uma vez (~R$ 130) | só quando houver versão para teste fechado |
+| Teste fechado exigido (conta pessoal nova: testadores por 14 dias seguidos; confirmar número atual) | R$ 0, mas precisa juntar os testadores (primos, amigos, comunidade) | antes da produção |
+| Servidor de saves na nuvem | R$ 0 (saves locais no aparelho na v1; nuvem opcional depois) | v1 sem servidor |
+| RevenueCat (compra e teste de 7 dias) | R$ 0 no começo | no M10 |
+| Conta Apple Developer | US$ 99/ano (~R$ 520) | só depois do Android render |
+| Advogado (direito de imagem, termos, privacidade) | uma consulta | antes de vender |
+| Declaração do ganho | carnê-leão como pessoa física; contador/MEI só quando faturar mais | quando começar a vender |
+
+Resumo: até o jogo ficar pronto o custo é **zero**; para publicar no Android, **~R$ 130 uma vez**. Android primeiro economiza a Apple (~R$ 520/ano) e o Mac, e os testes no Android são mais simples.
+O código (Capacitor) continua o mesmo, então levar para iPhone depois é só compilar e pagar a conta.
+
 ### 1.2 Como cobrar (regra das lojas)
 - Desbloquear conteúdo digital dentro do app **tem que** ser pela compra da própria loja (Apple In-App Purchase / Google Play Billing). Pix, cartão por fora ou link externo para pagar = app recusado.
 - Taxa: **15%** para desenvolvedor pequeno (programa Small Business da Apple e taxa de 15% do Google até US$ 1 mi/ano). Você recebe ~85%.
