@@ -187,3 +187,33 @@ Onde perde feio é **apresentação, base de dados e estabilidade de produto**. 
 5. **Modo online (X1 e ligas online):** como funciona e quanta gente joga?
 6. **Quais foram as mudanças depois dos 5 dias** desde as gravações?
 7. **Conquistas e Sala de troféus:** como são?
+
+---
+
+## Adendo (vídeo 6, 07/12/2026): campo 2D, treino, estrutura do clube, mundo
+
+Gravação de ~10 min de uma partida Brasileirão (Série A, 15ª rodada) e menus do clube. Só texto; os quadros estão no Drive do Henrique (Análise de concorrentes).
+
+**Partida ao vivo (3 visões):** Jornada (texto/lances), Campo (escalações e mapa de calor) e **2D** (campo vertical, jogadores como círculo com foto ou camisa, número e nome, **nota ao vivo** de cada um). Faixa de evento no topo ("Bola em jogo", "Para fora", "Livre perigoso", "Gol" com autor e minuto). Controles: pausar, velocidade 2x/4x, "Só gols", "Lances", subs (0/5), **Jogos simultâneos** da rodada em tempo real, barra de **posse e pressão nos últimos 15 min**, remates (no alvo). Opções do 2D: foto/camisa, número, nome, nota ao vivo, campo deitado, trocar de lado no intervalo, "2D leve" (sem clima, placas e fotos, para aparelhos fracos).
+→ Para nós: o 2D é só visual em cima de eventos do motor (não precisa de física). O motor novo já gera lances com autor e minuto; falta guardar posição/zona do lance para animar.
+
+**Táticas:** formação (com "Assistente do banco" que escolhe a formação sozinho), **ordens de jogo** (condicionais), **energia mínima dos titulares** (ex.: 70%, avisa quem está abaixo), cobradores (pênalti, livres, escanteios, capitão), numeração das camisas. A marcação tem texto com **prós e contras** ("Pesada: meio-campo ganha mais bolas, mas saem mais cartões; laterais dão mais assistências; cansaço normal"). Transparência dos efeitos é ponto forte.
+→ O nosso motor já tem marcação com falta e fadiga; falta mostrar o efeito escrito na tela, igual.
+
+**Treino:** **treino especial** com vagas limitadas (3 de 4 ocupadas, mais uma vaga no nível 5 do centro de treinos): jogador em treino mostra data prevista de subida de overall ("subiu para 41 em 12/06/2027"). **Treino de posição** ("Ninguém a treinar posição nova" → escolhe jogador e vê as posições que pode aprender, com força nelas). Modo automático ou manual.
+**Centro de treinos (10 níveis):** campo principal, campo de treino, sede administrativa (captação de juniores mais barata), projetores, ginásio (veteranos perdem força mais devagar), campo dos juniores, departamento médico (lesões duram menos), sala de análise de desempenho, piscina de recuperação, heliporto (prestígio). Cada obra tem custo, prazo e dias restantes, e **manutenção mensal**.
+→ Grande ponto de imersão e de gasto de dinheiro (sumidouro de caixa): árvore de 10 melhorias com custo, prazo e efeito. Vale copiar o desenho e fazer melhor com efeitos mensuráveis (o jogo deles diz "o efeito é real, mas não mostra números").
+
+**Estatísticas do plantel e Raio-X:** tabela por época/competição (jogos, gols, assistências, cartões, minutos, nota média, força), com abas Guarda-redes/Defesa/Meio/Ataque. **Raio-X da equipe:** força por setor, "setor mais fraco: Defesa", posição na tabela, faixa (Libertadores, rebaixamento), **projeção da época** (posição final esperada e pontos esperados, "estimativa pela força dos titulares"), e **Observador** sugerindo jogadores para o setor fraco (com preço e clube).
+
+**Estrutura do clube (menu):** Juniores, Equipa B, Estádio, Treino, Finanças, Patrocínios, Equipa técnica (contratar treinadores com estrelas e salário, ex.: €7K/mês), Contratos, Estatísticas, Raio-X, Sala de troféus. Mercado: Equipas, Procurar jogadores, Favoritos, **Comparar jogadores**.
+
+**Finanças (detalhe novo):** extrato por categoria na época (venda de jogadores, compra, estádio, multa de rescisão, salários, bilhetes, centro de treinos, patrocínio, quota de TV, prêmios, quotas de sócios), receitas/despesas/saldo, **preço do bilhete por tipo de jogo** (normal, reta final do campeonato, oitavas, quartas, meia-final, final) e por setor (geral, bancada, cadeiras, camarotes) com **"procura 93% - aceitável"**, estádio com capacidade e sócios, **empréstimo bancário** (limite, crédito disponível, propostas de bancos), **"Tornar SAF"** uma vez por carreira (investidor injeta dinheiro conforme a estrela e jogadores). Patrocínio: rescindir custa 30% do que falta receber. **Avaliação da direção por terços da época** (1/20 "muito satisfeita") com metas do presidente (principal e secundária, "em risco").
+
+**Mundo:** **Presidentes** de todos os clubes do mundo com estilo ("Exigente", "Impulsivo") e época do mandato; **Sala de troféus** por clube (ex.: 41 títulos) e por treinador, com cada taça e seus anos (Intercontinental 1992, 1993, "x2").
+
+**O que isso muda no nosso plano:**
+1. Pilar de imersão que eles têm e nós ainda não: centro de treinos (10 níveis), treino especial e de posição, presidentes com personalidade, sala de troféus. Entram no M4/M5 do plano (clube e finanças).
+2. Preço de bilhete por jogo e setor com demanda é um bom mecanismo de finanças; vale usar.
+3. A "projeção da época" e o "Observador" são ótimos para tomada de decisão; baratos de fazer com o motor atual.
+4. 2D como camada visual (opcional, com modo leve) deve ficar para depois do jogo estar divertido em texto.
