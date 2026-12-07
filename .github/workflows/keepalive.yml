@@ -1,14 +1,22 @@
-# Cutuca o Supabase a cada 3 dias pra o projeto grátis não pausar por inatividade
+# Mantém o Supabase (plano grátis) acordado. Antes rodava a cada 3 dias e mesmo assim o projeto foi pausado
+# entre 28/11 e 01/12/2026; agora roda todo dia, faz duas chamadas (função ping e saúde do login) e tenta de novo
+# se falhar. Se o projeto estiver pausado, o job falha e o GitHub manda e-mail para o dono do repositório.
 name: keepalive
 on:
   schedule:
-    - cron: '17 9 */3 * *'
+    - cron: '17 9 * * *'
   workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -fsS -X POST "https://rpfkszmptmtrczeezrgw.supabase.co/rest/v1/rpc/ping" \
-            -H "apikey: sb_publishable_brkn6E7sdygrpaE79G3F7A__FeKXY3W" \
-            -H "content-type: application/json" -d '{}'
+          set -e
+          BASE="https://rpfkszmptmtrczeezrgw.supabase.co"
+          KEY="sb_publishable_brkn6E7sdygrpaE79G3F7A__FeKXY3W"
+          curl -fsS --retry 4 --retry-delay 20 --retry-all-errors -X POST "$BASE/rest/v1/rpc/ping" \
+            -H "apikey: $KEY" -H "content-type: application/json" -d '{}'
+          echo
+          curl -fsS --retry 4 --retry-delay 20 --retry-all-errors "$BASE/auth/v1/health" -H "apikey: $KEY"
+          echo
+          echo "Supabase respondeu."
