@@ -3,6 +3,14 @@
 Jogo de manager de futebol estilo Brasfoot/Elifoot, em português do Brasil, celular primeiro.
 Dono do projeto: Henrique. Ele prefere respostas diretas, em tom informal (gíria leve, sem formalidade).
 
+## OBJETIVO DO PROJETO (atualizado 07/12/2026, decisão do Henrique)
+
+- O objetivo NÃO é mais só jogar com os primos. O novo objetivo é um jogo de manager de futebol de altíssima qualidade, para publicar na App Store e na Google Play e gerar renda extra a longo prazo.
+- Prioridade: qualidade primeiro (ser o melhor manager de futebol mobile), lucro depois.
+- Concorrente direto: **LigaFoot Manager** (Alexandre Rangel, indie brasileiro, iOS e Android, ligafoot.app): elencos reais, partida ao vivo com troca de tática, 7 dias grátis e Premium vitalício pago uma vez. Modelo pretendido para o nosso: parecido, com preço menor que o deles (R$ 19,90 no Brasil, segundo o Henrique).
+- O Resenha FC atual (HTML/JS, branch `v95-potencia-sem-vies-formacao`, publicado na `main` em 07/12/2026) está CONGELADO como versão final do protótipo. Novas mudanças só no plano do produto comercial (ver `docs/ESTRATEGIA_COMERCIAL.md`).
+- Cuidado jurídico obrigatório antes de vender: nomes e imagem de jogadores, nomes e escudos de clubes e as notas do EA FC 26 NÃO podem ir num app pago sem licença (ver o documento).
+
 ## Regras de trabalho (obrigatórias)
 
 - Responda em português informal e curto. Não faça relatório de esforço; diga o resultado e o próximo passo.
