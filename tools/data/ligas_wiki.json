@@ -1991,5 +1991,78 @@
     "cap": 20000
    }
   ]
+ },
+ "QAT": {
+  "pais": "Qatar",
+  "liga": "Qatar Stars League",
+  "pagina": "2025–26 Qatar Stars League",
+  "clubes": [
+   {
+    "club": "Al Ahli",
+    "title": "Al Ahli SC (Doha)",
+    "estadio": "Doha",
+    "cap": 12000
+   },
+   {
+    "club": "Al-Arabi",
+    "title": "Al-Arabi SC (Qatar)",
+    "estadio": "Doha",
+    "cap": 12000
+   },
+   {
+    "club": "Al Duhail",
+    "title": "Al Duhail SC",
+    "estadio": "Doha",
+    "cap": 10000
+   },
+   {
+    "club": "Al-Gharafa",
+    "title": "Al-Gharafa SC",
+    "estadio": "Doha",
+    "cap": 21872
+   },
+   {
+    "club": "Al-Rayyan",
+    "title": "Al-Rayyan SC",
+    "estadio": "Al Rayyan",
+    "cap": 47343
+   },
+   {
+    "club": "Al Sadd",
+    "title": "Al Sadd SC",
+    "estadio": "Doha",
+    "cap": 13030
+   },
+   {
+    "club": "Al Shahaniya",
+    "title": "Al Shahaniya SC",
+    "estadio": "Doha",
+    "cap": 13000
+   },
+   {
+    "club": "Al-Shamal",
+    "title": "Al-Shamal SC",
+    "estadio": "Al Shamal",
+    "cap": 5000
+   },
+   {
+    "club": "Al-Wakrah",
+    "title": "Al-Wakrah SC",
+    "estadio": "Al Wakrah",
+    "cap": 12000
+   },
+   {
+    "club": "Qatar SC",
+    "title": "Qatar SC",
+    "estadio": "Doha",
+    "cap": 12000
+   },
+   {
+    "club": "Umm Salal",
+    "title": "Umm Salal SC",
+    "estadio": "Doha",
+    "cap": 21872
+   }
+  ]
  }
 }
