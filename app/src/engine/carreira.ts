@@ -7,10 +7,11 @@ import { clubeParaTime } from '../dados/ponte';
 import type { BaseDados, JogadorBase } from '../dados/formato';
 import type { Pos, Time } from './types';
 import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
+import { janela, devolverEmprestimos, type Negocio } from './mercado';
 import { balanco, type Balanco } from './financas';
 import { valorDe, salarioDe } from './economia';
 
-export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; }
+export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; negocios: Negocio[]; }
 export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; }
 
 export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
@@ -29,7 +30,7 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
     const s = simularLiga(times, m.semente * 100 + m.ano);
     const ordemForca = [...times].sort((a, b) => forcaTime(b) - forcaTime(a));
     const copa = simularCopa(ordemForca, m.semente * 31 + m.ano);
-    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0, premios: { timeDoAno: [] } });
+    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0, premios: { timeDoAno: [] }, negocios: [] });
     const mapa = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
     const prem = premiar(mapa, s.stats, (clubes.length - 1) * 2);
     registros[registros.length - 1]!.premios = prem;
@@ -93,6 +94,10 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
   }
   m.base.jogadores = [...porId.values()].filter((j) => m.base.clubes.some((c) => c.elenco.includes(j.id)));
   m.ano = anoNovo;
+  devolverEmprestimos(m);
+  const receitas: Record<string, number> = {};
+  for (const r of registros) for (const [id, b] of Object.entries(r.balancos)) receitas[id] = b.receitas.total;
+  registros[0]!.negocios = janela(m, rng, receitas);
   m.historico.push(...registros);
   return registros;
 }

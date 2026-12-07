@@ -5,7 +5,7 @@ export const VERSAO_BASE = 1;
 export const POSICOES: Pos[] = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
 export const ATRIBUTOS: (keyof Attrs)[] = ['finalizacao', 'passe', 'drible', 'cabeceio', 'marcacao', 'desarme', 'posicionamento', 'velocidade', 'forca', 'resistencia', 'reflexos', 'jogoAereo', 'frieza'];
 
-export interface JogadorBase { id: string; nome: string; nasc: number; pos: Pos; nacao: string; attrs: Attrs; potencial: number; estrela?: 0 | 1 | 2; destaque?: number[]; anosAmarela?: number; titulosMelhor?: number[]; foto?: string; }
+export interface JogadorBase { id: string; nome: string; nasc: number; pos: Pos; nacao: string; attrs: Attrs; potencial: number; estrela?: 0 | 1 | 2; destaque?: number[]; anosAmarela?: number; titulosMelhor?: number[]; emprestimo?: { de: string; ate: number }; foto?: string; }
 export interface ClubeBase { id: string; nome: string; sigla: string; pais: string; liga: string; cores: [string, string]; estadio: string; capacidade: number; reputacao: number; escudo?: string; elenco: string[]; caixa?: number; }
 export interface LigaBase { id: string; nome: string; pais: string; nivel: number; clubes: number; rebaixados: number; promovidos: number; }
 export interface PaisBase { id: string; nome: string; }
@@ -58,7 +58,7 @@ export function validarBase(raw: unknown): ErroBase[] {
   (b['jogadores'] as JogadorBase[]).forEach((p, i) => {
     if (!ehTxt(p.nome)) add(`jogadores[${i}].nome`, 'Nome vazio.');
     if (!POSICOES.includes(p.pos)) add(`jogadores[${i}].pos`, `Posição inválida: ${String(p.pos)}.`);
-    if (!ehNum(p.nasc, 1950, 2030)) add(`jogadores[${i}].nasc`, 'Ano de nascimento inválido.');
+    if (!ehNum(p.nasc, 1900, 2300)) add(`jogadores[${i}].nasc`, 'Ano de nascimento inválido.');
     if (!ehNum(p.potencial, 1, 99)) add(`jogadores[${i}].potencial`, 'Potencial deve ficar entre 1 e 99.');
     for (const k of ATRIBUTOS) if (!ehNum(p.attrs?.[k], 1, 99)) add(`jogadores[${i}].attrs.${k}`, 'Atributo deve ficar entre 1 e 99.');
   });
