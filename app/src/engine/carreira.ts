@@ -1,11 +1,12 @@
 import { createRng } from './rng';
-import { simularLiga, type Linha } from './liga';
+import { aplicarResultado, calendario, ordenar, tabelaVazia, type Jogo, type JogoJogado, type Linha, type StatsJogador } from './liga';
+import { jogarPartida } from './match';
 import { simularCopa } from './copa';
 import { aposenta, evoluir, idadeDe, overallMedio } from './evolucao';
 import { criarJogador } from '../dados/gerador';
 import { clubeParaTime } from '../dados/ponte';
 import type { BaseDados, JogadorBase } from '../dados/formato';
-import type { Pos, Time } from './types';
+import type { Pos, ResultadoPartida, Tatica, Time } from './types';
 import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
 import { janela, devolverEmprestimos, type Negocio } from './mercado';
 import { concluirObras, efeitos, iniciarObra, INVESTIMENTOS, nivelDe } from './investimentos';
@@ -23,23 +24,70 @@ export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
 
 const FORCA_POS: Pos[] = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
 
-/** Joga a temporada do ano atual de todas as ligas (liga + copa) e faz a virada: evolução, aposentadoria, novatos da base. Muta o mundo. */
 export interface Progresso { fase: 'tabelas' | 'clubes' | 'historico'; jogos: number; transferencias: number; reformas: number; }
+
+export interface LigaEmJogo { ligaId: string; clubes: string[]; times: Map<string, Time>; cal: Jogo[]; tabela: Linha[]; stats: Record<string, StatsJogador>; jogos: JogoJogado[]; }
+export interface EstadoTemporada { ligas: LigaEmJogo[]; rodada: number; totalRodadas: number; }
+export interface JogoDaRodada { ligaId: string; jogo: Jogo; placar: [number, number]; resultado: ResultadoPartida; }
+
+/** Prepara a temporada: times, calendário e tabelas de todas as ligas. Nada é jogado ainda. */
+export function iniciarTemporada(m: Mundo): EstadoTemporada {
+  const ligas: LigaEmJogo[] = m.base.ligas.map((liga) => {
+    const clubes = m.base.clubes.filter((c) => c.liga === liga.id);
+    const times = new Map(clubes.map((c) => [c.id, clubeParaTime(m.base, c.id, '4-3-3', {}, m.ano)] as const));
+    const cal = calendario(clubes.map((c) => c.id));
+    return { ligaId: liga.id, clubes: clubes.map((c) => c.id), times, cal, tabela: tabelaVazia([...times.values()]), stats: {}, jogos: [] };
+  });
+  return { ligas, rodada: 0, totalRodadas: Math.max(...ligas.map((l) => Math.max(0, ...l.cal.map((j) => j.rodada)))) };
+}
+
+/** Joga a próxima rodada de todas as ligas. `taticas` permite ao usuário trocar a tática do seu clube antes do jogo. */
+export function jogarRodada(m: Mundo, est: EstadoTemporada, taticas: Record<string, Partial<Tatica>> = {}): JogoDaRodada[] {
+  est.rodada++;
+  const feitos: JogoDaRodada[] = [];
+  for (const l of est.ligas) {
+    l.cal.forEach((j, i) => {
+      if (j.rodada !== est.rodada) return;
+      const casa = taticas[j.casa] ? { ...l.times.get(j.casa)!, tatica: { ...l.times.get(j.casa)!.tatica, ...taticas[j.casa] } } : l.times.get(j.casa)!;
+      const fora = taticas[j.fora] ? { ...l.times.get(j.fora)!, tatica: { ...l.times.get(j.fora)!.tatica, ...taticas[j.fora] } } : l.times.get(j.fora)!;
+      const r = jogarPartida(casa, fora, { seed: (m.semente * 100 + m.ano) * 10007 + i });
+      aplicarResultado(l.tabela, j.casa, j.fora, r.placar);
+      for (const t of [casa, fora]) for (const p of t.titulares) {
+        const st = (l.stats[p.id] ??= { jogos: 0, gols: 0, notaSoma: 0 });
+        st.jogos++; st.notaSoma += r.notas[p.id] ?? 6; st.gols += r.golsPorJogador[p.id] ?? 0;
+      }
+      l.jogos.push({ ...j, placar: r.placar });
+      feitos.push({ ligaId: l.ligaId, jogo: j, placar: r.placar, resultado: r });
+    });
+  }
+  return feitos;
+}
+
+export const temporadaAcabou = (est: EstadoTemporada): boolean => est.rodada >= est.totalRodadas;
+
+/** Joga a temporada inteira de uma vez (modo "simular o mundo") e fecha o ano. */
 export function avancarTemporada(m: Mundo, onProgresso?: (p: Progresso) => void): RegistroTemporada[] {
+  const est = iniciarTemporada(m);
+  while (!temporadaAcabou(est)) jogarRodada(m, est);
+  return encerrarTemporada(m, est, onProgresso);
+}
+
+/** Fecha a temporada: copa, prêmios, finanças, treinadores, promoção, virada de ano e janela de transferências. */
+export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: (p: Progresso) => void): RegistroTemporada[] {
   let jogosFeitos = 0;
   const rng = createRng(m.semente * 1000 + m.ano);
   const registros: RegistroTemporada[] = [];
-  for (const liga of m.base.ligas) {
-    const clubes = m.base.clubes.filter((c) => c.liga === liga.id);
-    const times = clubes.map((c) => clubeParaTime(m.base, c.id, '4-3-3', {}, m.ano));
-    const s = simularLiga(times, m.semente * 100 + m.ano);
-    jogosFeitos += s.jogos.length;
+  for (const l of est.ligas) {
+    const clubes = m.base.clubes.filter((c) => l.clubes.includes(c.id));
+    const tabela = ordenar(l.tabela);
+    jogosFeitos += l.jogos.length;
     onProgresso?.({ fase: 'tabelas', jogos: jogosFeitos, transferencias: 0, reformas: 0 });
+    const times = [...l.times.values()];
     const ordemForca = [...times].sort((a, b) => forcaTime(b) - forcaTime(a));
     const copa = simularCopa(ordemForca, m.semente * 31 + m.ano);
-    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0, premios: { timeDoAno: [] }, negocios: [] });
+    registros.push({ ano: m.ano, campeao: tabela[0]!.id, copa: copa.campeao, tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0, premios: { timeDoAno: [] }, negocios: [] });
     const mapa = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
-    const prem = premiar(mapa, s.stats, (clubes.length - 1) * 2, m.ano);
+    const prem = premiar(mapa, l.stats, (clubes.length - 1) * 2, m.ano);
     registros[registros.length - 1]!.premios = prem;
     m.base.jogadores = m.base.jogadores.map((j) => (clubes.some((c) => c.elenco.includes(j.id)) ? atualizarEstrela(j, prem) : j));
   }

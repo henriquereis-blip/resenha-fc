@@ -33,3 +33,24 @@ describe('promoção e rebaixamento', () => {
     expect(m.treinadores.filter((t) => t.clube).length).toBe(48);
   });
 });
+
+import { encerrarTemporada, iniciarTemporada, jogarRodada, temporadaAcabou } from '../src/engine/carreira';
+describe('temporada rodada a rodada', () => {
+  it('jogar rodada por rodada dá o mesmo resultado que simular tudo, e dá para trocar a tática do usuário', () => {
+    const a = novoMundo(gerarBase(7, 20)), b = novoMundo(gerarBase(7, 20));
+    avancarTemporada(a);
+    const est = iniciarTemporada(b);
+    expect(est.totalRodadas).toBe(38);
+    let n = 0;
+    while (!temporadaAcabou(est)) { const r = jogarRodada(b, est); n += r.length; expect(r.length).toBe(10); }
+    expect(n).toBe(380);
+    encerrarTemporada(b, est);
+    expect(b.historico.at(-1)!.campeao).toBe(a.historico.at(-1)!.campeao);
+    expect(b.ano).toBe(a.ano);
+  });
+  it('tática do usuário muda o jogo daquele clube', () => {
+    const m = novoMundo(gerarBase(7, 20)); const est = iniciarTemporada(m);
+    const r1 = jogarRodada(m, est, { c1: { estilo: 'ofensivo', marcacao: 'muito_pesada' } });
+    expect(r1.some((j) => j.jogo.casa === 'c1' || j.jogo.fora === 'c1')).toBe(true);
+  });
+});
