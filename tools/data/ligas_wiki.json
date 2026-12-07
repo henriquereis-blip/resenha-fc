@@ -1626,5 +1626,273 @@
     "cap": 2034
    }
   ]
+ },
+ "CAN": {
+  "pais": "Canada",
+  "liga": "Canadian Premier League",
+  "pagina": "2025 Canadian Premier League season",
+  "clubes": [
+   {
+    "club": "Atlético Ottawa",
+    "title": "Atlético Ottawa",
+    "estadio": "details",
+    "cap": 24000
+   },
+   {
+    "club": "Cavalry FC",
+    "title": "Cavalry FC",
+    "estadio": "details",
+    "cap": 6000
+   },
+   {
+    "club": "Forge FC",
+    "title": "Forge FC",
+    "estadio": "details",
+    "cap": 23218
+   },
+   {
+    "club": "HFX Wanderers FC",
+    "title": "HFX Wanderers FC",
+    "estadio": "details",
+    "cap": 7500
+   },
+   {
+    "club": "Pacific FC",
+    "title": "Pacific FC",
+    "estadio": "details",
+    "cap": 6000
+   },
+   {
+    "club": "Valour FC",
+    "title": "Valour FC",
+    "estadio": "details",
+    "cap": 32343
+   },
+   {
+    "club": "Vancouver FC",
+    "title": "Vancouver FC",
+    "estadio": "details",
+    "cap": 6560
+   },
+   {
+    "club": "York United FC",
+    "title": "York United FC",
+    "estadio": "details",
+    "cap": 4000
+   }
+  ]
+ },
+ "CRC": {
+  "pais": "Costa Rica",
+  "liga": "Liga FPD",
+  "pagina": "2025–26 Liga FPD",
+  "clubes": [
+   {
+    "club": "Alajuelense",
+    "title": "Liga Deportiva Alajuelense",
+    "estadio": "Alajuela",
+    "cap": 18895
+   },
+   {
+    "club": "Cartaginés",
+    "title": "C.S. Cartaginés",
+    "estadio": "Cartago",
+    "cap": 8831
+   },
+   {
+    "club": "Herediano",
+    "title": "C.S. Herediano",
+    "estadio": "Santa Bárbara",
+    "cap": 4250
+   },
+   {
+    "club": "Guadalupe",
+    "title": "Guadalupe F.C.",
+    "estadio": "\"Colleya\" Fonseca",
+    "cap": 4500
+   },
+   {
+    "club": "Liberia",
+    "title": "A.D. Municipal Liberia",
+    "estadio": "Edgardo Baltodano",
+    "cap": 5979
+   },
+   {
+    "club": "Pérez Zeledón",
+    "title": "A.D. Municipal Pérez Zeledón",
+    "estadio": "San Isidro de El General",
+    "cap": 3259
+   },
+   {
+    "club": "Puntarenas",
+    "title": "Puntarenas F.C.",
+    "estadio": "\"Lito\" Pérez",
+    "cap": 4105
+   },
+   {
+    "club": "San Carlos",
+    "title": "A.D. San Carlos",
+    "estadio": "Ciudad Quesada",
+    "cap": 4080
+   },
+   {
+    "club": "Saprissa",
+    "title": "Deportivo Saprissa",
+    "estadio": "San Juan",
+    "cap": 23112
+   },
+   {
+    "club": "Sporting",
+    "title": "Sporting F.C.",
+    "estadio": "San José (Pavas)",
+    "cap": 3000
+   }
+  ]
+ },
+ "HON": {
+  "pais": "Honduras",
+  "liga": "Liga Nacional de Fútbol Profesional de Honduras",
+  "pagina": "2025–26 Honduran Liga Nacional",
+  "clubes": [
+   {
+    "club": "Polícia Nacional",
+    "title": "Polícia Nacional FC (page does not exist)",
+    "estadio": "Comayagua",
+    "cap": 10000
+   },
+   {
+    "club": "Juticalpa",
+    "title": "Juticalpa F.C.",
+    "estadio": "Estadio Juan Ramón Brevé Vargas",
+    "cap": 20000
+   },
+   {
+    "club": "Marathón",
+    "title": "C.D. Marathón",
+    "estadio": "San Pedro Sula",
+    "cap": 15000
+   },
+   {
+    "club": "Motagua",
+    "title": "F.C. Motagua",
+    "estadio": "Tegucigalpa",
+    "cap": 35000
+   },
+   {
+    "club": "Olancho",
+    "title": "Olancho FC",
+    "estadio": "Juticalpa",
+    "cap": 20000
+   },
+   {
+    "club": "Olimpia",
+    "title": "Club Deportivo Olimpia",
+    "estadio": "Tegucigalpa",
+    "cap": 35000
+   },
+   {
+    "club": "C.D. Victoria",
+    "title": "C.D. Victoria",
+    "estadio": "La Ceiba",
+    "cap": 18000
+   },
+   {
+    "club": "Real España",
+    "title": "Real C.D. España",
+    "estadio": "San Pedro Sula",
+    "cap": 26781
+   },
+   {
+    "club": "Atlético Choloma",
+    "title": "Atlético Choloma",
+    "estadio": "Choloma",
+    "cap": 5500
+   },
+   {
+    "club": "UPNFM",
+    "title": "Lobos UPNFM",
+    "estadio": "Choluteca",
+    "cap": 8000
+   }
+  ]
+ },
+ "GUA": {
+  "pais": "Guatemala",
+  "liga": "Liga Nacional de Guatemala",
+  "pagina": "2025–26 Liga Bantrab",
+  "clubes": [
+   {
+    "club": "Achuapa",
+    "title": "C.D. Achuapa",
+    "estadio": "El Progreso",
+    "cap": 7300
+   },
+   {
+    "club": "Antigua",
+    "title": "Antigua GFC",
+    "estadio": "Antigua Guatemala",
+    "cap": 10000
+   },
+   {
+    "club": "Aurora",
+    "title": "Aurora F.C.",
+    "estadio": "Amatitlán",
+    "cap": 12000
+   },
+   {
+    "club": "Cobán Imperial",
+    "title": "C.D. Cobán Imperial",
+    "estadio": "Cobán",
+    "cap": 15000
+   },
+   {
+    "club": "Comunicaciones",
+    "title": "Comunicaciones F.C.",
+    "estadio": "Guatemala City",
+    "cap": 17000
+   },
+   {
+    "club": "Guastatoya",
+    "title": "C.D. Guastatoya",
+    "estadio": "David Cordón Hichos",
+    "cap": 3100
+   },
+   {
+    "club": "Malacateco",
+    "title": "C.D. Malacateco",
+    "estadio": "Malacatán",
+    "cap": 8000
+   },
+   {
+    "club": "Marquense",
+    "title": "C.D. Marquense",
+    "estadio": "San Marcos",
+    "cap": 11000
+   },
+   {
+    "club": "Atlético Mictlán",
+    "title": "Atlético Mictlán",
+    "estadio": "Asunción Mita",
+    "cap": 4000
+   },
+   {
+    "club": "Mixco",
+    "title": "Deportivo Mixco",
+    "estadio": "Santo Domingo de Guzmán",
+    "cap": 5200
+   },
+   {
+    "club": "Municipal",
+    "title": "C.S.D. Municipal",
+    "estadio": "Guatemala City",
+    "cap": 10000
+   },
+   {
+    "club": "Xelajú",
+    "title": "C.S.D. Xelajú MC",
+    "estadio": "Quetzaltenango",
+    "cap": 11220
+   }
+  ]
  }
 }

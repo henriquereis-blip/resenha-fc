@@ -46,8 +46,8 @@ for lid, cs in validos.items():
     pais = cs[0]['pais']; pid, pnome = PAIS.get(pais, (pais[:3].upper(), pais))
     paises[pid] = pnome
     nv = NIVEL.get(lid, 1); ultimo = nv == max(NIVEL.get(x, 1) for x in niveis_pais[pais])
-    nomes = {'BRA1': 'Série A', 'BRA2': 'Série B', 'BRA3': 'Série C', 'BRA4': 'Série D'}
-    ligas.append({'id': lid, 'nome': nomes.get(lid, lid), 'pais': pid, 'nivel': nv, 'clubes': len(cs), 'rebaixados': 0 if ultimo else 4, 'promovidos': 0 if nv == 1 else 4, '_nome_en': cs[0]['liga']})
+    nomes = {'BRA1': 'Série A', 'BRA2': 'Série B', 'BRA3': 'Série C', 'BRA4': 'Série D', 'ES1': 'La Liga', 'GB1': 'Premier League', 'IT1': 'Serie A', 'L1': 'Bundesliga', 'FR1': 'Ligue 1', 'PO1': 'Liga Portugal', 'ARG1': 'Liga Profesional', 'MEX1': 'Liga MX', 'SA1': 'Saudi Pro League', 'NL1': 'Eredivisie', 'BE1': 'Pro League', 'TR1': 'Süper Lig', 'SC1': 'Premiership', 'GR1': 'Super League', 'DK1': 'Superliga', 'C1': 'Super League', 'A1': 'Bundesliga', 'JAP1': 'J1 League', 'KR1': 'HNL', 'RSK1': 'K League 1', 'AUS1': 'A-League', 'MLS1': 'MLS', 'NO1': 'Eliteserien', 'PL1': 'Ekstraklasa', 'RO1': 'SuperLiga', 'RU1': 'Premier Liga', 'SE1': 'Allsvenskan', 'SER1': 'SuperLiga', 'TS1': 'Chance Liga', 'UKR1': 'Premier Liga'}
+    ligas.append({'id': lid, 'nome': nomes.get(lid, 'Primera División'), 'pais': pid, 'nivel': nv, 'clubes': len(cs), 'rebaixados': 0 if ultimo else 4, 'promovidos': 0 if nv == 1 else 4, '_nome_en': cs[0]['liga']})
     # reputacao: escala por valor do elenco (log) e forca da liga
     for c in cs:
         v = max(fnum(c['valor_elenco_eur']), 1e6)

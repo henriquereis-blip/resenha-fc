@@ -1,5 +1,6 @@
 import { avancarTemporada, encerrarTemporada, iniciarTemporada, jogarRodada, novoMundo, temporadaAcabou, type EstadoTemporada, type JogoDaRodada, type Mundo } from '../engine/carreira';
 import { gerarBase } from '../dados/gerar_base';
+import type { BaseDados } from '../dados/formato';
 import { notaGeral } from '../engine/overall';
 import { salarioDe, valorDe } from '../engine/economia';
 import { balanco } from '../engine/financas';
@@ -24,8 +25,13 @@ const estrela = (n?: number) => (n === 2 ? '<span class="est2">★</span>' : n =
 
 function salvar(): void { try { if (J) localStorage.setItem(CHAVE, serializar(J.m, J.nome)); } catch { /* sem storage */ } }
 
+/** Base usada no novo jogo: a base de desenvolvimento (public/base_dev.json), se existir; senão a fictícia. */
+let BASE: BaseDados = gerarBase(1, 20, 3);
+let baseNome = 'fictícia';
+const sel0 = { pais: '', liga: '' };
+
 function novoJogo(seed: number, clubeId: string, nome: string): void {
-  const m = novoMundo(gerarBase(seed, 20, 3), 2026, seed);
+  const m = novoMundo(structuredClone(BASE), 2026, seed);
   const tec = m.treinadores.find((t) => t.clube === clubeId)!; tec.humano = true; tec.nome = nome || 'Você';
   J = { m, est: iniciarTemporada(m), clube: clubeId, nome: nome || 'Você', tatica: {} };
   tela = 'home'; salvar(); desenhar();
@@ -43,10 +49,14 @@ function cabecalho(): string {
 }
 
 function telaNovo(): string {
-  const base = gerarBase(1, 20, 3);
-  const ops = base.clubes.filter((c) => c.liga === 'l1').map((c) => `<option value="${c.id}">${esc(c.nome)} (rep. ${c.reputacao})</option>`).join('');
+  const paises = [...BASE.paises].sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+  if (!BASE.paises.some((p) => p.id === sel0.pais)) sel0.pais = (paises.find((p) => p.id === 'BRA') ?? paises[0]!).id;
+  const ligas = BASE.ligas.filter((l) => l.pais === sel0.pais).sort((a, b) => a.nivel - b.nivel);
+  if (!ligas.some((l) => l.id === sel0.liga)) sel0.liga = ligas[0]!.id;
+  const clubes = BASE.clubes.filter((c) => c.liga === sel0.liga).sort((a, b) => b.reputacao - a.reputacao);
+  const op = (v: string, n: string, atual: string) => `<option value="${esc(v)}" ${v === atual ? 'selected' : ''}>${esc(n)}</option>`;
   const salvo = (() => { try { return localStorage.getItem(CHAVE); } catch { return null; } })();
-  return `<h1>Novo jogo</h1><div class="card"><div class="mut sm">Seu nome</div><input id="nome" value="Henrique"><div class="mut sm">Clube (1ª divisão)</div><select id="clube">${ops}</select><button data-acao="comecar">Começar carreira</button></div>${salvo ? '<button class="sec" data-acao="continuar">Continuar jogo salvo</button>' : ''}<p class="mut sm">Protótipo do motor novo. Base fictícia de 3 divisões; a base real vem da coleta de ligas.</p>`;
+  return `<h1>Novo jogo</h1><div class="card"><div class="mut sm">Seu nome</div><input id="nome" value="Henrique"><div class="mut sm">País</div><select id="pais" data-muda="pais">${paises.map((p) => op(p.id, p.nome, sel0.pais)).join('')}</select><div class="mut sm">Divisão</div><select id="liga" data-muda="liga">${ligas.map((l) => op(l.id, `${l.nome} (${l.clubes} clubes)`, sel0.liga)).join('')}</select><div class="mut sm">Clube</div><select id="clube">${clubes.map((c) => `<option value="${c.id}">${esc(c.nome)} (rep. ${c.reputacao})</option>`).join('')}</select><button data-acao="comecar">Começar carreira</button></div>${salvo ? '<button class="sec" data-acao="continuar">Continuar jogo salvo</button>' : ''}<p class="mut sm">Base ${baseNome}: ${BASE.paises.length} países, ${BASE.ligas.length} divisões, ${BASE.clubes.length} clubes. Protótipo do motor novo.</p>`;
 }
 
 function telaHome(): string {
@@ -115,6 +125,14 @@ function pegarTatica(): void {
   if (J && e && m) J.tatica = { estilo: e as Estilo, marcacao: m as Marcacao };
 }
 
+app.addEventListener('change', (ev) => {
+  const el = ev.target as HTMLElement; const k = el.dataset['muda'];
+  if (!k) return;
+  const v = (el as HTMLSelectElement).value;
+  if (k === 'pais') { sel0.pais = v; sel0.liga = ''; } else sel0.liga = v;
+  desenhar();
+});
+
 app.addEventListener('click', (ev) => {
   const el = (ev.target as HTMLElement).closest('[data-acao],[data-tela]') as HTMLElement | null; if (!el) return;
   ev.preventDefault();
@@ -148,3 +166,6 @@ app.addEventListener('click', (ev) => {
 /* expõe para testes de tela */
 (window as unknown as Record<string, unknown>)['__jogo'] = { avancarTemporada };
 desenhar();
+fetch(`${import.meta.env.BASE_URL}base_dev.json`).then((r) => (r.ok ? r.json() : null)).then((b: BaseDados | null) => {
+  if (b && b.versao === 1 && b.clubes?.length) { BASE = b; baseNome = 'de desenvolvimento (só teste)'; if (tela === 'novo') desenhar(); }
+}).catch(() => { /* sem base de dev: fica a fictícia */ });
