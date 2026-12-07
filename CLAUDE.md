@@ -9,6 +9,7 @@ Dono do projeto: Henrique. Ele prefere respostas diretas, em tom informal (gíri
 - Prioridade: qualidade primeiro (ser o melhor manager de futebol mobile), lucro depois.
 - Concorrente direto: **LigaFoot Manager** (Alexandre Rangel, indie brasileiro, iOS e Android, ligafoot.app): elencos reais, partida ao vivo com troca de tática, 7 dias grátis e Premium vitalício pago uma vez. Modelo pretendido para o nosso: parecido, com preço menor que o deles (R$ 19,90 no Brasil, segundo o Henrique).
 - O Resenha FC atual (HTML/JS, branch `v95-potencia-sem-vies-formacao`, publicado na `main` em 07/12/2026) está CONGELADO como versão final do protótipo. Novas mudanças só no plano do produto comercial (ver `docs/ESTRATEGIA_COMERCIAL.md`).
+- DECISÕES DO DONO (07/12/2026): (1) sem licença: o app sai com base própria e importador de base (a comunidade carrega nomes/escudos/fotos reais por arquivo, como no Brasfoot); (2) o Henrique aparece como criador e desenvolvedor, como pessoa física, e declara o ganho no IR (carnê-leão); abrir empresa só quando faturar mais; (3) pasta com os vídeos do concorrente: Drive `ligafootmanager` (5 gravações de tela, ~5 GB). Análise em `docs/ANALISE_LIGAFOOT.md`.
 - Cuidado jurídico obrigatório antes de vender: nomes e imagem de jogadores, nomes e escudos de clubes e as notas do EA FC 26 NÃO podem ir num app pago sem licença (ver o documento).
 
 ## Regras de trabalho (obrigatórias)
