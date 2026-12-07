@@ -13,6 +13,13 @@ Dono do projeto: Henrique. Ele prefere respostas diretas, em tom informal (gíri
 - ANÁLISE DE CONCORRENTES: prints e vídeos do concorrente ficam no Drive do Henrique em "Resenha FC > Análise de concorrentes" (pasta `1W1pcPrQDVqvtUATVkAfPa9p9QGjCWO1x`), NUNCA no repositório (ele é público). No repositório só vai texto de análise, sem imagem do app deles. Vídeos originais: pasta `ligafootmanager` (Drive).
 - Cuidado jurídico obrigatório antes de vender: nomes e imagem de jogadores, nomes e escudos de clubes e as notas do EA FC 26 NÃO podem ir num app pago sem licença (ver o documento).
 
+## PRÓXIMOS PASSOS DO PRODUTO (pedidos do Henrique, 07/12/2026)
+
+- **NOME DO JOGO:** no futuro vamos trocar "Resenha FC" por um nome mais atrativo, melhor e mais comercial. É o PRIMEIRO passo antes de publicar (checar nome livre nas lojas, domínio e marca no INPI). Até lá o nome de trabalho continua Resenha FC.
+- **RELATÓRIO DE SITUAÇÃO (a entregar quando o Henrique chamar a conversa):** (1) onde está o projeto; (2) quantos % do jogo está pronto na visão do Claude para concorrer com o LigaFoot Manager, com base na análise dos vídeos; (3) separação por ÁREAS DE ATUAÇÃO para trabalhar (motor, base de dados, carreira/mundo, finanças e clube, mercado, telas/interface, loja e cobrança, jurídico, etc.).
+- **BASE DE DADOS (prioridade alta):** o concorrente tem uma base enorme e real; o Henrique precisa de uma base grande, REAL e ATUALIZÁVEL, mesmo paga, mas barata (ele é pessoa física e não quer gastar à toa). Pesquisar opções e custos, separando o que é legal em app comercial (fatos como nome, nascimento, clube, nacionalidade; notas e fotos e escudos têm restrições). Resultado em `docs/BASE_DE_DADOS_OPCOES.md`.
+- Estado do motor novo (`app/`, TypeScript, 54 testes): partida, liga, copa, evolução, economia e estrelas, finanças, mercado, investimentos, diretoria, SAF por negociação, treinadores e mundo vivo. Críticas do Henrique ao concorrente (salário plano, exploit de empréstimo, SAF por botão, estádio que começa pequeno, mecânicas sem efeito) estão em `docs/ANALISE_LIGAFOOT.md`.
+
 ## Regras de trabalho (obrigatórias)
 
 - Responda em português informal e curto. Não faça relatório de esforço; diga o resultado e o próximo passo.
