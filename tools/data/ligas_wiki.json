@@ -611,5 +611,193 @@
     "cap": null
    }
   ]
+ },
+ "SRB": {
+  "pais": "Serbia",
+  "liga": "Serbian SuperLiga",
+  "pagina": "2025–26 Serbian SuperLiga",
+  "clubes": [
+   {
+    "club": "Red Star Belgrade",
+    "title": "Red Star Belgrade",
+    "estadio": "Belgrade",
+    "cap": 51755
+   },
+   {
+    "club": "Čukarički",
+    "title": "FK Čukarički",
+    "estadio": "Belgrade",
+    "cap": 4070
+   },
+   {
+    "club": "IMT",
+    "title": "FK IMT",
+    "estadio": "New Belgrade",
+    "cap": 8030
+   },
+   {
+    "club": "Javor-Matis",
+    "title": "FK Javor Ivanjica",
+    "estadio": "Ivanjica",
+    "cap": 5000
+   },
+   {
+    "club": "Mladost",
+    "title": "FK Mladost Lučani",
+    "estadio": "Lučani",
+    "cap": 6000
+   },
+   {
+    "club": "Napredak",
+    "title": "FK Napredak Kruševac",
+    "estadio": "Kruševac",
+    "cap": 10331
+   },
+   {
+    "club": "Novi Pazar",
+    "title": "FK Novi Pazar",
+    "estadio": "Novi Pazar City Stadium",
+    "cap": 10000
+   },
+   {
+    "club": "OFK Beograd",
+    "title": "OFK Beograd",
+    "estadio": "Belgrade",
+    "cap": 10600
+   },
+   {
+    "club": "Partizan",
+    "title": "FK Partizan",
+    "estadio": "Belgrade",
+    "cap": 29775
+   },
+   {
+    "club": "Radnički Niš",
+    "title": "FK Radnički Niš",
+    "estadio": "Niš",
+    "cap": 18151
+   },
+   {
+    "club": "Spartak ŽK",
+    "title": "FK Spartak Subotica",
+    "estadio": "Subotica",
+    "cap": 13000
+   },
+   {
+    "club": "TSC",
+    "title": "FK TSC",
+    "estadio": "Bačka Topola",
+    "cap": 4500
+   },
+   {
+    "club": "Vojvodina",
+    "title": "FK Vojvodina",
+    "estadio": "Novi Sad",
+    "cap": 14458
+   },
+   {
+    "club": "Železničar",
+    "title": "FK Železničar Pančevo",
+    "estadio": "Pančevo",
+    "cap": 2967
+   }
+  ]
+ },
+ "ROU": {
+  "pais": "Romania",
+  "liga": "Liga I",
+  "pagina": "2025–26 Liga I",
+  "clubes": [
+   {
+    "club": "Botoșani",
+    "title": "FC Botoșani",
+    "estadio": "Botoșani Municipal",
+    "cap": 7782
+   },
+   {
+    "club": "CFR Cluj",
+    "title": "CFR Cluj",
+    "estadio": "Cluj-Napoca",
+    "cap": 22198
+   },
+   {
+    "club": "Csíkszereda Miercurea Ciuc↑",
+    "title": "FK Csíkszereda Miercurea Ciuc",
+    "estadio": "Miercurea Ciuc",
+    "cap": 4000
+   },
+   {
+    "club": "Dinamo București",
+    "title": "FC Dinamo București",
+    "estadio": "Bucharest",
+    "cap": 8207
+   },
+   {
+    "club": "Farul Constanța",
+    "title": "FCV Farul Constanța",
+    "estadio": "Ovidiu",
+    "cap": 4554
+   },
+   {
+    "club": "FCSB",
+    "title": "FCSB",
+    "estadio": "Bucharest",
+    "cap": 55634
+   },
+   {
+    "club": "Hermannstadt",
+    "title": "FC Hermannstadt",
+    "estadio": "Sibiu",
+    "cap": 12363
+   },
+   {
+    "club": "Metaloglobus București↑",
+    "title": "FC Metaloglobus București",
+    "estadio": "Bucharest",
+    "cap": 4500
+   },
+   {
+    "club": "Oțelul Galați",
+    "title": "ASC Oțelul Galați",
+    "estadio": "Galați",
+    "cap": 13500
+   },
+   {
+    "club": "Petrolul Ploiești",
+    "title": "FC Petrolul Ploiești",
+    "estadio": "Ploiești",
+    "cap": 15073
+   },
+   {
+    "club": "Rapid București",
+    "title": "FC Rapid București",
+    "estadio": "Bucharest",
+    "cap": 14047
+   },
+   {
+    "club": "Unirea Slobozia",
+    "title": "AFC Unirea Slobozia",
+    "estadio": "Slobozia",
+    "cap": 6000
+   },
+   {
+    "club": "Universitatea Cluj",
+    "title": "FC Universitatea Cluj",
+    "estadio": "Cluj-Napoca",
+    "cap": 30355
+   },
+   {
+    "club": "Universitatea Craiova",
+    "title": "CS Universitatea Craiova",
+    "estadio": "Craiova",
+    "cap": 30983
+   },
+   {
+    "club": "UTA Arad",
+    "title": "FC UTA Arad",
+    "estadio": "Arad",
+    "cap": 11500
+   }
+  ]
  }
 }
