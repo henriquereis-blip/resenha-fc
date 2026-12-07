@@ -1,0 +1,342 @@
+{
+ "SWE": {
+  "pais": "Sweden",
+  "liga": "Allsvenskan",
+  "pagina": "2025 Allsvenskan",
+  "clubes": [
+   {
+    "club": "AIK",
+    "title": "AIK Fotboll",
+    "estadio": "Solna",
+    "cap": 50000
+   },
+   {
+    "club": "BK Häcken",
+    "title": "BK Häcken",
+    "estadio": "Gothenburg",
+    "cap": 6316
+   },
+   {
+    "club": "Degerfors IF",
+    "title": "Degerfors IF",
+    "estadio": "Degerfors",
+    "cap": 5880
+   },
+   {
+    "club": "Djurgårdens IF",
+    "title": "Djurgårdens IF Fotboll",
+    "estadio": "Stockholm",
+    "cap": 30000
+   },
+   {
+    "club": "GAIS",
+    "title": "GAIS",
+    "estadio": "Gothenburg",
+    "cap": 18454
+   },
+   {
+    "club": "Halmstads BK",
+    "title": "Halmstads BK",
+    "estadio": "Halmstad",
+    "cap": 10873
+   },
+   {
+    "club": "Hammarby IF",
+    "title": "Hammarby Fotboll",
+    "estadio": "Stockholm",
+    "cap": 30000
+   },
+   {
+    "club": "IF Brommapojkarna",
+    "title": "IF Brommapojkarna",
+    "estadio": "Stockholm",
+    "cap": 5000
+   },
+   {
+    "club": "IF Elfsborg",
+    "title": "IF Elfsborg",
+    "estadio": "Borås",
+    "cap": 16200
+   },
+   {
+    "club": "IFK Göteborg",
+    "title": "IFK Göteborg",
+    "estadio": "Gothenburg",
+    "cap": 18454
+   },
+   {
+    "club": "IFK Norrköping",
+    "title": "IFK Norrköping",
+    "estadio": "Norrköping",
+    "cap": 16000
+   },
+   {
+    "club": "IFK Värnamo",
+    "title": "IFK Värnamo",
+    "estadio": "Värnamo",
+    "cap": 5000
+   },
+   {
+    "club": "IK Sirius",
+    "title": "IK Sirius Fotboll",
+    "estadio": "Uppsala",
+    "cap": 10522
+   },
+   {
+    "club": "Malmö FF",
+    "title": "Malmö FF",
+    "estadio": "Malmö",
+    "cap": 22500
+   },
+   {
+    "club": "Mjällby AIF",
+    "title": "Mjällby AIF",
+    "estadio": "Hällevik",
+    "cap": 7500
+   },
+   {
+    "club": "Östers IF",
+    "title": "Östers IF",
+    "estadio": "Växjö",
+    "cap": 12000
+   }
+  ]
+ },
+ "NOR": {
+  "pais": "Norway",
+  "liga": "Eliteserien",
+  "pagina": "2025 Eliteserien",
+  "clubes": [
+   {
+    "club": "Bodø/Glimt",
+    "title": "FK Bodø/Glimt",
+    "estadio": "Bodø",
+    "cap": null
+   },
+   {
+    "club": "Brann",
+    "title": "SK Brann",
+    "estadio": "Bergen",
+    "cap": null
+   },
+   {
+    "club": "Bryne",
+    "title": "Bryne FK",
+    "estadio": "Rogaland",
+    "cap": null
+   },
+   {
+    "club": "Fredrikstad",
+    "title": "Fredrikstad FK",
+    "estadio": "Østfold",
+    "cap": null
+   },
+   {
+    "club": "HamKam",
+    "title": "Hamarkameratene",
+    "estadio": "Hamar",
+    "cap": null
+   },
+   {
+    "club": "Haugesund",
+    "title": "FK Haugesund",
+    "estadio": "Rogaland",
+    "cap": null
+   },
+   {
+    "club": "KFUM Oslo",
+    "title": "KFUM-Kameratene Oslo",
+    "estadio": "Oslo",
+    "cap": null
+   },
+   {
+    "club": "Kristiansund",
+    "title": "Kristiansund BK",
+    "estadio": "Møre og Romsdal",
+    "cap": null
+   },
+   {
+    "club": "Molde",
+    "title": "Molde FK",
+    "estadio": "Møre og Romsdal",
+    "cap": null
+   },
+   {
+    "club": "Rosenborg",
+    "title": "Rosenborg BK",
+    "estadio": "Trondheim",
+    "cap": null
+   },
+   {
+    "club": "Sandefjord",
+    "title": "Sandefjord Fotball",
+    "estadio": "Vestfold",
+    "cap": null
+   },
+   {
+    "club": "Sarpsborg 08",
+    "title": "Sarpsborg 08 FF",
+    "estadio": "Sarpsborg",
+    "cap": null
+   },
+   {
+    "club": "Strømsgodset",
+    "title": "Strømsgodset Toppfotball",
+    "estadio": "Drammen",
+    "cap": null
+   },
+   {
+    "club": "Tromsø",
+    "title": "Tromsø IL",
+    "estadio": "Troms",
+    "cap": null
+   },
+   {
+    "club": "Viking",
+    "title": "Viking FK",
+    "estadio": "Stavanger",
+    "cap": null
+   },
+   {
+    "club": "Vålerenga",
+    "title": "Vålerenga Fotball",
+    "estadio": "Oslo",
+    "cap": null
+   }
+  ]
+ },
+ "FIN": {
+  "pais": "Finland",
+  "liga": "Veikkausliiga",
+  "pagina": "2025 Veikkausliiga",
+  "clubes": [
+   {
+    "club": "IF Gnistan",
+    "title": "IF Gnistan",
+    "estadio": "Oulunkylä, Helsinki",
+    "cap": 2700
+   },
+   {
+    "club": "FC Haka",
+    "title": "FC Haka",
+    "estadio": "Valkeakoski",
+    "cap": 3516
+   },
+   {
+    "club": "HJK",
+    "title": "Helsingin Jalkapalloklubi",
+    "estadio": "Töölö, Helsinki",
+    "cap": 10770
+   },
+   {
+    "club": "Ilves",
+    "title": "Ilves (football)",
+    "estadio": "Tampere",
+    "cap": 8000
+   },
+   {
+    "club": "FC Inter Turku",
+    "title": "FC Inter Turku",
+    "estadio": "Turku",
+    "cap": 9372
+   },
+   {
+    "club": "FF Jaro",
+    "title": "FF Jaro",
+    "estadio": "Jakobstad (Pietarsaari)",
+    "cap": 5000
+   },
+   {
+    "club": "KuPS",
+    "title": "Kuopion Palloseura",
+    "estadio": "Kuopio",
+    "cap": 4778
+   },
+   {
+    "club": "IFK Mariehamn",
+    "title": "IFK Mariehamn",
+    "estadio": "Mariehamn",
+    "cap": 1650
+   },
+   {
+    "club": "AC Oulu",
+    "title": "AC Oulu",
+    "estadio": "Oulu",
+    "cap": 5000
+   },
+   {
+    "club": "SJK",
+    "title": "Seinäjoen Jalkapallokerho",
+    "estadio": "Seinäjoki",
+    "cap": 6075
+   },
+   {
+    "club": "VPS",
+    "title": "Vaasan Palloseura",
+    "estadio": "Vaasa",
+    "cap": 6005
+   }
+  ]
+ },
+ "ISL": {
+  "pais": "Iceland",
+  "liga": "Besta deild karla",
+  "pagina": "2025 Besta deild karla",
+  "clubes": [
+   {
+    "club": "Afturelding",
+    "title": "Ungmennafélagið Afturelding",
+    "estadio": "Mosfellsbær",
+    "cap": null
+   },
+   {
+    "club": "FH",
+    "title": "FH (men's football)",
+    "estadio": "Hafnarfjörður",
+    "cap": null
+   },
+   {
+    "club": "Fram",
+    "title": "Knattspyrnufélagið Fram",
+    "estadio": "Reykjavík",
+    "cap": null
+   },
+   {
+    "club": "ÍBV",
+    "title": "ÍBV (men's football)",
+    "estadio": "Vestmannaeyjar",
+    "cap": null
+   },
+   {
+    "club": "KA",
+    "title": "Knattspyrnufélag Akureyrar",
+    "estadio": "Akureyri",
+    "cap": null
+   },
+   {
+    "club": "KR",
+    "title": "Knattspyrnufélag Reykjavíkur",
+    "estadio": "Reykjavík",
+    "cap": null
+   },
+   {
+    "club": "Stjarnan",
+    "title": "Stjarnan (men's football)",
+    "estadio": "Garðabær",
+    "cap": null
+   },
+   {
+    "club": "Valur",
+    "title": "Valur (men's football)",
+    "estadio": "Reykjavík",
+    "cap": null
+   },
+   {
+    "club": "Víkingur Reykjavík",
+    "title": "Knattspyrnufélagið Víkingur",
+    "estadio": "Reykjavík",
+    "cap": null
+   }
+  ]
+ }
+}
