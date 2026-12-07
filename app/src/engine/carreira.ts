@@ -9,14 +9,16 @@ import type { Pos, Time } from './types';
 import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
 import { janela, devolverEmprestimos, type Negocio } from './mercado';
 import { concluirObras, efeitos, iniciarObra, INVESTIMENTOS, nivelDe } from './investimentos';
+import { criarTreinadores, rodadaDeTreinadores, type Treinador, type EventoTreino } from './treinadores';
 import { balanco, type Balanco } from './financas';
 import { valorDe, salarioDe } from './economia';
 
 export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; negocios: Negocio[]; }
-export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; iaInveste?: boolean; }
+export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; iaInveste?: boolean; treinadores: Treinador[]; eventosTreinadores: EventoTreino[]; }
 
 export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
-  return { base: structuredClone(base), ano, historico: [], semente };
+  const rng = createRng(semente + 7);
+  return { base: structuredClone(base), ano, historico: [], semente, treinadores: criarTreinadores(rng, base.clubes), eventosTreinadores: [] };
 }
 
 const FORCA_POS: Pos[] = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
@@ -55,6 +57,13 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
         r.vendas++;
       }
     });
+  }
+  /* treinadores: avaliação da diretoria, demissões e contratações */
+  {
+    const r = registros[0]!;
+    const caixaPorClube: Record<string, { caixa: number; receita: number }> = {};
+    for (const c of m.base.clubes) caixaPorClube[c.id] = { caixa: c.caixa ?? 0, receita: r.balancos[c.id]?.receitas.total ?? 1 };
+    m.eventosTreinadores.push(...rodadaDeTreinadores(m.treinadores, m.base.clubes, r.tabela, r.campeao, caixaPorClube, rng, m.ano));
   }
   /* IA investe quando tem sobra de caixa: prioriza o que tem menos nível */
   if (m.iaInveste !== false) for (const r of registros) for (const l of r.tabela) {

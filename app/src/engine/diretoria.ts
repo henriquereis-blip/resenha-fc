@@ -11,17 +11,17 @@ export interface Avaliacao { confianca: number; mensagem: string; demitido: bool
 export interface EstadoDiretoria { confianca: number; temporadasNoCargo: number; }
 
 /** Avaliação de fim de temporada. Confiança tem inércia (60% anterior, 40% resultado), proteção no 1º ano e peso extra para
- *  rebaixamento e clube grande. Demissão: confiança < 22 (< 12 no 1º ano) ou rebaixamento de clube que não era candidato. */
+ *  rebaixamento e clube grande. Demissão: confiança < 40 (< 25 no 1º ano) ou rebaixamento de clube que não era candidato. */
 export function avaliar(est: EstadoDiretoria, posicao: number, meta: number, nClubes: number, caixa: number, receita: number): Avaliacao {
   const rebaixado = posicao > nClubes - 4;
   const saldo = meta - posicao;                                         // positivo = acima da meta
-  let resultado = 55 + saldo * (saldo >= 0 ? 4 : 5);
+  let resultado = 48 + saldo * (saldo >= 0 ? 4 : 7);
   if (rebaixado) resultado -= 18;
   if (caixa < -receita * 0.3) resultado -= 10;                          // dívida pesada
   if (posicao === 1) resultado += 15;
   resultado = Math.max(0, Math.min(100, resultado));
   const confianca = Math.round(est.confianca * 0.6 + resultado * 0.4);
-  const limite = est.temporadasNoCargo === 0 ? 12 : 22;
+  const limite = est.temporadasNoCargo === 0 ? 25 : 40;
   const demitido = confianca < limite;
   const mensagem = demitido ? 'A diretoria perdeu a confiança e demitiu você.'
     : confianca >= 75 ? 'A diretoria está muito satisfeita.'
