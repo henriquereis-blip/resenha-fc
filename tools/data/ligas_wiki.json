@@ -338,5 +338,278 @@
     "cap": null
    }
   ]
+ },
+ "POL": {
+  "pais": "Poland",
+  "liga": "Ekstraklasa",
+  "pagina": "2025–26 Ekstraklasa",
+  "clubes": [
+   {
+    "club": "Bruk-Bet Termalica Nieciecza",
+    "title": "Bruk-Bet Termalica Nieciecza",
+    "estadio": "Nieciecza",
+    "cap": 4666
+   },
+   {
+    "club": "Cracovia",
+    "title": "KS Cracovia",
+    "estadio": "Kraków",
+    "cap": 15016
+   },
+   {
+    "club": "GKS Katowice",
+    "title": "GKS Katowice",
+    "estadio": "Katowice",
+    "cap": 15048
+   },
+   {
+    "club": "Górnik Zabrze",
+    "title": "Górnik Zabrze",
+    "estadio": "Zabrze",
+    "cap": null
+   },
+   {
+    "club": "Jagiellonia Białystok",
+    "title": "Jagiellonia Białystok",
+    "estadio": "Białystok",
+    "cap": 22372
+   },
+   {
+    "club": "Korona Kielce",
+    "title": "Korona Kielce",
+    "estadio": "Kielce",
+    "cap": 15700
+   },
+   {
+    "club": "Lech Poznań",
+    "title": "Lech Poznań",
+    "estadio": "Poznań",
+    "cap": 42837
+   },
+   {
+    "club": "Lechia Gdańsk",
+    "title": "Lechia Gdańsk",
+    "estadio": "Gdańsk",
+    "cap": 41620
+   },
+   {
+    "club": "Legia Warsaw",
+    "title": "Legia Warsaw",
+    "estadio": "Warsaw",
+    "cap": 31006
+   },
+   {
+    "club": "Motor Lublin",
+    "title": "Motor Lublin",
+    "estadio": "Lublin",
+    "cap": 15247
+   },
+   {
+    "club": "Piast Gliwice",
+    "title": "Piast Gliwice",
+    "estadio": "Gliwice",
+    "cap": 9913
+   },
+   {
+    "club": "Pogoń Szczecin",
+    "title": "Pogoń Szczecin",
+    "estadio": "Szczecin",
+    "cap": 21163
+   },
+   {
+    "club": "Radomiak Radom",
+    "title": "Radomiak Radom",
+    "estadio": "Radom",
+    "cap": 14440
+   },
+   {
+    "club": "Raków Częstochowa",
+    "title": "Raków Częstochowa",
+    "estadio": "Częstochowa",
+    "cap": 5500
+   },
+   {
+    "club": "Widzew Łódź",
+    "title": "Widzew Łódź",
+    "estadio": "Łódź",
+    "cap": 18018
+   },
+   {
+    "club": "Wisła Płock",
+    "title": "Wisła Płock",
+    "estadio": "Płock",
+    "cap": 15004
+   },
+   {
+    "club": "Zagłębie Lubin",
+    "title": "Zagłębie Lubin",
+    "estadio": "Lubin",
+    "cap": 16086
+   }
+  ]
+ },
+ "CZE": {
+  "pais": "Czech Republic",
+  "liga": "Czech First League",
+  "pagina": "2025–26 Czech First League",
+  "clubes": [
+   {
+    "club": "FK Dukla Prague",
+    "title": "FK Dukla Prague",
+    "estadio": "Prague (Dejvice)",
+    "cap": 8150
+   },
+   {
+    "club": "FC Hradec Králové",
+    "title": "FC Hradec Králové",
+    "estadio": "Hradec Králové",
+    "cap": 9300
+   },
+   {
+    "club": "FK Jablonec",
+    "title": "FK Jablonec",
+    "estadio": "Jablonec nad Nisou",
+    "cap": 5690
+   },
+   {
+    "club": "MFK Karviná",
+    "title": "MFK Karviná",
+    "estadio": "Karviná",
+    "cap": 4833
+   },
+   {
+    "club": "FC Slovan Liberec",
+    "title": "FC Slovan Liberec",
+    "estadio": "Liberec",
+    "cap": 9900
+   },
+   {
+    "club": "FK Mladá Boleslav",
+    "title": "FK Mladá Boleslav",
+    "estadio": "Mladá Boleslav",
+    "cap": 5000
+   },
+   {
+    "club": "SK Sigma Olomouc",
+    "title": "SK Sigma Olomouc",
+    "estadio": "Olomouc",
+    "cap": 12474
+   },
+   {
+    "club": "FC Baník Ostrava",
+    "title": "FC Baník Ostrava",
+    "estadio": "Ostrava",
+    "cap": 15081
+   },
+   {
+    "club": "FK Pardubice",
+    "title": "FK Pardubice",
+    "estadio": "Pardubice",
+    "cap": 4620
+   },
+   {
+    "club": "FC Viktoria Plzeň",
+    "title": "FC Viktoria Plzeň",
+    "estadio": "Plzeň",
+    "cap": 11597
+   },
+   {
+    "club": "SK Slavia Prague",
+    "title": "SK Slavia Prague",
+    "estadio": "Prague (Vršovice)",
+    "cap": 19370
+   },
+   {
+    "club": "1. FC Slovácko",
+    "title": "1. FC Slovácko",
+    "estadio": "Uherské Hradiště",
+    "cap": 8000
+   },
+   {
+    "club": "AC Sparta Prague",
+    "title": "AC Sparta Prague",
+    "estadio": "Prague (Letná)",
+    "cap": 18349
+   },
+   {
+    "club": "FK Teplice",
+    "title": "FK Teplice",
+    "estadio": "Teplice",
+    "cap": 17078
+   },
+   {
+    "club": "FC Zlín",
+    "title": "FC Zlín",
+    "estadio": "Zlín",
+    "cap": 5898
+   }
+  ]
+ },
+ "CRO": {
+  "pais": "Croatia",
+  "liga": "Croatian Football League",
+  "pagina": "2025–26 Croatian Football League",
+  "clubes": [
+   {
+    "club": "Rank",
+    "title": "Counties of Croatia",
+    "estadio": "Counties of Croatia",
+    "cap": null
+   },
+   {
+    "club": "1",
+    "title": "City of Zagreb",
+    "estadio": "City of Zagreb",
+    "cap": null
+   },
+   {
+    "club": "2",
+    "title": "Istria County",
+    "estadio": "Istria",
+    "cap": null
+   },
+   {
+    "club": "Koprivnica-Križevci",
+    "title": "Koprivnica-Križevci County",
+    "estadio": "Slaven Belupo",
+    "cap": null
+   },
+   {
+    "club": "Osijek-Baranja",
+    "title": "Osijek-Baranja County",
+    "estadio": "Osijek",
+    "cap": null
+   },
+   {
+    "club": "Primorje-Gorski Kotar",
+    "title": "Primorje-Gorski Kotar County",
+    "estadio": "Rijeka",
+    "cap": null
+   },
+   {
+    "club": "Split-Dalmatia",
+    "title": "Split-Dalmatia County",
+    "estadio": "Hajduk Split",
+    "cap": null
+   },
+   {
+    "club": "Varaždin",
+    "title": "Varaždin County",
+    "estadio": null,
+    "cap": null
+   },
+   {
+    "club": "Vukovar-Srijem",
+    "title": "Vukovar-Srijem County",
+    "estadio": "Vukovar 1991",
+    "cap": null
+   },
+   {
+    "club": "Zagreb County",
+    "title": "Zagreb County",
+    "estadio": "Gorica",
+    "cap": null
+   }
+  ]
  }
 }
