@@ -193,6 +193,9 @@ function slotScore(p,slot,phil,w){
 }
 function bestForSlot(ids,slot,used,phil,w){let best=null,bs=-1e9;for(const id of ids){if(used.has(id))continue;const s=slotScore(P(id),slot,phil,w);if(s>bs){bs=s;best=id}}return best}
 function autoPick(c){
+  {const n0=c.squad.length;
+  c.squad=c.squad.filter(id=>P(id)); /* v126: id vazio nunca entra na escalação (antes gerava null quando o elenco ficava curto) */
+  if(c.squad.length<n0){(G._nullLog=G._nullLog||[]).push({s:G.season,r:G.round,club:c.name,lost:n0-c.squad.length,stack:(new Error().stack||'').split('\n').slice(2,7).map(x=>x.trim().slice(0,60)).join(' < ')});if(G._nullLog.length>10)G._nullLog.shift()}}   /* v140: detector da origem do id vazio (G._nullLog) */
   const slots=slotsOf(c.formation);const used=new Set();const xi=[];
   const wn=wantsOf(c.formation);for(const [i,sl] of slots.entries()){const id=bestForSlot(c.squad,sl,used,c.phil,wn[i]);xi.push(id);used.add(id)}
   const rest=c.squad.filter(id=>!used.has(id));const bench=[];
@@ -251,7 +254,7 @@ function styleMod(my,opp){
   else if(my==='Defensivo'){m.atk=0.96;m.def=1.05;m.rate=0.9}
   else if(my==='Contra-ataque'){m.atk=(opp==='Ofensivo'||opp==='Posse')?1.06:0.98;m.def=1.01;m.rate=0.96}
   /* v98: Posse com retorno real: mais controle de meio (1.12) e menos chute sofrido (def 1.04 reduz a taxa do adversário); contra Contra-ataque o ganho some (espaço nas costas) */
-  else if(my==='Posse'){m.mid=1.12;m.def=1.04;m.rate=1.06;if(opp==='Contra-ataque')m.def=1.0;if(opp==='Defensivo')m.atk=0.97}
+  else if(my==='Posse'){m.mid=1.18;m.def=1.06;m.rate=1.10;if(opp==='Contra-ataque')m.def=1.0;if(opp==='Defensivo')m.atk=0.97}
   return m;
 }
 function mkSide(c){return {club:c,formation:c.formation,slots:slotsOf(c.formation),style:c.style,lineup:c.squad.slice(0,11),bench:c.squad.slice(11,18),subs:0,reds:0,sent:[],used:[],outs:[]}}
@@ -373,8 +376,11 @@ function financeRound(m){
   const home=m.h.club.id===c.id;
   if(home){
     const opp=m.a.club;
-    let occ=0.35+(c.humor/100)*0.55-(f.price-60)/260+0.04*(opp.rep-68)/6;
-    occ=clamp(occ,0.12,1);att=Math.round(c.cap*occ);gate=att*f.price/1e6;inc+=gate;
+    /* v112: ingresso padrão automático por competição e fase (ext86); o público depende da torcida, do adversário,
+       da importância do jogo e do nível de preço escolhido (tier A1/A2/B3…), sem input por partida */
+    const tk=ticketInfo86(c,m);
+    let occ=(0.35+(c.humor/100)*0.55+0.04*(opp.rep-68)/6)*tk.demand*tk.fill;
+    occ=clamp(occ,0.12,1);att=Math.round(c.cap*occ);gate=att*tk.price/1e6;inc+=gate;
   }
   let bonus=0;const won=(home&&m.hg>m.ag)||(!home&&m.ag>m.hg);
   if(G.sponsor&&G.sponsor.perWin&&won)bonus+=G.sponsor.perWin;
@@ -425,7 +431,7 @@ function sellPlayer(offerId){
   const top=c.squad.map(id=>P(id)).sort((a,b)=>b.ovr-a.ovr).slice(0,3).map(x=>x.id);
   c.squad=c.squad.filter(id=>id!==o.pid);const b=C(o.buyer);b.squad.push(o.pid);p.club=b.id;p.listed=false;
   G.fin.caixa=+(G.fin.caixa+o.fee).toFixed(2);
-  if(top.includes(o.pid)){c.humor=clamp(c.humor-6,5,100);G.board.conf=clamp(G.board.conf-3,0,100);addNews('A torcida reclamou da venda de '+p.name+'.')}
+  if(typeof fanSale100==='function')fanSale100(p,c,top.includes(o.pid));   // v139: ídolo/xodó pesa pelo carinho da torcida (ext100)
   G.offers=G.offers.filter(x=>x.pid!==o.pid);
   return null;
 }
@@ -572,6 +578,7 @@ function newSeason(){
     else p.ovr=clamp(p.ovr-ri(0,2),40,92);
   }
   for(const c of G.clubs){
+    {const n0=c.squad.length;c.squad=c.squad.filter(id=>P(id));if(c.squad.length<n0){(G._nullLog=G._nullLog||[]).push({s:G.season,r:G.round,club:c.name,lost:n0-c.squad.length,stack:'newSeason'});if(G._nullLog.length>10)G._nullLog.shift()}} /* v126: id sem jogador (referência solta) é descartado em vez de quebrar a virada; causa de origem em investigação */
     const keep=[],drop=[];
     for(const id of c.squad){const p=P(id);if(p.age>=35&&Math.random()<(p.age>=39?1:p.age>=37?0.7:0.3))drop.push(id);else keep.push(id)}
     c.squad=keep;drop.forEach(id=>{delete G.players[id]});

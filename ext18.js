@@ -25,7 +25,8 @@ function cupInit(){
   const B=G.clubs.filter(c=>c.div===1).sort((a,b)=>b.rep-a.rep).slice(0,8).map(c=>c.id);
   const Cc=G.clubs.filter(c=>c.div===2).sort((a,b)=>b.rep-a.rep).slice(0,4).map(c=>c.id);
   let t=[...A,...B,...Cc];
-  if(G.user!=null&&!t.includes(G.user)){t.pop();t.push(G.user)}
+  /* v146: o técnico no exterior não entra na Copa do Brasil (antes o clube estrangeiro entrava na chave e travava o jogo na volta) */
+  if(G.user!=null&&!G.abroad&&G.clubs[G.user]&&G.clubs[G.user].div<=3&&!t.includes(G.user)){t.pop();t.push(G.user)}
   t=shuffle(t);const pairs=[];for(let i=0;i<t.length;i+=2)pairs.push([t[i],t[i+1]]);
   G.cup={s:G.season,st:0,pairs,hist:[],champ:null,out:null,prize:0};
 }
@@ -146,7 +147,7 @@ function finishExtra(){
     }else{
       k.log.unshift({label:KNAMES[k.st],res:results.map(r=>({h:r.h,a:r.a,hg:r.hg,ag:r.ag,pen:r.pen}))});
       if(adv){prize+=[4,6,10,15][k.st]*scl;note=k.st===3?'CAMPEÃO DA '+COMPN[k.comp].toUpperCase()+'!':'Você avançou para '+KNAMES[k.st+1]+'.';
-        if(k.st===3){prize+=(k.comp==='LIB'?35:14);k.champ=true;k.alive=false;k.phase='done';c.humor=clamp(c.humor+14,5,100);G.board.conf=clamp(G.board.conf+10,0,100);paperLine(c.name+' é campeão da '+COMPN[k.comp]+'!','Taça continental e festa da torcida.');G.trophyCont=(G.trophyCont||0)+1}
+        if(k.st===3){prize+=(k.comp==='LIB'?35:14);k.champ=true;k.alive=false;k.phase='done';if(k.comp==='LIB')(G.libHist=G.libHist||[]).push({s:G.season,cid:c.id});c.humor=clamp(c.humor+14,5,100);G.board.conf=clamp(G.board.conf+10,0,100);paperLine(c.name+' é campeão da '+COMPN[k.comp]+'!','Taça continental e festa da torcida.');G.trophyCont=(G.trophyCont||0)+1}
         else k.st++}
       else{note='Eliminado na fase "'+KNAMES[k.st]+'" da '+COMPN[k.comp]+'.';k.phase='done';k.alive=false;addNews(COMPN[k.comp]+': eliminação nas '+KNAMES[k.st].toLowerCase()+'.')}}
   }
@@ -175,7 +176,13 @@ function qualInit(){ // início de carreira: tradição define a vaga continenta
     if(i<6)contInit('LIB');else if(i<12)contInit('SUL')}
 }
 hookAround('startCareer','sc18',function(next,__a){next();try{qualInit()}catch(e){console.error('qi '+e.message)}save()});
-hookAround('takeJob','tj18',function(next,__a){const r=next();try{G._lg=null;G._x=null;fcClean();G.fc=[];G.cont=null;if(G.cup&&!userInPairs(G.cup.pairs)&&G.cup.st<5){}}catch(e){}return r});
+hookAround('takeJob','tj18',function(next,__a){const r=next();try{G._lg=null;G._x=null;fcClean();G.fc=[];G.cont=null;
+  /* v146: ao voltar do exterior, tira da Copa do Brasil qualquer clube que não exista mais (troca por um brasileiro fora da chave) */
+  if(G.cup&&G.cup.pairs&&!G.abroad){const ok=id=>G.clubs[id]&&G.clubs[id].div<=3,inC=new Set(G.cup.pairs.flat());
+    const spare=G.clubs.filter(c=>c.div<=2&&!inC.has(c.id)).sort((a,b)=>b.rep-a.rep).map(c=>c.id);
+    G.cup.pairs=G.cup.pairs.map(p=>p.map(id=>ok(id)?id:(spare.shift()??id)));
+    if(G.cup.champ!=null&&!ok(G.cup.champ))G.cup.champ=null;if(G.cup.out!=null&&!ok(G.cup.out))G.cup.out=null}
+}catch(e){console.error('tj18 '+e.message)}return r});
 hookAround('loadSave','ls18',function(next,__a){const ok=next();if(ok){try{G._lg=null;G._x=null;if(!G.cup)cupInit()}catch(e){}}return ok});
 
 hookAround('save','sv18',function(next,__a){const sw=(G&&G._lg)?G.fixtures[G.round]:null;if(sw)G.fixtures[G.round]=G._lg;try{return next()}finally{if(sw)G.fixtures[G.round]=sw}});

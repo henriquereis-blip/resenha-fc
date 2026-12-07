@@ -10,14 +10,14 @@ function vEstadio(){
   const c=userClub(),sec=stadSectors(c),l=G.fin.last;
   return `<div class="wrap"><h2>${c.name} · ${(c.cap*1000).toLocaleString('pt-BR')} lugares</h2>
   <div class="card"><div class="k">Capacidade por setor</div>${Object.entries(sec).map(([k,v])=>`<div class="res"><span>${k}</span><b>${v.toLocaleString('pt-BR')}</b></div>`).join('')}</div>
-  <div class="card"><div class="k">Preço do ingresso (médio): R$ ${G.fin.price}</div><input type="range" id="price" min="20" max="200" step="5" value="${G.fin.price}"><p class="news">Torcida ${c.humor}/100. ${l&&l.home?'Último público: '+l.att.toLocaleString('pt-BR')+' ('+Math.round(l.att/(c.cap*1000)*100)+'% de ocupação).':''}</p></div>
+  ${tierCard86(userClub())}
   <div class="card"><div class="k">Ampliar estádio</div><p class="news">+2.000 lugares por ${mi(expandCost(c))}. Mais obras = mais bilheteria, mas também mais manutenção.</p><button class="btn big" data-a="expand">Expandir estádio</button></div>
   <div class="card"><div class="k">Naming rights</div>${G.naming?`<div class="res"><span>${esc(G.naming.name)}</span><b>${mi(G.naming.val)}/ano</b></div>`:`<p class="news">Vende o nome do estádio e recebe por ano, mas a torcida odeia.</p><button class="btn big ghost" data-a="naming">Vender naming rights</button>`}</div>
   <p class="foot">Em breve: shows e eventos (com mando de campo prejudicado), reforma de setores, estacionamento.</p></div>`;
 }
 function vJuniores(){
   const c=userClub();
-  return `<div class="wrap"><h2>Juniores · vagas ${c.youth.length}/20</h2>${c.youth.map((y,i)=>`<div class="mrow"><span class="pos">${ROLEABB[y.role]}</span><span class="nm">${esc(y.name)}<small>${y.age}a · ${y.tr.map(t=>TN[t][0]).join('/')} · valor ${mi(y.value)} · ${'★'.repeat(y.stars)}${'☆'.repeat(5-y.stars)}</small>${bar(y.dev)}</span><span class="col"><button class="btn sm" data-a="ypromote" data-i="${i}">Promover</button><button class="btn sm ghost" data-a="ydismiss" data-i="${i}">Dispensar</button></span></div>`).join('')}
+  return `<div class="wrap"><h2>Juniores · vagas ${c.youth.length}/20</h2>${c.youth.map((y,i)=>`<div class="mrow"><span class="pos">${ROLEABB[y.role]}</span><span class="nm">${esc(y.name)}<small>${y.age}a · ${y.tr.map(t=>TN[t][0]).join('/')} · valor ${mi(y.value)} · ${'★'.repeat(y.stars)}${'☆'.repeat(5-y.stars)}</small>${bar(y.dev)}</span><span class="col"><button class="btn sm ghost" data-a="yinfo" data-i="${i}">Prazo</button><button class="btn sm" data-a="ypromote" data-i="${i}">Promover</button><button class="btn sm ghost" data-a="ydismiss" data-i="${i}">Dispensar</button></span></div>`).join('')}
   <button class="btn ghost" data-a="yscout">Buscar jovem (olheiro · R$ 0,05 mi)</button><p class="foot">Estrelas indicam o potencial. Desenvolvimento sobe com o tempo; promover cedo gera um jogador mais fraco.</p></div>`;
 }
 S.rk='geral';S.rs='pais';

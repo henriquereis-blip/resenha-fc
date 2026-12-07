@@ -3,7 +3,7 @@ const NTW=[6,17,25,29,34];            // rodada do campeonato em que cai cada da
 const NATF={'Arrascaeta':'URU','De La Cruz':'URU','Gustavo Gómez':'PAR','Germán Cano':'ARG','Calleri':'ARG','Richard Ríos':'COL','Rodrigo Garro':'ARG','Jhon Arias':'COL','Savarino':'VEN','Flaco López':'ARG','Borré':'COL','Emiliano Martínez':'ARG','Rossi':'ARG','Agustín Rossi':'ARG','Ramón Sosa':'PAR','Enner Valencia':'ECU','Pulgar':'CHI','Memphis Depay':'NED'};
 const natOf=p=>p.nat||NATF[String(p.name).replace('*','')]||'BRA';
 const QT=['BRA','ARG','URU','COL','ECU','PAR','CHI','PER','BOL','VEN'];
-const NR0={BRA:0,ARG:80,URU:76,COL:76,ECU:72,PAR:69,CHI:66,PER:64,BOL:62,VEN:63,FRA:84,ESP:83,ENG:82,POR:81,GER:80,ITA:79,NED:79,BEL:77,CRO:76,MEX:73,USA:72,JPN:72,KOR:70,SEN:71,MAR:72,CAN:66,CRC:61,PAN:61,JAM:59,AUS:66,SUI:73,DEN:74,TUR:72,SCO:70,AUT:72,GRE:66,CHN:58,EGY:70,RSA:62};
+const NR0={BRA:0,ARG:80,URU:76,COL:76,ECU:72,PAR:69,CHI:66,PER:64,BOL:62,VEN:63,FRA:84,ESP:83,ENG:82,POR:81,GER:80,ITA:79,NED:79,BEL:77,CRO:76,MEX:73,USA:72,JPN:72,KOR:70,SEN:71,MAR:72,CAN:66,CRC:61,PAN:61,JAM:59,AUS:68,SUI:73,DEN:74,TUR:72,SCO:70,AUT:72,GRE:66,CHN:58,EGY:70,RSA:62};
 const FRI=['FRA','ESP','ENG','POR','GER','ITA','NED','BEL','CRO','MEX','USA','JPN','SEN','MAR','SUI','DEN','KOR','AUS'];
 const NTN={BRA:'Brasil',ARG:'Argentina',URU:'Uruguai',COL:'Colômbia',ECU:'Equador',PAR:'Paraguai',CHI:'Chile',PER:'Peru',BOL:'Bolívia',VEN:'Venezuela',FRA:'França',ESP:'Espanha',ENG:'Inglaterra',POR:'Portugal',GER:'Alemanha',ITA:'Itália',NED:'Holanda',BEL:'Bélgica',CRO:'Croácia',MEX:'México',USA:'EUA',JPN:'Japão',KOR:'Coreia',SEN:'Senegal',MAR:'Marrocos',CAN:'Canadá',CRC:'Costa Rica',PAN:'Panamá',JAM:'Jamaica',AUS:'Austrália',SUI:'Suíça',DEN:'Dinamarca',TUR:'Turquia',SCO:'Escócia',AUT:'Áustria',GRE:'Grécia',CHN:'China',EGY:'Egito',RSA:'África do Sul'};
 const WTYPE={ami:'Amistoso',elim:'Eliminatórias',dec:'Eliminatórias (jogo decisivo)',ca:'Copa América',wc:'Copa do Mundo'};
@@ -13,7 +13,22 @@ function ntBox(){
   return G.nt;
 }
 const cyOf=()=>(G.season-1)%4;
-function ntRating(code){const b=ntBox();if(code==='BRA')return b.braR!==undefined?b.braR:braRating();return (b.rt[code]!==undefined?b.rt[code]:NR0[code])}
+/* v120: vices de Copa do Mundo corrigidos (Brasil: 1950 e 1998). Hungria 1938/1954, Suécia 1958 entram com o peso de vice. Títulos e vices conferidos com o histórico completo das Copas. */
+/* v110: tradição da seleção = forma recente + história, buff de até +2 na força (ajuste leve; o principal é o nível dos jogadores).
+   rec = pontos nas últimas 5 Copas do Mundo (2006–2022): campeão 3, vice 2, 3º 1,5, 4º 1, quartas 0,5.
+   wc = títulos de Copa do Mundo · wcv = vices de Copa do Mundo · euro = Eurocopas · ca = Copas América.
+   Fórmula: 0,3·rec + 0,15·wc + 0,05·wcv + 0,05·euro + 0,02·ca, teto 2. Títulos antigos pesam menos que a forma recente. */
+const NT_TRAD={
+  BRA:{rec:3,wc:5,wcv:2,euro:0,ca:9},  ARG:{rec:6,wc:3,wcv:3,euro:0,ca:16}, URU:{rec:1.5,wc:2,wcv:0,euro:0,ca:15},
+  ITA:{rec:3,wc:4,wcv:2,euro:2,ca:0},  GER:{rec:6,wc:4,wcv:4,euro:3,ca:0}, FRA:{rec:7.5,wc:2,wcv:2,euro:2,ca:0},
+  ESP:{rec:3,wc:1,wcv:0,euro:3,ca:0},  ENG:{rec:2,wc:1,wcv:0,euro:0,ca:0}, NED:{rec:4,wc:0,wcv:3,euro:0,ca:0},
+  POR:{rec:1.5,wc:0,wcv:0,euro:1,ca:0}, BEL:{rec:2,wc:0,wcv:0,euro:0,ca:0}, CRO:{rec:3.5,wc:0,wcv:1,euro:0,ca:0},
+  HUN:{rec:0,wc:0,wcv:2,euro:0,ca:0}, SWE:{rec:0,wc:0,wcv:1,euro:0,ca:0},
+  CHI:{rec:0,wc:0,wcv:0,euro:0,ca:2}, PAR:{rec:0,wc:0,wcv:0,euro:0,ca:2}, COL:{rec:0,wc:0,wcv:0,euro:0,ca:1},
+  PER:{rec:0,wc:0,wcv:0,euro:0,ca:2}, MEX:{rec:0,wc:0,wcv:0,euro:0,ca:1}
+};
+function ntTradBuff(code){const t=NT_TRAD[code];if(!t)return 0;return Math.min(2,0.3*t.rec+0.15*t.wc+0.05*t.wcv+0.05*t.euro+0.02*t.ca)}
+function ntRating(code){const b=ntBox();const base=code==='BRA'?(b.braR!==undefined?b.braR:braRating()):(b.rt[code]!==undefined?b.rt[code]:NR0[code]);return base+ntTradBuff(code)}
 function braSquad(){
   const all=Object.values(G.players).filter(p=>p.club>=0&&natOf(p)==='BRA'&&!p.retired);
   const q={GK:3,DEF:8,MID:8,ATA:7},out=[];

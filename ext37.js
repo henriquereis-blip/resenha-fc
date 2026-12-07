@@ -25,7 +25,7 @@ const WLD=[
 {k:'JPN',n:'Japão',f:'🇯🇵',lg:'J1 League',cl:[['Vissel Kobe',68],['Kashima Antlers',68],['Sanfrecce Hiroshima',66],['Machida Zelvia',66],['Kawasaki Frontale',66],['Urawa Red Diamonds',65],['Yokohama F. Marinos',65],['Kashiwa Reysol',64],['FC Tokyo',62],['Cerezo Osaka',62],['Gamba Osaka',62],['Nagoya Grampus',62],['Kyoto Sanga',60],['Shimizu S-Pulse',59],['Avispa Fukuoka',58],['Fagiano Okayama',57],['Tokyo Verdy',57],['V-Varen Nagasaki',57],['JEF United Chiba',56],['Mito HollyHock',55]]},
 {k:'KOR',n:'Coreia do Sul',f:'🇰🇷',lg:'K League 1',cl:[['Ulsan HD',66],['Jeonbuk Hyundai Motors',66],['FC Seoul',63],['Pohang Steelers',62],['Gangwon FC',60],['Daejeon Hana Citizen',60],['Gimcheon Sangmu',60],['Gwangju FC',58],['Jeju SK',58],['Incheon United',57],['FC Anyang',56],['Bucheon FC 1995',54]]},
 {k:'CHN',n:'China',f:'🇨🇳',lg:'Super League',cl:[['Shanghai Port',62],['Shanghai Shenhua',61],['Beijing Guoan',61],['Shandong Taishan',61],['Chengdu Rongcheng',60],['Zhejiang',58],['Tianjin Jinmen Tiger',56],['Henan',56],['Qingdao West Coast',55],['Qingdao Hainiu',54],['Dalian Yingbo',54],['Shenzhen Peng City',54],['Liaoning Tieren',53],['Yunnan Yukun',53],['Wuhan Three Towns',53],['Chongqing Tonglianglong',52]]},
-{k:'AUS',n:'Austrália',f:'🇦🇺',lg:'A-League Men',cl:[['Melbourne City',60],['Sydney FC',59],['Auckland FC',58],['Melbourne Victory',58],['Adelaide United',57],['Central Coast Mariners',56],['Brisbane Roar',55],['Western Sydney Wanderers',55],['Macarthur FC',54],['Wellington Phoenix',54],['Newcastle Jets',53],['Perth Glory',53]]},
+{k:'AUS',n:'Austrália',f:'🇦🇺',lg:'A-League Men',cl:[['Melbourne City',63],['Sydney FC',62],['Auckland FC',61],['Melbourne Victory',61],['Adelaide United',60],['Central Coast Mariners',59],['Brisbane Roar',58],['Western Sydney Wanderers',58],['Macarthur FC',57],['Wellington Phoenix',57],['Newcastle Jets',56],['Perth Glory',56]]},
 {k:'EGY',n:'Egito',f:'🇪🇬',lg:'Egyptian Premier League',cl:[['Al Ahly',70],['Pyramids FC',68],['Zamalek SC',66],['Ceramica Cleopatra',60],['Al Masry',60],['National Bank of Egypt',58],['Al Ittihad Alexandria',58],['Tala\'ea El Gaish',57],['Modern Sport FC',57],['Petrojet',56],['El Gouna',56],['ZED FC',56],['Smouha',55],['Wadi Degla',55],['El Mokawloon El Arab',54],['Eastern Enppi',53],['Abu Qir Fertilizers',52],['Asyut Petroleum',52],['El Qanah',52],['Ghazl El Mahalla',51]]},
 {k:'MAR',n:'Marrocos',f:'🇲🇦',lg:'Botola Pro',cl:[['Raja Casablanca',62],['Wydad Casablanca',62],['RS Berkane',62],['AS FAR',60],['Maghreb Fez',58],['DH El Jadida',55],['Ittihad Tanger',55],['FUS Rabat',55],['MA Tétouan',54],['Kawkab Marrakech',53],['COD Meknes',52],['RCA Zemamra',52],['Hassania Agadir',52],['UTS Rabat',51],['Wydad Témara',50],['Amal Tiznit',49]]},
 {k:'RSA',n:'África do Sul',f:'🇿🇦',lg:'Betway Premiership',cl:[['Mamelodi Sundowns',66],['Orlando Pirates',65],['Kaizer Chiefs',61],['Stellenbosch',58],['AmaZulu',57],['Sekhukhune United',57],['Golden Arrows',55],['Polokwane City',54],['Durban City',54],['Siwelele',53],['Richards Bay',53],['TS Galaxy',53],['Chippa United',52],['Marumo Gallants',50],['Kruger United',50],['Milford',49]]},
@@ -117,6 +117,13 @@ function worldInit(){
     lg[L.k]={cl:L.cl.map(c=>{const col=WCOL[c[0]]||(()=>{const p=WPAL[wHash(c[0])%WPAL.length];return [p[0],p[1],p[0],p[2]]})();
       return {id:id++,n:c[0].replace(/-(URU|PAR|ECU)$/,' ($1)'),sg:WSIG[c[0]],sig:WSIG[c[0]],b:c[1],r:c[1],c1:col[0],c2:col[1],c3:col[2],pat:col[3],f:1,P:0,J:0,V:0,E:0,D:0,GP:0,GC:0}}),ti:[]};
   }
+  /* v121: força base comprimida 20% em torno da média de cada liga: o favorito dominante deixa de ser tão isolado.
+     Medido com world_sim 8 temporadas: campeão mais frequente de uma liga 1,00 → 0,75 (média 0,46 → 0,44). */
+  for(const k in lg){const cl=lg[k].cl;const m=cl.reduce((x,c)=>x+c.b,0)/cl.length;for(const c of cl){c.b=+(m+(c.b-m)*0.8).toFixed(2);c.r=c.b}}
+  /* v142: dominância. O favorito que abre mais de 2 pontos de folga sobre o 2º colocado tem o excesso cortado pela metade
+     (ex.: PSG 8 -> 5; Salzburg 4 -> 3). Continua dominante, mas deixa de ganhar quase tudo. Medição em tools/sim/exp_dominancia.js. */
+  for(const k in lg){const cl=lg[k].cl.slice().sort((a,b)=>b.b-a.b);if(cl.length<3)continue;const g=cl[0].b-cl[1].b;
+    if(g>2){cl[0].b=+(cl[1].b+2+(g-2)*0.5).toFixed(2);cl[0].r=cl[0].b}}
   G.wd={s:G.season,es:0,lg,hist:[],xp:[]};
   wFormReset();
 }
@@ -250,6 +257,7 @@ function xMarket37(n,when){
     try{autoPick(c)}catch(e){}
     out++;G.aix=(G.aix||0)+1;
     wLog(`${p.name} (${c.sig}) → ${by.c.n} (${by.k})`,fee);
+    try{if(typeof wsqAdd==='function')wsqAdd(by.c,by.k,p)}catch(e){}   /* v144: o jogador passa a existir no elenco do clube de fora */
     if((p.ovr>=76||fee>=18)&&heads<3){heads++;paperLine(`${p.name} deixa o ${c.name} e vai para o ${by.c.n}`,`Negócio de R$ ${fee.toFixed(1)} mi fecha a saída para ${WLD.find(x=>x.k===by.k).n}.`)}
   }
   /* 2) chegadas: estrangeiros reforçam clubes brasileiros */
@@ -263,17 +271,19 @@ function xMarket37(n,when){
     const same=bs.filter(x=>x.pos===pos).sort((a,b2)=>b2.ovr-a.ovr);
     const base=same.length?same[Math.min(same.length-1,pos==='GK'?0:2)].ovr:b.rep-8;
     const ovr=clamp(Math.round(base+ri(2,6)),44,b.rep+8);
-    const nat=wNatPick();const role=wRole(b,pos);
-    const nm=wName(nat);
-    const p=mkPlayer(role,ovr,ri(22,31),b.id,nm,false);
+    const role=wRole(b,pos);let nat,nm,p,src=null;
+    /* v144: o estrangeiro sai de um elenco real do mundo (ext105); sem candidato, cai no jogador gerado de antes */
+    try{src=typeof wsqTake==='function'?wsqTake(role,ovr):null}catch(e){src=null}
+    if(src){nat=src.p[5];nm=src.p[0];p=mkPlayer(role,src.p[3],src.p[2],b.id,nm,!!src.p[8]);p.pot=Math.max(p.ovr,src.p[4])}
+    else{nat=wNatPick();nm=wName(nat);p=mkPlayer(role,ovr,ri(22,31),b.id,nm,false)}
     const fee=+(valueOf(p)*rnd(.7,1)).toFixed(1);
-    if(fee>b.caixa*.6){delete G.players[p.id];continue}
+    if(fee>b.caixa*.6){delete G.players[p.id];if(src){try{G.wd.sq[src.c.id].push(src.p)}catch(e){}}continue}
     b.caixa=+(b.caixa-fee).toFixed(1);b.squad.push(p.id);
     try{NATF[nm]=nat}catch(e){}p.nat=nat;
     if(b.squad.length>30){const extra=b.squad.map(P).filter(Boolean).sort((a,b2)=>a.ovr-b2.ovr)[0];if(extra&&extra.id!==p.id){b.squad=b.squad.filter(i=>i!==extra.id);extra.club=-1;G.free.push(extra.id)}}
     try{autoPick(b)}catch(e){}
     inn++;
-    if(p.ovr>=74)wLog(`${nm} (${nat}) → ${b.name}`,fee);
+    if(p.ovr>=74)wLog(`${nm} (${src?src.c.n:nat}) → ${b.name}`,fee);
   }
   /* 3) propostas de fora para o seu elenco, por e-mail */
   try{
@@ -300,8 +310,9 @@ Object.assign(MACT,{
     const top=c.squad.map(P).filter(Boolean).sort((a,b)=>b.ovr-a.ovr).slice(0,3).map(x=>x.id);
     c.squad=c.squad.filter(i=>i!==p.pid);G.fin.caixa=+(G.fin.caixa+p.fee).toFixed(2);
     wLog(`${pl.name} (${c.sig}) → ${p.cn} (${p.ck})`,p.fee);
-    if(top.includes(p.pid)){c.humor=clamp(c.humor-6,5,100);G.board.conf=clamp(G.board.conf-3,0,100);addNews('A torcida reclamou da venda de '+pl.name+'.')}
+    if(typeof fanSale100==='function')fanSale100(pl,c,top.includes(p.pid));   // v139: ídolo/xodó pesa pelo carinho da torcida (ext100)
     paperLine(`${pl.name} deixa o ${c.name} e vai para o ${p.cn}`,`Negócio de R$ ${p.fee.toFixed(1)} mi.`);
+    try{if(typeof wsqAddByName==='function')wsqAddByName(p.ck,p.cn,pl)}catch(e){}   /* v144 */
     delete G.players[p.pid];G.offers=G.offers.filter(o=>o.pid!==p.pid);
     try{autoPick(c)}catch(e){}
     return {ok:true,t:'Venda fechada: '+mi(p.fee)};
