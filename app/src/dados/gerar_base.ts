@@ -14,7 +14,7 @@ export function gerarBase(seed = 1, nClubes = 20): BaseDados {
   const rng = createRng(seed);
   const jogadores: JogadorBase[] = [], clubes: ClubeBase[] = [];
   for (let c = 0; c < nClubes; c++) {
-    const rep = Math.round(88 - (c * 40) / (nClubes - 1) + rng.gauss() * 2);
+    const rep = Math.round(74 - (c * 24) / (nClubes - 1) + rng.gauss() * 2);
     const id = `c${c + 1}`;
     const elenco: string[] = [];
     ELENCO.forEach((pos, k) => {

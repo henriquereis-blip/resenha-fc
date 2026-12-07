@@ -1,0 +1,85 @@
+import { createRng } from './rng';
+import { simularLiga, type Linha } from './liga';
+import { simularCopa } from './copa';
+import { aposenta, evoluir, idadeDe, overallMedio } from './evolucao';
+import { criarJogador } from '../dados/gerador';
+import { clubeParaTime } from '../dados/ponte';
+import type { BaseDados, JogadorBase } from '../dados/formato';
+import type { Pos, Time } from './types';
+
+export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; }
+export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; }
+
+export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
+  return { base: structuredClone(base), ano, historico: [], semente };
+}
+
+const FORCA_POS: Pos[] = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
+
+/** Joga a temporada do ano atual de todas as ligas (liga + copa) e faz a virada: evolução, aposentadoria, novatos da base. Muta o mundo. */
+export function avancarTemporada(m: Mundo): RegistroTemporada[] {
+  const rng = createRng(m.semente * 1000 + m.ano);
+  const registros: RegistroTemporada[] = [];
+  for (const liga of m.base.ligas) {
+    const clubes = m.base.clubes.filter((c) => c.liga === liga.id);
+    const times = clubes.map((c) => clubeParaTime(m.base, c.id, '4-3-3', {}, m.ano));
+    const s = simularLiga(times, m.semente * 100 + m.ano);
+    const ordemForca = [...times].sort((a, b) => forcaTime(b) - forcaTime(a));
+    const copa = simularCopa(ordemForca, m.semente * 31 + m.ano);
+    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0 });
+  }
+  /* reputação anda com os resultados: sobe quem vai bem, cai quem vai mal (6% do caminho até o alvo por ano) */
+  for (const r of registros) {
+    r.tabela.forEach((l, pos) => {
+      const c = m.base.clubes.find((x) => x.id === l.id)!;
+      const alvo = 78 - pos * (36 / Math.max(1, r.tabela.length - 1));
+      c.reputacao = Math.max(1, Math.min(100, Math.round(c.reputacao + (alvo - c.reputacao) * 0.06)));
+    });
+  }
+  /* virada */
+  const anoNovo = m.ano + 1;
+  const reg = registros[0]!;
+  const porId = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
+  let seq = m.base.jogadores.length;
+  for (const c of m.base.clubes) {
+    const mantidos: string[] = [];
+    for (const id of c.elenco) {
+      const j = porId.get(id)!;
+      if (aposenta(j, anoNovo, rng)) { reg.aposentados++; porId.delete(id); continue; }
+      const n = evoluir(j, anoNovo, rng);
+      porId.set(id, n); mantidos.push(id);
+    }
+    /* repõe o elenco com garotos da base na posição que mais faltar */
+    while (mantidos.length < 23) {
+      const cont = new Map<Pos, number>();
+      for (const id of mantidos) cont.set(porId.get(id)!.pos, (cont.get(porId.get(id)!.pos) ?? 0) + 1);
+      const meta: Record<Pos, number> = { GK: 3, CB: 4, FB: 3, DM: 2, CM: 3, AM: 2, W: 3, ST: 3 };
+      const falta = FORCA_POS.map((p) => [p, (meta[p] ?? 0) - (cont.get(p) ?? 0)] as const).sort((a, b) => b[1] - a[1])[0]![0];
+      const nivelClube = c.reputacao * 0.78 + 6;
+      const nivel = nivelClube * 0.88 + rng.gauss() * 3;
+      const p = criarJogador(rng, `${c.id}-n${anoNovo}-${seq++}`, falta, nivel);
+      const novo: JogadorBase = { id: p.id, nome: p.nome, nasc: anoNovo - rng.int(16, 18), pos: falta, nacao: 'BRA', attrs: p.attrs, potencial: Math.min(95, Math.round(nivelClube + rng.int(-8, 8))) };
+      /* garoto de 16–18 anos tem atributos menores que um adulto de mesmo nível */
+      for (const k of Object.keys(novo.attrs) as (keyof JogadorBase['attrs'])[]) novo.attrs[k] = Math.max(1, Math.round(novo.attrs[k] * 0.82));
+      porId.set(novo.id, novo); mantidos.push(novo.id); reg.novatos++;
+    }
+    c.elenco = mantidos;
+  }
+  m.base.jogadores = [...porId.values()].filter((j) => m.base.clubes.some((c) => c.elenco.includes(j.id)));
+  m.ano = anoNovo;
+  m.historico.push(...registros);
+  return registros;
+}
+
+const forcaTime = (t: Time): number =>
+  t.titulares.reduce((a, p) => a + Object.values(p.attrs).reduce((x, y) => x + y, 0) / Object.values(p.attrs).length, 0);
+
+export function forcaClube(m: Mundo, clubeId: string): number {
+  const c = m.base.clubes.find((x) => x.id === clubeId)!;
+  const js = c.elenco.map((id) => m.base.jogadores.find((j) => j.id === id)!).sort((a, b) => overallMedio(b) - overallMedio(a)).slice(0, 14);
+  return js.reduce((a, j) => a + overallMedio(j), 0) / js.length;
+}
+export const idadeMedia = (m: Mundo, clubeId: string): number => {
+  const c = m.base.clubes.find((x) => x.id === clubeId)!;
+  return c.elenco.reduce((a, id) => a + idadeDe(m.base.jogadores.find((j) => j.id === id)!, m.ano), 0) / c.elenco.length;
+};
