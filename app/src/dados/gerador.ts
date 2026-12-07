@@ -16,13 +16,19 @@ const NOMES = ['Rafael', 'Lucas', 'Bruno', 'Diego', 'Mateus', 'Caio', 'Thiago', 
 const SOBRE = ['Silva', 'Souza', 'Costa', 'Lima', 'Rocha', 'Alves', 'Pinto', 'Nunes', 'Barros', 'Dias', 'Reis', 'Cardoso'];
 
 /** Cria um jogador de `nivel` (média dos atributos centrais ≈ nivel) com ruído por atributo. */
-export function criarJogador(rng: Rng, id: string, pos: Pos, nivel: number): Player {
+/** Atributos de um jogador da posição `pos` com força geral `nivel`. */
+export function atributosPara(rng: Rng, pos: Pos, nivel: number): Attrs {
   const base = BASE[pos];
   const attrs = {} as Attrs;
   for (const k of Object.keys(BASE.ST) as (keyof Attrs)[]) {
     const m = base[k] ?? 0.5;
     attrs[k] = Math.max(1, Math.min(99, Math.round(nivel * m + rng.gauss() * 4)));
   }
+  return attrs;
+}
+
+export function criarJogador(rng: Rng, id: string, pos: Pos, nivel: number): Player {
+  const attrs = atributosPara(rng, pos, nivel);
   return { id, nome: `${rng.pick(NOMES)} ${rng.pick(SOBRE)}`, idade: rng.int(18, 36), pos, attrs, condicao: 100, moral: 70 };
 }
 

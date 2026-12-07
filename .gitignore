@@ -5,3 +5,4 @@ tools/data/*.csv
 .testout/
 tools/sim/out/
 __pycache__/
+app/public/base_dev.json
