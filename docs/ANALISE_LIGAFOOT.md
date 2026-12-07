@@ -270,3 +270,43 @@ Gravação de ~10 min de uma partida Brasileirão (Série A, 15ª rodada) e menu
 ### Para o Resenha FC / produto novo
 - Regra de projeto (vale para todo sistema): "se o jogador não consegue sentir a diferença, o sistema não está pronto".
 - Entra no marco de Finanças e Clube (`docs/PLANO_NOVO_JOGO.md`, M4/M5): estádio com capacidade real, SAF como negociação, bilhetes e camisa com efeito perceptível, mais investimentos além do centro de treinos.
+
+---
+
+## Adendo 2 (vídeo 7, 07/12/2026): nova carreira, "sem clube" e o mundo que roda sozinho
+
+Gravação de ~18 min: o Henrique cria uma carreira do zero, pede demissão no primeiro dia e deixa o mundo simular sem clube. O Henrique pediu: **no mínimo estas mesmas coisas no nosso jogo, sem copiar nome nem design, de preferência melhoradas.** Só texto aqui; quadros no Drive.
+
+**Novo jogo (configuração):**
+- Escolhe **país → divisão → clube** (lista com nº de clubes por divisão), ou **mapa-múndi**, ou "começar com equipe aleatória".
+- **Nacionalidade do treinador** e **reputação inicial do treinador** ("pelo clube" = acompanha a dimensão do clube; fama alta atrai convites de clubes maiores, fama baixa só pesa depois de sair do clube).
+- **Escala de força:** "Clássica" (segue as mecânicas do jogo; a divisão e a força do clube definem a faixa) ou "0 a 100" (média dos portais), com prévia dos jogadores do clube e dos "craques do mundo" (ex.: 48 de um jogador do clube contra 68 de um craque).
+- **Opções de regras:** mercado de transferências (normal/desligado), **bloquear propostas de clubes** (outros clubes não fazem ofertas durante a época), **bloquear convites de seleções**, **mostrar todos os títulos reais dos clubes** (histórico real vs só do jogo), pré-época com torneios (Florida Cup, torneio de formação sub-20), e um **modo fantasia** (dinheiro infinito etc.).
+- **Vários jogos salvos** (slots "Jogo 1…N", com clube, data e versão dos dados; guarda automático a cada jogo ou a cada 3).
+
+**Pedir demissão e ficar "sem clube":** tela "Sem clube" com o histórico do pedido, reputação do treinador (ex.: "Consagrado"), alcance (ex.: "Continental"), **próxima data** do calendário mundial, **convites pendentes** de clubes (com divisão, posição na tabela, pontos e jogos), "Vagas no mercado" e "Recusar todos".
+
+**"A simular o mundo":** barra de progresso por ano (ex.: "2027, ano 1 de 20"), mostra a data de cada rodada e as ligas jogadas, contadores de **jogos simulados, transferências e reformas** (reformas = clubes/estádios reformados), tempo decorrido e **tempo estimado restante** (~100 min para 20 anos), com **Minimizar** e **Parar** (o que já passou fica gravado). Fases: fecha as classificações → clubes, estádios e treinadores (adeptos, caixa, trocas de treinador) → grava o histórico do ano. Dá para ver as tabelas, as notícias e o mercado avançando a cada data enquanto isso.
+→ O Henrique usa isso como "bastidor": ficar olhando o mundo viver. Ele disse que são coisas legais de acompanhar.
+
+**Mundo (abas):**
+- **Ranking de treinadores** (internacional ou por país, busca por nome, filtro "sem clube"): pontos, jogos, vitórias, empates, derrotas, **títulos**, idade, clube atual e reputação (ex.: "Consagrado").
+- **Transferências do mundo** (aba "Emprestados" e "Histórico"): jogador, posição, força, de qual clube para qual, valor (ex.: €9,7M), data.
+- **Prêmios do mundo** com explicações: Bola de Ouro (peso do gol conforme a força da liga: ligas fortes valem mais), **Jovem do Ano** (até 21 anos), **Rei da América** (melhor da Libertadores por nota média, gols e assistências), **Treinador do Ano** (quem fez o clube render **acima** do que o elenco prometia; título e pódio contam a favor, e só concorre quem acabou na metade de cima), **Equipe do ano** desenhada no campo com nota. Mostra por clube "25 amarelos e 6 vermelhos" (estrelas).
+- **Ranking de jogadores** por liga/divisão/época com artilharia, assistências, jogos (e histórico de títulos, época e carreira).
+- **Equipa da jornada** com notas.
+- **Campeões do ano:** lista de todas as competições do mundo (444 no exemplo, incluindo estaduais e divisões baixas de vários países), com campeão, fase atual ("Quartos de final", "Ainda não começou") e histórico por edição (ex.: Premier League "103 épocas com campeão", ano a ano).
+- **Equipas** por país/divisão (países africanos, asiáticos etc.). Página do clube: força, valor do plantel, reputação, estádio, títulos (63), histórico, transferências, juniores, equipamentos, sugestão de correção à wiki.
+- **Página do jogador:** força, idade, **evolução do valor de mercado** (gráfico por época, valor e clube em cada ano).
+
+**Meta-sistemas:** **Sugestões da comunidade** (sugerir, reportar problema, status das sugestões "Recebida", comentários, mods), **Preferências** (nome para o ranking online, plano Premium vitalício, **cópia de segurança no Google Drive**, substituições ao intervalo, mudanças de treinadores, esconder classificação ao vivo, abrir o último jogo, resultados da jornada, avançar dia a dia, **renovar contratos automaticamente**, guardar automático, velocidade da simulação e moeda dos valores).
+
+**O que isso significa para o nosso produto (mínimo + melhoria):**
+1. **Mundo vivo visível:** nós já temos a simulação por baixo; falta a tela "a simular o mundo" com progresso, contadores e Minimizar/Parar, e as abas de mundo (ranking de treinadores, transferências, prêmios, campeões do ano com histórico de edições). Melhoria: notícias e bastidores com narrativa.
+2. **Carreira sem clube:** pedir demissão, convites por reputação, esperar. Entra junto com a diretoria no M6/M7.
+3. **Configuração de início rica:** país/divisão/clube, reputação do treinador, bloqueios, modo fantasia, vários saves, backup na nuvem.
+4. **Prêmios com regras explicadas na tela:** Treinador do Ano por "render acima do esperado" é uma boa regra; Jovem do Ano, Rei da América etc. Nosso sistema de estrelas já usa prêmios; unificar.
+5. **Valor de mercado com histórico** em gráfico por temporada (nosso `valorDe` já permite guardar a série).
+6. **Sem clube enquanto o mundo roda:** deixar claro quanto falta (tempo restante) e permitir pausar.
+
+*(O segundo vídeo, o de "split screen", ainda não apareceu na pasta do Drive; só encontrei este. Quando subir, adiciono aqui.)*
