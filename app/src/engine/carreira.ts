@@ -8,11 +8,12 @@ import type { BaseDados, JogadorBase } from '../dados/formato';
 import type { Pos, Time } from './types';
 import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
 import { janela, devolverEmprestimos, type Negocio } from './mercado';
+import { concluirObras, efeitos, iniciarObra, INVESTIMENTOS, nivelDe } from './investimentos';
 import { balanco, type Balanco } from './financas';
 import { valorDe, salarioDe } from './economia';
 
 export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; negocios: Negocio[]; }
-export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; }
+export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; iaInveste?: boolean; }
 
 export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
   return { base: structuredClone(base), ano, historico: [], semente };
@@ -55,6 +56,16 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
       }
     });
   }
+  /* IA investe quando tem sobra de caixa: prioriza o que tem menos nível */
+  if (m.iaInveste !== false) for (const r of registros) for (const l of r.tabela) {
+    const c = m.base.clubes.find((x) => x.id === l.id)!;
+    const bal = r.balancos[c.id];
+    if (bal && (c.caixa ?? 0) > bal.receitas.total * 1.0) {
+      const alvo = [...INVESTIMENTOS].filter((i) => nivelDe(c, i.id) < i.maxNivel).sort((a, b) => nivelDe(c, a.id) - nivelDe(c, b.id))[0];
+      /* só investe se o resultado anual aguenta a manutenção extra com folga */
+      if (alvo && bal.resultado > (alvo.manutencao(nivelDe(c, alvo.id) + 1) - alvo.manutencao(nivelDe(c, alvo.id))) * 3) iniciarObra(c, alvo.id, m.ano);
+    }
+  }
   /* reputação anda com os resultados: sobe quem vai bem, cai quem vai mal (6% do caminho até o alvo por ano) */
   for (const r of registros) {
     r.tabela.forEach((l, pos) => {
@@ -73,7 +84,7 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
     for (const id of c.elenco) {
       const j = porId.get(id)!;
       if (aposenta(j, anoNovo, rng)) { reg.aposentados++; porId.delete(id); continue; }
-      const n = evoluir(j, anoNovo, rng);
+      const n = evoluir(j, anoNovo, rng, 1, efeitos(c).evolucaoJovem);
       porId.set(id, n); mantidos.push(id);
     }
     /* repõe o elenco com garotos da base na posição que mais faltar */
@@ -83,14 +94,16 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
       const meta: Record<Pos, number> = { GK: 3, CB: 4, FB: 3, DM: 2, CM: 3, AM: 2, W: 3, ST: 3 };
       const falta = FORCA_POS.map((p) => [p, (meta[p] ?? 0) - (cont.get(p) ?? 0)] as const).sort((a, b) => b[1] - a[1])[0]![0];
       const nivelClube = c.reputacao * 0.78 + 6;
-      const nivel = nivelClube * 0.88 + rng.gauss() * 3;
+      const efc = efeitos(c);
+      const nivel = nivelClube * 0.88 + efc.baseOverall + rng.gauss() * 3;
       const p = criarJogador(rng, `${c.id}-n${anoNovo}-${seq++}`, falta, nivel);
-      const novo: JogadorBase = { id: p.id, nome: p.nome, nasc: anoNovo - rng.int(16, 18), pos: falta, nacao: 'BRA', attrs: p.attrs, potencial: Math.min(95, Math.round(nivelClube + rng.int(-8, 8))) };
+      const novo: JogadorBase = { id: p.id, nome: p.nome, nasc: anoNovo - rng.int(16, 18), pos: falta, nacao: 'BRA', attrs: p.attrs, potencial: Math.min(95, Math.round(nivelClube + efc.basePotencial + rng.int(-8, 8))) };
       /* garoto de 16–18 anos tem atributos menores que um adulto de mesmo nível */
       for (const k of Object.keys(novo.attrs) as (keyof JogadorBase['attrs'])[]) novo.attrs[k] = Math.max(1, Math.round(novo.attrs[k] * 0.82));
       porId.set(novo.id, novo); mantidos.push(novo.id); reg.novatos++;
     }
     c.elenco = mantidos;
+    concluirObras(c, anoNovo);
   }
   m.base.jogadores = [...porId.values()].filter((j) => m.base.clubes.some((c) => c.elenco.includes(j.id)));
   m.ano = anoNovo;

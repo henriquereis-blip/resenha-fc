@@ -21,13 +21,14 @@ export function ritmoPorIdade(idade: number): number {
 export function overallMedio(j: JogadorBase): number { return ATRIBUTOS.reduce((a, k) => a + j.attrs[k], 0) / ATRIBUTOS.length; }
 
 /** Rodada de evolução de fim de temporada. Devolve um jogador novo (não muta). `treino` ∈ [0.5, 1.5] ajusta o crescimento. */
-export function evoluir(j: JogadorBase, anoNovo: number, rng: Rng, treino = 1): JogadorBase {
+export function evoluir(j: JogadorBase, anoNovo: number, rng: Rng, treino = 1, bonusJovem = 0): JogadorBase {
   const idade = idadeDe(j, anoNovo);
   const base = ritmoPorIdade(idade);
   const atual = overallMedio(j);
   /* quanto falta para o potencial limita o crescimento */
   const folga = Math.max(0, j.potencial - atual);
-  const delta = base > 0 ? Math.min(base * treino, folga * 0.6 + 0.3) + rng.gauss() * 0.8 : base + rng.gauss() * 0.8;
+  const extra = idade <= 23 ? bonusJovem : 0;
+  const delta = base > 0 ? Math.min(base * treino + extra, folga * 0.6 + 0.3 + extra) + rng.gauss() * 0.8 : base + rng.gauss() * 0.8;
   const attrs = { ...j.attrs };
   for (const k of ATRIBUTOS) {
     const peso = FISICOS.includes(k) ? (delta < 0 ? 1.4 : 1.0) : (delta < 0 ? 0.6 : 1.0);

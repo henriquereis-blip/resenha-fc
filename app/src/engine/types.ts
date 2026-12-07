@@ -36,6 +36,8 @@ export interface Tatica {
 
 export interface Time {
   id: string;
+  reputacao?: number;                                       // 1-100, usada por efeitos de preparação
+  efeitos?: { lesao?: number; analise?: number; recuperacao?: number };   // vindos dos investimentos do clube
   nome: string;
   titulares: Player[];   // 11, na ordem dos slots da formação
   banco: Player[];

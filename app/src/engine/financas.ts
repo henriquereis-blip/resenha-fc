@@ -1,5 +1,6 @@
 import type { ClubeBase, JogadorBase } from '../dados/formato';
 import { salarioDe } from './economia';
+import { efeitos, manutencaoTotal } from './investimentos';
 
 /** Tudo em R$ mil por temporada. Parâmetros calibrados para folha de 55–75% da receita em clube equilibrado. */
 export interface Balanco {
@@ -19,15 +20,16 @@ export function precoBase(rep: number): number { return 0.02 + rep * 0.00042; }
 
 export function balanco(e: EntradaBalanco, precoMult = 1): Balanco {
   const c = e.clube;
+  const ef = efeitos(c);
   const demanda = ocupacao(c.reputacao, e.posicao, e.nClubes) * Math.pow(1 / precoMult, 1.4);
   const ocup = Math.max(0.15, Math.min(1, demanda));
-  const bilhetes = Math.round(e.jogosCasa * c.capacidade * ocup * precoBase(c.reputacao) * precoMult * 0.22);
+  const bilhetes = Math.round(e.jogosCasa * c.capacidade * ocup * precoBase(c.reputacao) * precoMult * 0.22 * ef.receitaBilhete);
   const tv = Math.round(800 + c.reputacao * 40 + (e.nClubes - e.posicao) * 60);
-  const patrocinio = Math.round(600 + Math.pow(c.reputacao / 100, 2) * 11000);
+  const patrocinio = Math.round((600 + Math.pow(c.reputacao / 100, 2) * 11000) * ef.receitaPatrocinio);
   const premios = Math.round(Math.max(0, (e.nClubes / 2 - e.posicao)) * 50);
   const salarios = e.elenco.reduce((a, j) => a + salarioDe(j, e.ano) * 12, 0);
   const estadio = Math.round(c.capacidade * 0.03);
-  const administrativo = Math.round(900 + c.reputacao * 14);
+  const administrativo = Math.round(900 + c.reputacao * 14 + manutencaoTotal(c));
   const rt = bilhetes + tv + patrocinio + premios, dt = salarios + estadio + administrativo;
   return {
     receitas: { bilhetes, tv, patrocinio, premios, total: rt },

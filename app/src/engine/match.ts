@@ -36,7 +36,7 @@ const media = (l: number[]) => (l.length ? l.reduce((a, b) => a + b, 0) / l.leng
 /** Atributo efetivo: cai com o cansaço (condição). */
 const eff = (p: Player, v: number) => v * (0.82 + 0.18 * (p.condicao / 100)) * (0.97 + 0.03 * (p.moral / 100));
 
-function forcas(l: Lado) {
+function forcas(l: Lado, adv?: Lado) {
   const pos = (...ps: string[]) => l.em.filter((p) => ps.includes(p.pos));
   const est = ESTILO[l.tatica.estilo];
   const meio = media(pos('DM', 'CM', 'AM').map((p) => eff(p, (p.attrs.passe * 0.6 + p.attrs.posicionamento * 0.2 + p.attrs.resistencia * 0.2)))) * est.meio;
@@ -48,7 +48,9 @@ function forcas(l: Lado) {
   const gk = goleiro ? eff(goleiro, goleiro.attrs.reflexos * 0.6 + goleiro.attrs.jogoAereo * 0.2 + goleiro.attrs.posicionamento * 0.2) : 35;
   /* jogador a menos pesa: cada expulsão tira ~7% do conjunto */
   const menos = 1 - 0.07 * (11 - l.em.length);
-  return { meio: meio * menos, ataque: ataque * menos, defesa: defesa * menos, gk, risco: est.risco };
+  /* análise de desempenho: preparação contra rival de reputação maior */
+  const prep = adv && (adv.time.reputacao ?? 0) > (l.time.reputacao ?? 0) ? 1 + (l.time.efeitos?.analise ?? 0) : 1;
+  return { meio: meio * menos * prep, ataque: ataque * menos * prep, defesa: defesa * menos * prep, gk, risco: est.risco };
 }
 
 function aplicarAcao(l: Lado, a: Acao, minuto: number, eventos: Evento[], lado: 'casa' | 'fora'): void {
@@ -112,7 +114,7 @@ export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): Resulta
         for (const a of o.entao) aplicarAcao(eu, a, m, eventos, lado);
       });
     }
-    const fc = forcas(L.casa), ff = forcas(L.fora);
+    const fc = forcas(L.casa, L.fora), ff = forcas(L.fora, L.casa);
     const mando = op.campoNeutro ? 1 : 1.07;
     /* posse do minuto: disputa do meio */
     const pCasa = (fc.meio * mando) / (fc.meio * mando + ff.meio);
@@ -170,7 +172,7 @@ export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): Resulta
     }
     /* cansaço */
     for (const l of [L.casa, L.fora]) for (const p of l.em) {
-      const gasto = (0.26 + (100 - p.attrs.resistencia) * 0.004) * MARC[l.tatica.marcacao].fadiga * (l.tatica.estilo === 'pressao_alta' ? 1.2 : 1);
+      const gasto = (0.26 + (100 - p.attrs.resistencia) * 0.004) * MARC[l.tatica.marcacao].fadiga * (l.tatica.estilo === 'pressao_alta' ? 1.2 : 1) * (1 - (l.time.efeitos?.recuperacao ?? 0) * 0.5);
       p.condicao = Math.max(20, p.condicao - gasto);
     }
     /* lesões: mais provável com energia baixa e marcação pesada */
@@ -178,7 +180,7 @@ export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): Resulta
       const l = L[lx];
       for (let i = 0; i < l.em.length; i++) {
         const p = l.em[i]!;
-        const risco = 0.00008 * (1 + (100 - p.condicao) / 60) * (l.tatica.marcacao === 'muito_pesada' ? 1.3 : l.tatica.marcacao === 'pesada' ? 1.1 : 1);
+        const risco = 0.00008 * (l.time.efeitos?.lesao ?? 1) * (1 + (100 - p.condicao) / 60) * (l.tatica.marcacao === 'muito_pesada' ? 1.3 : l.tatica.marcacao === 'pesada' ? 1.1 : 1);
         if (!rng.chance(risco)) continue;
         lesionados.push(p.id);
         const j = l.banco.findIndex((b) => b.pos === p.pos) >= 0 ? l.banco.findIndex((b) => b.pos === p.pos) : (p.pos === 'GK' ? -1 : l.banco.findIndex((b) => b.pos !== 'GK'));

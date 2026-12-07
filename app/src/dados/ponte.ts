@@ -2,6 +2,7 @@ import { SLOTS } from '../engine/formacoes';
 import { notaGeral } from '../engine/overall';
 import type { Formacao, Player, Pos, Tatica, Time } from '../engine/types';
 import type { BaseDados } from './formato';
+import { efeitos } from '../engine/investimentos';
 
 /** Monta o Time do motor a partir de um clube da base: escolhe o melhor jogador de cada vaga da formação; o resto vai ao banco. */
 export function clubeParaTime(base: BaseDados, clubeId: string, formacao: Formacao = '4-3-3', tatica: Partial<Tatica> = {}, anoAtual = 2026): Time {
@@ -20,5 +21,6 @@ export function clubeParaTime(base: BaseDados, clubeId: string, formacao: Formac
     return melhor;
   });
   const banco = todos.filter((p) => !usados.has(p.id)).sort((a, b) => notaGeral(b.pos, b.attrs) - notaGeral(a.pos, a.attrs)).slice(0, 9);
-  return { id: c.id, nome: c.nome, titulares, banco, ordens: [], tatica: { formacao, estilo: 'equilibrado', marcacao: 'pesada', foco: 'meio', linha: 'normal', ...tatica } };
+  const ef = efeitos(c);
+  return { id: c.id, nome: c.nome, reputacao: c.reputacao, efeitos: { lesao: ef.lesao, analise: ef.analise, recuperacao: ef.recuperacao }, titulares, banco, ordens: [], tatica: { formacao, estilo: 'equilibrado', marcacao: 'pesada', foco: 'meio', linha: 'normal', ...tatica } };
 }

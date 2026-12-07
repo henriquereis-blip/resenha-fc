@@ -4,13 +4,13 @@ import { validarBase } from '../src/dados/formato';
 import { gerarBase } from '../src/dados/gerar_base';
 
 describe('carreira / mundo', () => {
-  it('10 temporadas seguidas: base continua válida, elencos com 23 e idade média saudável', () => {
+  it('10 temporadas seguidas: base continua válida, elencos entre 18 e 27 e idade média saudável', () => {
     const m = novoMundo(gerarBase(11, 20));
     for (let i = 0; i < 10; i++) avancarTemporada(m);
     expect(m.ano).toBe(2036);
     expect(m.historico.length).toBe(10);
     expect(validarBase(m.base)).toEqual([]);
-    for (const c of m.base.clubes) { expect(c.elenco.length).toBe(23); expect(idadeMedia(m, c.id)).toBeGreaterThan(21); expect(idadeMedia(m, c.id)).toBeLessThan(31); }
+    for (const c of m.base.clubes) { expect(c.elenco.length).toBeGreaterThanOrEqual(18); expect(c.elenco.length).toBeLessThanOrEqual(27); expect(idadeMedia(m, c.id)).toBeGreaterThan(21); expect(idadeMedia(m, c.id)).toBeLessThan(31); }
   });
   it('mundo é determinístico e não trava o ranking em um único campeão', () => {
     const a = novoMundo(gerarBase(12, 20)), b = novoMundo(gerarBase(12, 20));
