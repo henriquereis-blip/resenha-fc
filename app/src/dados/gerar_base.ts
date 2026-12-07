@@ -10,11 +10,12 @@ const COR = ['#d62828', '#1d3557', '#2a9d8f', '#f4a261', '#6a4c93', '#111111', '
 const ELENCO: Pos[] = [...SLOTS['4-3-3'], 'GK', 'CB', 'CB', 'FB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST', 'ST', 'GK'];
 
 /** Gera uma base completa e FICTÍCIA: 1 país, 1 liga de n clubes, elenco de 23 por clube. Serve de base padrão do app. */
-export function gerarBase(seed = 1, nClubes = 20): BaseDados {
+export function gerarBase(seed = 1, nClubes = 20, divisoes = 1): BaseDados {
   const rng = createRng(seed);
   const jogadores: JogadorBase[] = [], clubes: ClubeBase[] = [];
-  for (let c = 0; c < nClubes; c++) {
-    const rep = Math.round(74 - (c * 24) / (nClubes - 1) + rng.gauss() * 2);
+  for (let c = 0; c < nClubes * divisoes; c++) {
+    const div = Math.floor(c / nClubes), pos = c % nClubes;
+    const rep = Math.round(74 - div * 22 - (pos * 24) / (nClubes - 1) + rng.gauss() * 2);
     const id = `c${c + 1}`;
     const elenco: string[] = [];
     ELENCO.forEach((pos, k) => {
@@ -25,7 +26,7 @@ export function gerarBase(seed = 1, nClubes = 20): BaseDados {
       elenco.push(p.id);
     });
     const cidade = CIDADES[c % CIDADES.length]!;
-    clubes.push({ id, nome: `${rng.pick(TIPOS)} ${cidade}`, sigla: cidade.slice(0, 3).toUpperCase(), pais: 'BRA', liga: 'l1', cores: [rng.pick(COR), rng.pick(COR)], estadio: `Estádio ${cidade}`, capacidade: Math.round((12000 + rep * 600) / 500) * 500, reputacao: Math.max(1, Math.min(100, rep)), elenco });
+    clubes.push({ id, nome: `${rng.pick(TIPOS)} ${cidade}`, sigla: cidade.slice(0, 3).toUpperCase(), pais: 'BRA', liga: `l${div + 1}`, cores: [rng.pick(COR), rng.pick(COR)], estadio: `Estádio ${cidade}`, capacidade: Math.round((12000 + rep * 600) / 500) * 500, reputacao: Math.max(1, Math.min(100, rep)), elenco });
   }
-  return { versao: VERSAO_BASE, nome: 'Base padrão (fictícia)', paises: [{ id: 'BRA', nome: 'Brasil' }], ligas: [{ id: 'l1', nome: 'Liga Nacional', pais: 'BRA', nivel: 1, clubes: nClubes, rebaixados: 4, promovidos: 0 }], clubes, jogadores };
+  return { versao: VERSAO_BASE, nome: 'Base padrão (fictícia)', paises: [{ id: 'BRA', nome: 'Brasil' }], ligas: Array.from({ length: divisoes }, (_, d) => ({ id: `l${d + 1}`, nome: d === 0 ? 'Liga Nacional' : `Divisão ${d + 1}`, pais: 'BRA', nivel: d + 1, clubes: nClubes, rebaixados: d === divisoes - 1 ? 0 : 4, promovidos: d === 0 ? 0 : 4 })), clubes, jogadores };
 }

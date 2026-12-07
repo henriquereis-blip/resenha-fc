@@ -38,7 +38,8 @@ export function rodadaDeTreinadores(ts: Treinador[], clubes: ClubeBase[], tabela
   const posicao = (id: string) => tabela.findIndex((l) => l.id === id) + 1;
   for (const t of ts) {
     if (!t.clube) continue;
-    const c = clubes.find((x) => x.id === t.clube)!;
+    const c = clubes.find((x) => x.id === t.clube);
+    if (!c) continue;
     const pos = posicao(c.id);
     const fin = caixaPorClube[c.id] ?? { caixa: 0, receita: 1 };
     const a = avaliar({ confianca: t.confianca, temporadasNoCargo: t.anos }, pos, metaDePosicao(c, clubes), tabela.length, fin.caixa, fin.receita);

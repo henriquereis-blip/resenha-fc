@@ -62,14 +62,15 @@ export function avancarTemporada(m: Mundo, onProgresso?: (p: Progresso) => void)
       }
     });
   }
-  /* treinadores: avaliação da diretoria, demissões e contratações */
-  {
-    const r = registros[0]!;
+  /* treinadores: avaliação da diretoria, demissões e contratações, liga por liga */
+  for (const r of registros) {
+    const ids = new Set(r.tabela.map((l) => l.id));
+    const clubesLiga = m.base.clubes.filter((c) => ids.has(c.id));
     const caixaPorClube: Record<string, { caixa: number; receita: number }> = {};
-    for (const c of m.base.clubes) caixaPorClube[c.id] = { caixa: c.caixa ?? 0, receita: r.balancos[c.id]?.receitas.total ?? 1 };
-    const td = treinadorDoAno(m.treinadores, m.base.clubes, r.tabela);
+    for (const c of clubesLiga) caixaPorClube[c.id] = { caixa: c.caixa ?? 0, receita: r.balancos[c.id]?.receitas.total ?? 1 };
+    const td = treinadorDoAno(m.treinadores, clubesLiga, r.tabela);
     if (td) r.premios.treinador = td;
-    m.eventosTreinadores.push(...rodadaDeTreinadores(m.treinadores, m.base.clubes, r.tabela, r.campeao, caixaPorClube, rng, m.ano));
+    m.eventosTreinadores.push(...rodadaDeTreinadores(m.treinadores, clubesLiga, r.tabela, r.campeao, caixaPorClube, rng, m.ano));
   }
   /* IA investe quando tem sobra de caixa: prioriza o que tem menos nível */
   if (m.iaInveste !== false) for (const r of registros) for (const l of r.tabela) {
@@ -88,6 +89,24 @@ export function avancarTemporada(m: Mundo, onProgresso?: (p: Progresso) => void)
       const alvo = 78 - pos * (36 / Math.max(1, r.tabela.length - 1));
       c.reputacao = Math.max(1, Math.min(100, Math.round(c.reputacao + (alvo - c.reputacao) * 0.06)));
     });
+  }
+  /* promoção e rebaixamento entre divisões do mesmo país */
+  {
+    const porPais = new Map<string, typeof m.base.ligas>();
+    for (const l of m.base.ligas) porPais.set(l.pais, [...(porPais.get(l.pais) ?? []), l]);
+    for (const ligas of porPais.values()) {
+      ligas.sort((a, b) => a.nivel - b.nivel);
+      for (let i = 0; i + 1 < ligas.length; i++) {
+        const sup = ligas[i]!, inf = ligas[i + 1]!;
+        const rs = registros.find((r) => r.tabela.some((l) => m.base.clubes.find((c) => c.id === l.id)?.liga === sup.id));
+        const ri = registros.find((r) => r.tabela.some((l) => m.base.clubes.find((c) => c.id === l.id)?.liga === inf.id));
+        if (!rs || !ri) continue;
+        const n = Math.min(sup.rebaixados, inf.promovidos || sup.rebaixados);
+        const caem = rs.tabela.slice(-n).map((l) => l.id), sobem = ri.tabela.slice(0, n).map((l) => l.id);
+        for (const id of caem) m.base.clubes.find((c) => c.id === id)!.liga = inf.id;
+        for (const id of sobem) m.base.clubes.find((c) => c.id === id)!.liga = sup.id;
+      }
+    }
   }
   /* virada */
   const anoNovo = m.ano + 1;

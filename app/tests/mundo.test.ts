@@ -19,3 +19,17 @@ describe('carreira / mundo', () => {
     expect(new Set(a.historico.map((h) => h.campeao)).size).toBeGreaterThan(1);
   });
 });
+
+describe('promoção e rebaixamento', () => {
+  it('3 divisões: sobem e descem 4 por ano, tamanhos das ligas se mantêm e a base segue válida', () => {
+    const m = novoMundo(gerarBase(4, 16, 3));
+    const antes = m.base.clubes.filter((c) => c.liga === 'l1').map((c) => c.id);
+    for (let i = 0; i < 5; i++) avancarTemporada(m);
+    for (const l of ['l1', 'l2', 'l3']) expect(m.base.clubes.filter((c) => c.liga === l).length).toBe(16);
+    expect(validarBase(m.base)).toEqual([]);
+    const depois = m.base.clubes.filter((c) => c.liga === 'l1').map((c) => c.id);
+    expect(depois.filter((id) => !antes.includes(id)).length).toBeGreaterThan(3);
+    expect(m.historico.length).toBe(15);
+    expect(m.treinadores.filter((t) => t.clube).length).toBe(48);
+  });
+});
