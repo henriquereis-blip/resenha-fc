@@ -6,8 +6,10 @@ import { criarJogador } from '../dados/gerador';
 import { clubeParaTime } from '../dados/ponte';
 import type { BaseDados, JogadorBase } from '../dados/formato';
 import type { Pos, Time } from './types';
+import { balanco, type Balanco } from './financas';
+import { valorDe, salarioDe } from './economia';
 
-export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; }
+export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; }
 export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; }
 
 export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
@@ -26,7 +28,26 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
     const s = simularLiga(times, m.semente * 100 + m.ano);
     const ordemForca = [...times].sort((a, b) => forcaTime(b) - forcaTime(a));
     const copa = simularCopa(ordemForca, m.semente * 31 + m.ano);
-    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0 });
+    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0 });
+  }
+  /* finanças: fecha o balanço de cada clube; caixa negativo força venda do jogador mais caro (regra simples de IA) */
+  for (const r of registros) {
+    const n = r.tabela.length;
+    r.tabela.forEach((l, pos) => {
+      const c = m.base.clubes.find((x) => x.id === l.id)!;
+      const elenco = c.elenco.map((id) => m.base.jogadores.find((j) => j.id === id)!);
+      const b = balanco({ clube: c, elenco, ano: m.ano, posicao: pos, nClubes: n, jogosCasa: n - 1 });
+      r.balancos[c.id] = b;
+      c.caixa = (c.caixa ?? 0) + b.resultado;
+      let guarda = 0;
+      while ((c.caixa ?? 0) < -b.receitas.total * 0.25 && c.elenco.length > 18 && guarda++ < 3) {
+        const caro = c.elenco.map((id) => m.base.jogadores.find((j) => j.id === id)!).sort((a, b2) => salarioDe(b2, m.ano) - salarioDe(a, m.ano))[0]!;
+        c.caixa = (c.caixa ?? 0) + valorDe(caro, m.ano);
+        c.elenco = c.elenco.filter((id) => id !== caro.id);
+        m.base.jogadores = m.base.jogadores.filter((j) => j.id !== caro.id);
+        r.vendas++;
+      }
+    });
   }
   /* reputação anda com os resultados: sobe quem vai bem, cai quem vai mal (6% do caminho até o alvo por ano) */
   for (const r of registros) {
