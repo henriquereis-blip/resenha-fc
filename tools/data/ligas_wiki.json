@@ -1894,5 +1894,102 @@
     "cap": 11220
    }
   ]
+ },
+ "IRN": {
+  "pais": "Iran",
+  "liga": "Persian Gulf Pro League",
+  "pagina": "2025–26 Persian Gulf Pro League",
+  "clubes": [
+   {
+    "club": "Aluminium",
+    "title": "Aluminium Arak F.C.",
+    "estadio": "Arak",
+    "cap": 15000
+   },
+   {
+    "club": "Chadormalou",
+    "title": "Chadormalou Ardakan S.C.",
+    "estadio": "Ardakan",
+    "cap": 15000
+   },
+   {
+    "club": "Esteghlal",
+    "title": "Esteghlal F.C.",
+    "estadio": "Tehran",
+    "cap": 78116
+   },
+   {
+    "club": "Esteghlal Khuzestan",
+    "title": "Esteghlal Khuzestan F.C.",
+    "estadio": "Ahvaz",
+    "cap": 10000
+   },
+   {
+    "club": "Foolad",
+    "title": "Foolad F.C.",
+    "estadio": "Ahvaz",
+    "cap": 30655
+   },
+   {
+    "club": "Gol Gohar",
+    "title": "Gol Gohar Sirjan F.C.",
+    "estadio": "Sirjan",
+    "cap": null
+   },
+   {
+    "club": "Kheybar",
+    "title": "F.C. Kheybar Khorramabad",
+    "estadio": "Khorramabad",
+    "cap": null
+   },
+   {
+    "club": "Malavan",
+    "title": "Malavan F.C.",
+    "estadio": "Bandar-e Anzali",
+    "cap": null
+   },
+   {
+    "club": "Mes Rafsanjan",
+    "title": "Mes Rafsanjan F.C.",
+    "estadio": "Rafsanjan",
+    "cap": null
+   },
+   {
+    "club": "Paykan",
+    "title": "Paykan F.C.",
+    "estadio": "Tehran",
+    "cap": 8000
+   },
+   {
+    "club": "Persepolis",
+    "title": "Persepolis F.C.",
+    "estadio": "Tehran",
+    "cap": 78116
+   },
+   {
+    "club": "Sepahan",
+    "title": "Sepahan S.C.",
+    "estadio": "Isfahan",
+    "cap": 75000
+   },
+   {
+    "club": "Shams Azar",
+    "title": "Shams Azar F.C.",
+    "estadio": "Qazvin",
+    "cap": 15000
+   },
+   {
+    "club": "Tractor",
+    "title": "Tractor S.C.",
+    "estadio": "Tabriz",
+    "cap": 66833
+   },
+   {
+    "club": "Zob Ahan",
+    "title": "Zob Ahan Esfahan F.C.",
+    "estadio": "Fooladshahr",
+    "cap": 20000
+   }
+  ]
  }
 }
