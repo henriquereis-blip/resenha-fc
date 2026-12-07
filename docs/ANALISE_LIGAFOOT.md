@@ -245,3 +245,28 @@ Gravação de ~10 min de uma partida Brasileirão (Série A, 15ª rodada) e menu
 5. Estrela amarela/vermelha entra no salário, no valor de mercado, na pressão da torcida e na Bola de Ouro.
 
 **Status:** só registrado. Entra no marco de Finanças e Mercado do `app/` (M4/M5 em `docs/PLANO_NOVO_JOGO.md`), com teste de simulação do exploit de empréstimo.
+
+---
+
+## Mais críticas do Henrique ao concorrente (registradas em 07/12/2026, trabalhar no futuro)
+
+### 1. Botão "Tornar SAF" é roubo e quebra a lógica
+- No LigaFoot, o técnico clica num botão e o clube vira SAF (investidor injeta dinheiro). Só dá para usar **uma vez por carreira**: se usar no São Paulo e depois trocar de clube, não pode mais em outro.
+- Crítica: o manager **não deveria** transformar o clube em SAF sozinho; é decisão de dono, conselho e direção. O botão é "roubado" (atalho de dinheiro) e o limite de uma vez por carreira é arbitrário. O Henrique nem usa.
+- Ideia para o nosso: SAF vira **negociação com a direção/conselho** (e investidores), com condições, risco e consequências (perde autonomia, metas do investidor, venda de ativos, torcida reage), e depende da situação real do clube. Pode ser oferecida ao técnico, nunca um botão que ele aperta. Vale por clube, não por carreira.
+
+### 2. Estádio começa pequeno só para forçar a "subir de nível"
+- Todo primeiro clube da carreira começa com estádio de ~10 mil lugares, mesmo clube grande como o São Paulo (~60 mil reais). A ideia é obrigar o jogador a gastar (ex.: 10 mi para ir a 20 mil, depois 30, depois 60). Ao trocar de clube depois, o estádio já vem com a capacidade real. Ou seja, é só artifício de começo de jogo.
+- Crítica: irrealista, o gasto é obrigatório e sem graça. O Henrique prefere **começar com a capacidade real** e dar outras formas de investir que valham a pena.
+- Ideia para o nosso: estádio com capacidade real desde o início; investimento em estádio é escolha (conforto, setores, camarotes, expansão só quando faz sentido e há demanda), não obrigação para chegar ao que o clube já tem.
+
+### 3. Mecânicas "de enfeite": existem, mas não são decisão
+- **Ingressos:** dá para mudar o preço, mas financeiramente quase não faz diferença e não se percebe o efeito. 
+- **Camisas/campanhas:** não dá para lançar campanha de camisa nova; você só vê o número, **não participa**.
+- Raio-X da equipe, centro de treinos etc. também correm o risco de serem só informação.
+- Princípio para o nosso: bilhete, camisa, Raio-X, centro de treinos, estádio e o resto devem ser **decisões com consequência visível e escolhas difíceis**, não painéis que o jogador mexe sem sentir efeito. Cada sistema deve ter trade-off (custo × benefício × risco), feedback claro (número, antes/depois, notícia, reação da torcida) e participação do jogador (lançar campanha, escolher momento, apostar).
+- **Gosta:** o centro de treinos com investimento em níveis. Quer **mais opções de investimento** além dele, sem ficarem básicas.
+
+### Para o Resenha FC / produto novo
+- Regra de projeto (vale para todo sistema): "se o jogador não consegue sentir a diferença, o sistema não está pronto".
+- Entra no marco de Finanças e Clube (`docs/PLANO_NOVO_JOGO.md`, M4/M5): estádio com capacidade real, SAF como negociação, bilhetes e camisa com efeito perceptível, mais investimentos além do centro de treinos.
