@@ -81,3 +81,19 @@ export function aceitarConvite(ts: Treinador[], tid: string, clubeId: string, cl
   t.clube = clubeId; t.anos = 0; t.confianca = 60;
   return true;
 }
+
+/** Treinador do Ano: quem fez o clube render ACIMA do que o elenco prometia (posição esperada pela reputação menos posição final),
+ *  título e pódio contam a favor, e só concorre quem terminou na metade de cima da tabela. */
+export function treinadorDoAno(ts: Treinador[], clubes: ClubeBase[], tabela: { id: string }[]): string | undefined {
+  const ordem = [...clubes].sort((a, b) => b.reputacao - a.reputacao).map((c) => c.id);
+  let melhor: { id: string; pts: number } | undefined;
+  for (const t of ts) {
+    if (!t.clube) continue;
+    const pos = tabela.findIndex((l) => l.id === t.clube) + 1;
+    if (pos === 0 || pos > tabela.length / 2) continue;
+    const esperado = ordem.indexOf(t.clube) + 1;
+    const pts = (esperado - pos) + (pos === 1 ? 4 : pos <= 3 ? 2 : 0);
+    if (!melhor || pts > melhor.pts) melhor = { id: t.id, pts };
+  }
+  return melhor?.id;
+}

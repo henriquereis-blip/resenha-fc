@@ -31,3 +31,19 @@ describe('treinadores', () => {
     expect(classeDeReputacao(90)).toBe('Lendário'); expect(classeDeReputacao(72)).toBe('Consagrado'); expect(classeDeReputacao(10)).toBe('Desconhecido');
   });
 });
+
+import { treinadorDoAno } from '../src/engine/treinadores';
+describe('prêmios do mundo', () => {
+  it('Treinador do Ano e Jovem do Ano saem da temporada e o valor de mercado ganha histórico', () => {
+    const m = novoMundo(gerarBase(8, 20));
+    const progresso: string[] = [];
+    for (let i = 0; i < 4; i++) avancarTemporada(m, (p) => progresso.push(p.fase));
+    expect(progresso).toContain('tabelas'); expect(progresso).toContain('clubes'); expect(progresso).toContain('historico');
+    const r = m.historico.at(-1)!;
+    expect(r.premios.treinador).toBeDefined();
+    expect(r.premios.jovem).toBeDefined();
+    const comHistorico = m.base.jogadores.filter((j) => (j.valores?.length ?? 0) >= 3);
+    expect(comHistorico.length).toBeGreaterThan(100);
+    expect(treinadorDoAno(m.treinadores, m.base.clubes, [])).toBeUndefined();
+  });
+});

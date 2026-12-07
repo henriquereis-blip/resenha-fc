@@ -9,7 +9,7 @@ import type { Pos, Time } from './types';
 import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
 import { janela, devolverEmprestimos, type Negocio } from './mercado';
 import { concluirObras, efeitos, iniciarObra, INVESTIMENTOS, nivelDe } from './investimentos';
-import { criarTreinadores, rodadaDeTreinadores, type Treinador, type EventoTreino } from './treinadores';
+import { criarTreinadores, rodadaDeTreinadores, treinadorDoAno, type Treinador, type EventoTreino } from './treinadores';
 import { balanco, type Balanco } from './financas';
 import { valorDe, salarioDe } from './economia';
 
@@ -24,18 +24,22 @@ export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
 const FORCA_POS: Pos[] = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
 
 /** Joga a temporada do ano atual de todas as ligas (liga + copa) e faz a virada: evolução, aposentadoria, novatos da base. Muta o mundo. */
-export function avancarTemporada(m: Mundo): RegistroTemporada[] {
+export interface Progresso { fase: 'tabelas' | 'clubes' | 'historico'; jogos: number; transferencias: number; reformas: number; }
+export function avancarTemporada(m: Mundo, onProgresso?: (p: Progresso) => void): RegistroTemporada[] {
+  let jogosFeitos = 0;
   const rng = createRng(m.semente * 1000 + m.ano);
   const registros: RegistroTemporada[] = [];
   for (const liga of m.base.ligas) {
     const clubes = m.base.clubes.filter((c) => c.liga === liga.id);
     const times = clubes.map((c) => clubeParaTime(m.base, c.id, '4-3-3', {}, m.ano));
     const s = simularLiga(times, m.semente * 100 + m.ano);
+    jogosFeitos += s.jogos.length;
+    onProgresso?.({ fase: 'tabelas', jogos: jogosFeitos, transferencias: 0, reformas: 0 });
     const ordemForca = [...times].sort((a, b) => forcaTime(b) - forcaTime(a));
     const copa = simularCopa(ordemForca, m.semente * 31 + m.ano);
     registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0, premios: { timeDoAno: [] }, negocios: [] });
     const mapa = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
-    const prem = premiar(mapa, s.stats, (clubes.length - 1) * 2);
+    const prem = premiar(mapa, s.stats, (clubes.length - 1) * 2, m.ano);
     registros[registros.length - 1]!.premios = prem;
     m.base.jogadores = m.base.jogadores.map((j) => (clubes.some((c) => c.elenco.includes(j.id)) ? atualizarEstrela(j, prem) : j));
   }
@@ -63,6 +67,8 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
     const r = registros[0]!;
     const caixaPorClube: Record<string, { caixa: number; receita: number }> = {};
     for (const c of m.base.clubes) caixaPorClube[c.id] = { caixa: c.caixa ?? 0, receita: r.balancos[c.id]?.receitas.total ?? 1 };
+    const td = treinadorDoAno(m.treinadores, m.base.clubes, r.tabela);
+    if (td) r.premios.treinador = td;
     m.eventosTreinadores.push(...rodadaDeTreinadores(m.treinadores, m.base.clubes, r.tabela, r.campeao, caixaPorClube, rng, m.ano));
   }
   /* IA investe quando tem sobra de caixa: prioriza o que tem menos nível */
@@ -120,7 +126,10 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
   const receitas: Record<string, number> = {};
   for (const r of registros) for (const [id, b] of Object.entries(r.balancos)) receitas[id] = b.receitas.total;
   registros[0]!.negocios = janela(m, rng, receitas);
+  for (const j of m.base.jogadores) { (j.valores ??= []).push([m.ano, valorDe(j, m.ano)]); if (j.valores.length > 20) j.valores.shift(); }
+  onProgresso?.({ fase: 'clubes', jogos: jogosFeitos, transferencias: registros[0]!.negocios.length, reformas: m.base.clubes.reduce((a, c) => a + (c.obras?.length ?? 0), 0) });
   m.historico.push(...registros);
+  onProgresso?.({ fase: 'historico', jogos: jogosFeitos, transferencias: registros[0]!.negocios.length, reformas: 0 });
   return registros;
 }
 

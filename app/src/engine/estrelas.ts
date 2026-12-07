@@ -8,22 +8,25 @@ import type { StatsJogador } from './liga';
  *  Queda: vermelha → amarela e amarela → comum após 2 anos seguidos sem pontos. */
 export const REGRAS = { artilheiro: 2, melhor: 3, timeAno: 1, janelaAmarela: 2, minAmarela: 2, anosParaVermelha: 3, melhoresParaVermelha: 2, janelaMelhor: 3, anosSemPontosCai: 2, minJogosFracao: 0.6 };
 
-export interface PremiosAno { artilheiro?: string; melhor?: string; timeDoAno: string[]; }
+export interface PremiosAno { artilheiro?: string; melhor?: string; jovem?: string; treinador?: string; timeDoAno: string[]; }
 
 /** Premia a temporada: artilheiro, melhor jogador (nota média, mín. 60% dos jogos) e time do ano (melhor nota média em cada posição do 4-3-3). */
-export function premiar(jogadores: Map<string, JogadorBase>, stats: Record<string, StatsJogador>, jogosTotais: number): PremiosAno {
+export const ANO_REF = { v: 2026 };
+export function premiar(jogadores: Map<string, JogadorBase>, stats: Record<string, StatsJogador>, jogosTotais: number, ano = 2026): PremiosAno {
+  ANO_REF.v = ano;
   const ids = Object.keys(stats);
   const art = ids.filter((id) => (stats[id]!.gols) > 0).sort((a, b) => stats[b]!.gols - stats[a]!.gols)[0];
   const elegiveis = ids.filter((id) => stats[id]!.jogos >= jogosTotais * REGRAS.minJogosFracao);
   const nota = (id: string) => stats[id]!.notaSoma / stats[id]!.jogos;
   const melhor = [...elegiveis].sort((a, b) => nota(b) - nota(a))[0];
+  const jovem = [...elegiveis].filter((id) => { const p = jogadores.get(id); return p && (p.nasc >= (ANO_REF.v - 21)); }).sort((a, b) => nota(b) - nota(a))[0];
   const vagas: [string, number][] = [['GK', 1], ['CB', 2], ['FB', 2], ['CM', 3], ['W', 2], ['ST', 1]];
   const timeDoAno: string[] = [];
   for (const [pos, n] of vagas) {
     const cand = elegiveis.filter((id) => { const p = jogadores.get(id); return p && (p.pos === pos || (pos === 'CM' && (p.pos === 'DM' || p.pos === 'AM'))); }).sort((a, b) => nota(b) - nota(a));
     timeDoAno.push(...cand.slice(0, n));
   }
-  return { ...(art ? { artilheiro: art } : {}), ...(melhor ? { melhor } : {}), timeDoAno };
+  return { ...(art ? { artilheiro: art } : {}), ...(melhor ? { melhor } : {}), ...(jovem ? { jovem } : {}), timeDoAno };
 }
 
 /** Atualiza estrelas após os prêmios. Devolve o jogador novo (não muta). */
