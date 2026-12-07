@@ -50,7 +50,7 @@ describe('temporada rodada a rodada', () => {
   });
   it('tática do usuário muda o jogo daquele clube', () => {
     const m = novoMundo(gerarBase(7, 20)); const est = iniciarTemporada(m);
-    const r1 = jogarRodada(m, est, { c1: { estilo: 'ofensivo', marcacao: 'muito_pesada' } });
+    const r1 = jogarRodada(m, est, { c1: { estilo: 'ataque_total', marcacao: 'muito_pesada' } });
     expect(r1.some((j) => j.jogo.casa === 'c1' || j.jogo.fora === 'c1')).toBe(true);
   });
 });
