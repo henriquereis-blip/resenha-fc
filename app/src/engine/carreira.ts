@@ -6,10 +6,11 @@ import { criarJogador } from '../dados/gerador';
 import { clubeParaTime } from '../dados/ponte';
 import type { BaseDados, JogadorBase } from '../dados/formato';
 import type { Pos, Time } from './types';
+import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
 import { balanco, type Balanco } from './financas';
 import { valorDe, salarioDe } from './economia';
 
-export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; }
+export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; }
 export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; }
 
 export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
@@ -28,7 +29,11 @@ export function avancarTemporada(m: Mundo): RegistroTemporada[] {
     const s = simularLiga(times, m.semente * 100 + m.ano);
     const ordemForca = [...times].sort((a, b) => forcaTime(b) - forcaTime(a));
     const copa = simularCopa(ordemForca, m.semente * 31 + m.ano);
-    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0 });
+    registros.push({ ano: m.ano, campeao: s.tabela[0]!.id, copa: copa.campeao, tabela: s.tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0, premios: { timeDoAno: [] } });
+    const mapa = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
+    const prem = premiar(mapa, s.stats, (clubes.length - 1) * 2);
+    registros[registros.length - 1]!.premios = prem;
+    m.base.jogadores = m.base.jogadores.map((j) => (clubes.some((c) => c.elenco.includes(j.id)) ? atualizarEstrela(j, prem) : j));
   }
   /* finanças: fecha o balanço de cada clube; caixa negativo força venda do jogador mais caro (regra simples de IA) */
   for (const r of registros) {

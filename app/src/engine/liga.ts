@@ -43,7 +43,8 @@ export function ordenar(tab: Linha[]): Linha[] {
   return [...tab].sort((x, y) => y.pts - x.pts || y.v - x.v || (y.gp - y.gc) - (x.gp - x.gc) || y.gp - x.gp || x.nome.localeCompare(y.nome));
 }
 
-export interface TemporadaSimulada { tabela: Linha[]; jogos: JogoJogado[]; }
+export interface StatsJogador { jogos: number; gols: number; notaSoma: number; }
+export interface TemporadaSimulada { tabela: Linha[]; jogos: JogoJogado[]; stats: Record<string, StatsJogador>; }
 
 /** Simula a temporada inteira de uma liga (usado pelo mundo e nos testes de balanceamento). */
 export function simularLiga(times: Time[], seed: number): TemporadaSimulada {
@@ -51,10 +52,15 @@ export function simularLiga(times: Time[], seed: number): TemporadaSimulada {
   const por = new Map(times.map((t) => [t.id, t] as const));
   const tab = tabelaVazia(times);
   const jogos: JogoJogado[] = [];
+  const stats: Record<string, StatsJogador> = {};
   cal.forEach((j, i) => {
     const r: ResultadoPartida = jogarPartida(por.get(j.casa)!, por.get(j.fora)!, { seed: seed * 10007 + i });
     aplicarResultado(tab, j.casa, j.fora, r.placar);
+    for (const t of [por.get(j.casa)!, por.get(j.fora)!]) for (const p of t.titulares) {
+      const st = (stats[p.id] ??= { jogos: 0, gols: 0, notaSoma: 0 });
+      st.jogos++; st.notaSoma += r.notas[p.id] ?? 6; st.gols += r.golsPorJogador[p.id] ?? 0;
+    }
     jogos.push({ ...j, placar: r.placar });
   });
-  return { tabela: ordenar(tab), jogos };
+  return { tabela: ordenar(tab), jogos, stats };
 }

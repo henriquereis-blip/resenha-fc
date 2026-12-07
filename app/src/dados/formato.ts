@@ -5,7 +5,7 @@ export const VERSAO_BASE = 1;
 export const POSICOES: Pos[] = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
 export const ATRIBUTOS: (keyof Attrs)[] = ['finalizacao', 'passe', 'drible', 'cabeceio', 'marcacao', 'desarme', 'posicionamento', 'velocidade', 'forca', 'resistencia', 'reflexos', 'jogoAereo', 'frieza'];
 
-export interface JogadorBase { id: string; nome: string; nasc: number; pos: Pos; nacao: string; attrs: Attrs; potencial: number; estrela?: 0 | 1 | 2; foto?: string; }
+export interface JogadorBase { id: string; nome: string; nasc: number; pos: Pos; nacao: string; attrs: Attrs; potencial: number; estrela?: 0 | 1 | 2; destaque?: number[]; anosAmarela?: number; titulosMelhor?: number[]; foto?: string; }
 export interface ClubeBase { id: string; nome: string; sigla: string; pais: string; liga: string; cores: [string, string]; estadio: string; capacidade: number; reputacao: number; escudo?: string; elenco: string[]; caixa?: number; }
 export interface LigaBase { id: string; nome: string; pais: string; nivel: number; clubes: number; rebaixados: number; promovidos: number; }
 export interface PaisBase { id: string; nome: string; }
