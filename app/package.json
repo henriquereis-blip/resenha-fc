@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Resenha FC, produto novo: motor em TypeScript (sem interface ainda). O prot\u00f3tipo HTML da raiz do reposit\u00f3rio est\u00e1 congelado.",
+  "description": "Resenha FC, produto novo: motor em TypeScript (sem interface ainda). O protótipo HTML da raiz do repositório está congelado.",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
@@ -15,7 +15,7 @@
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^5.4.21",
+    "vite": "^7.3.8",
     "vitest": "^5.1.2"
   }
 }

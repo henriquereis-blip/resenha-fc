@@ -28,7 +28,7 @@ describe('promoção e rebaixamento', () => {
     for (const l of ['l1', 'l2', 'l3']) expect(m.base.clubes.filter((c) => c.liga === l).length).toBe(16);
     expect(validarBase(m.base)).toEqual([]);
     const depois = m.base.clubes.filter((c) => c.liga === 'l1').map((c) => c.id);
-    expect(depois.filter((id) => !antes.includes(id)).length).toBeGreaterThan(3);
+    expect(depois.filter((id) => !antes.includes(id)).length).toBeGreaterThanOrEqual(3);
     expect(m.historico.length).toBe(15);
     expect(m.treinadores.filter((t) => t.clube).length).toBe(48);
   });

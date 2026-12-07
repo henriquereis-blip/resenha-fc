@@ -799,5 +799,832 @@
     "cap": 11500
    }
   ]
+ },
+ "HUN": {
+  "pais": "Hungary",
+  "liga": "Nemzeti Bajnokság I",
+  "pagina": "2024–25 Nemzeti Bajnokság I",
+  "clubes": [
+   {
+    "club": "Debrecen",
+    "title": "Debreceni VSC",
+    "estadio": "Nagyerdei Stadion",
+    "cap": 20340
+   },
+   {
+    "club": "Diósgyőr",
+    "title": "Diósgyőri VTK",
+    "estadio": "Miskolc (Diósgyőr)",
+    "cap": 15325
+   },
+   {
+    "club": "Fehérvár",
+    "title": "Fehérvár FC",
+    "estadio": "Székesfehérvár",
+    "cap": 14201
+   },
+   {
+    "club": "Ferencváros",
+    "title": "Ferencvárosi TC",
+    "estadio": "Budapest (Ferencváros)",
+    "cap": 22043
+   },
+   {
+    "club": "Győr",
+    "title": "Győri ETO FC",
+    "estadio": "ETO Park",
+    "cap": 15600
+   },
+   {
+    "club": "Kecskemét",
+    "title": "Kecskeméti TE",
+    "estadio": "Széktói Stadion",
+    "cap": 6320
+   },
+   {
+    "club": "Nyíregyháza",
+    "title": "Nyíregyháza Spartacus FC",
+    "estadio": "Városi Stadion",
+    "cap": 8150
+   },
+   {
+    "club": "MTK",
+    "title": "MTK Budapest FC",
+    "estadio": "Budapest (Józsefváros)",
+    "cap": 5014
+   },
+   {
+    "club": "Puskás Akadémia",
+    "title": "Puskás Akadémia FC",
+    "estadio": "Felcsút",
+    "cap": 3816
+   },
+   {
+    "club": "Paks",
+    "title": "Paksi FC",
+    "estadio": "Fehérvári úti Stadion",
+    "cap": 6150
+   },
+   {
+    "club": "Újpest",
+    "title": "Újpest FC",
+    "estadio": "Budapest (Újpest)",
+    "cap": 12670
+   },
+   {
+    "club": "Zalaegerszeg",
+    "title": "Zalaegerszegi TE",
+    "estadio": "ZTE Aréna",
+    "cap": 11200
+   }
+  ]
+ },
+ "BUL": {
+  "pais": "Bulgaria",
+  "liga": "First Professional Football League (Bulgaria)",
+  "pagina": "2025–26 First Professional Football League (Bulgaria)",
+  "clubes": [
+   {
+    "club": "Arda",
+    "title": "FC Arda Kardzhali",
+    "estadio": "Kardzhali",
+    "cap": 11114
+   },
+   {
+    "club": "Beroe",
+    "title": "PFC Beroe Stara Zagora",
+    "estadio": "Stara Zagora",
+    "cap": 12128
+   },
+   {
+    "club": "Botev Plovdiv",
+    "title": "Botev Plovdiv",
+    "estadio": "Plovdiv",
+    "cap": 18777
+   },
+   {
+    "club": "Botev Vratsa",
+    "title": "POFC Botev Vratsa",
+    "estadio": "Vratsa",
+    "cap": 8935
+   },
+   {
+    "club": "Cherno More",
+    "title": "PFC Cherno More Varna",
+    "estadio": "Varna",
+    "cap": 6250
+   },
+   {
+    "club": "CSKA 1948",
+    "title": "FC CSKA 1948 Sofia",
+    "estadio": "Bistritsa",
+    "cap": 3000
+   },
+   {
+    "club": "CSKA Sofia",
+    "title": "PFC CSKA Sofia",
+    "estadio": "Sofia",
+    "cap": 43230
+   },
+   {
+    "club": "Levski Sofia",
+    "title": "PFC Levski Sofia",
+    "estadio": "Sofia",
+    "cap": 17688
+   },
+   {
+    "club": "Lokomotiv Plovdiv",
+    "title": "PFC Lokomotiv Plovdiv",
+    "estadio": "Plovdiv",
+    "cap": 10000
+   },
+   {
+    "club": "Lokomotiv Sofia",
+    "title": "FC Lokomotiv 1929 Sofia",
+    "estadio": "Sofia",
+    "cap": 11200
+   },
+   {
+    "club": "Ludogorets",
+    "title": "PFC Ludogorets Razgrad",
+    "estadio": "Razgrad",
+    "cap": 10423
+   },
+   {
+    "club": "Montana",
+    "title": "FC Montana",
+    "estadio": "Stadion Ogosta",
+    "cap": 7000
+   },
+   {
+    "club": "Septemvri Sofia",
+    "title": "PFC Septemvri Sofia",
+    "estadio": "Sofia",
+    "cap": 11200
+   },
+   {
+    "club": "Slavia Sofia",
+    "title": "PFC Slavia Sofia",
+    "estadio": "Sofia",
+    "cap": 25000
+   },
+   {
+    "club": "Spartak Varna",
+    "title": "FC Spartak Varna",
+    "estadio": "Varna",
+    "cap": 7000
+   }
+  ]
+ },
+ "UKR": {
+  "pais": "Ukraine",
+  "liga": "Ukrainian Premier League",
+  "pagina": "2025–26 Ukrainian Premier League",
+  "clubes": [
+   {
+    "club": "Rukh Lviv",
+    "title": "FC Rukh Lviv",
+    "estadio": null,
+    "cap": null
+   },
+   {
+    "club": "FC Kudrivka",
+    "title": "FC Kudrivka",
+    "estadio": "used as home ground in 1 match",
+    "cap": null
+   },
+   {
+    "club": "SC Poltava",
+    "title": "SC Poltava",
+    "estadio": "used as home ground in 1 match",
+    "cap": null
+   },
+   {
+    "club": "Shakhtar Donetsk",
+    "title": "FC Shakhtar Donetsk",
+    "estadio": "used as home ground in 1 match",
+    "cap": null
+   },
+   {
+    "club": "Zorya Luhansk",
+    "title": "FC Zorya Luhansk",
+    "estadio": "used as home ground during the season",
+    "cap": null
+   },
+   {
+    "club": "Epitsentr Kamianets-Podilskyi",
+    "title": "FC Epitsentr Kamianets-Podilskyi",
+    "estadio": "used as home ground in 1 match [6]",
+    "cap": null
+   },
+   {
+    "club": "Metalist 1925 Kharkiv",
+    "title": "FC Metalist 1925 Kharkiv",
+    "estadio": "used as home ground in 1 match[7][a]",
+    "cap": null
+   },
+   {
+    "club": "Kolos Kovalivka",
+    "title": "FC Kolos Kovalivka",
+    "estadio": "used as home ground in 1 match",
+    "cap": null
+   },
+   {
+    "club": "Kryvbas Kryvyi Rih",
+    "title": "FC Kryvbas Kryvyi Rih",
+    "estadio": "used as home ground in 1 match",
+    "cap": null
+   }
+  ]
+ },
+ "RUS": {
+  "pais": "Russia",
+  "liga": "Russian Premier League",
+  "pagina": "2025–26 Russian Premier League",
+  "clubes": [
+   {
+    "club": "Akhmat",
+    "title": "FC Akhmat Grozny",
+    "estadio": "Grozny",
+    "cap": null
+   },
+   {
+    "club": "Akron",
+    "title": "FC Akron Tolyatti",
+    "estadio": "Tolyatti",
+    "cap": null
+   },
+   {
+    "club": "Dynamo Moscow",
+    "title": "FC Dynamo Moscow",
+    "estadio": "Moscow",
+    "cap": null
+   },
+   {
+    "club": "Krylia Sovetov",
+    "title": "PFC Krylia Sovetov Samara",
+    "estadio": "Samara",
+    "cap": null
+   },
+   {
+    "club": "Lokomotiv",
+    "title": "FC Lokomotiv Moscow",
+    "estadio": "Moscow",
+    "cap": null
+   },
+   {
+    "club": "Orenburg",
+    "title": "FC Orenburg",
+    "estadio": "Ildar Akhmetzyanov",
+    "cap": null
+   },
+   {
+    "club": "Pari",
+    "title": "FC Pari Nizhny Novgorod",
+    "estadio": "Nizhny Novgorod",
+    "cap": null
+   },
+   {
+    "club": "Rostov",
+    "title": "FC Rostov",
+    "estadio": "Rostov-on-Don",
+    "cap": null
+   },
+   {
+    "club": "Rubin",
+    "title": "FC Rubin Kazan",
+    "estadio": "Kazan",
+    "cap": null
+   },
+   {
+    "club": "Spartak",
+    "title": "FC Spartak Moscow",
+    "estadio": "Moscow",
+    "cap": null
+   }
+  ]
+ },
+ "ISR": {
+  "pais": "Israel",
+  "liga": "Israeli Premier League",
+  "pagina": "2025–26 Israeli Premier League",
+  "clubes": [
+   {
+    "club": "Beitar Jerusalem",
+    "title": "Beitar Jerusalem F.C.",
+    "estadio": "Jerusalem",
+    "cap": 31733
+   },
+   {
+    "club": "Bnei Sakhnin",
+    "title": "Bnei Sakhnin F.C.",
+    "estadio": "Sakhnin",
+    "cap": 8500
+   },
+   {
+    "club": "F.C. Ashdod",
+    "title": "F.C. Ashdod",
+    "estadio": "Ashdod",
+    "cap": 7800
+   },
+   {
+    "club": "Hapoel Be'er Sheva",
+    "title": "Hapoel Be'er Sheva F.C.",
+    "estadio": "Be'er Sheva",
+    "cap": 16126
+   },
+   {
+    "club": "Hapoel Haifa",
+    "title": "Hapoel Haifa F.C.",
+    "estadio": "Haifa",
+    "cap": 30950
+   },
+   {
+    "club": "Hapoel Jerusalem",
+    "title": "Hapoel Jerusalem F.C.",
+    "estadio": "Jerusalem",
+    "cap": 31733
+   },
+   {
+    "club": "Hapoel Petah Tikva",
+    "title": "Hapoel Petah Tikva F.C.",
+    "estadio": "Petah Tikva",
+    "cap": 11500
+   },
+   {
+    "club": "Hapoel Tel Aviv",
+    "title": "Hapoel Tel Aviv F.C.",
+    "estadio": "Tel Aviv",
+    "cap": 29400
+   },
+   {
+    "club": "Ironi Kiryat Shmona",
+    "title": "Hapoel Ironi Kiryat Shmona F.C.",
+    "estadio": "Kiryat Shmona",
+    "cap": 13610
+   },
+   {
+    "club": "Ironi Tiberias",
+    "title": "Ironi Tiberias F.C.",
+    "estadio": "Tiberias",
+    "cap": 5200
+   },
+   {
+    "club": "Maccabi Bnei Reineh",
+    "title": "Maccabi Bnei Reineh F.C.",
+    "estadio": "Reineh",
+    "cap": 5200
+   },
+   {
+    "club": "Maccabi Haifa",
+    "title": "Maccabi Haifa F.C.",
+    "estadio": "Haifa",
+    "cap": 30950
+   },
+   {
+    "club": "Maccabi Netanya",
+    "title": "Maccabi Netanya F.C.",
+    "estadio": "Netanya",
+    "cap": 13610
+   },
+   {
+    "club": "Maccabi Tel Aviv",
+    "title": "Maccabi Tel Aviv F.C.",
+    "estadio": "Tel Aviv",
+    "cap": 29400
+   }
+  ]
+ },
+ "CYP": {
+  "pais": "Cyprus",
+  "liga": "Cypriot First Division",
+  "pagina": "2025–26 Cypriot First Division",
+  "clubes": [
+   {
+    "club": "AEK Larnaca",
+    "title": "AEK Larnaca",
+    "estadio": "Larnaca",
+    "cap": 7400
+   },
+   {
+    "club": "AEL Limassol",
+    "title": "AEL Limassol FC",
+    "estadio": "Limassol",
+    "cap": 10700
+   },
+   {
+    "club": "Akritas Chlorakas",
+    "title": "Akritas Chlorakas",
+    "estadio": "Chloraka",
+    "cap": 9394
+   },
+   {
+    "club": "Anorthosis Famagusta",
+    "title": "Anorthosis Famagusta FC",
+    "estadio": "Larnaca",
+    "cap": 10230
+   },
+   {
+    "club": "APOEL",
+    "title": "APOEL FC",
+    "estadio": "Nicosia",
+    "cap": 22859
+   },
+   {
+    "club": "Apollon Limassol",
+    "title": "Apollon Limassol",
+    "estadio": "Limassol",
+    "cap": 10700
+   },
+   {
+    "club": "Enosis Neon Paralimni",
+    "title": "Enosis Neon Paralimni FC",
+    "estadio": "Paralimni",
+    "cap": 5800
+   },
+   {
+    "club": "Ethnikos Achnas",
+    "title": "Ethnikos Achnas",
+    "estadio": "Achna",
+    "cap": 7000
+   },
+   {
+    "club": "Krasava",
+    "title": "Krasava ENY Ypsonas FC",
+    "estadio": "Ypsonas",
+    "cap": 5500
+   },
+   {
+    "club": "Olympiakos Nicosia",
+    "title": "Olympiakos Nicosia",
+    "estadio": "Nicosia",
+    "cap": 22859
+   },
+   {
+    "club": "Omonia Aradippou",
+    "title": "Omonia Aradippou",
+    "estadio": "Aradippou",
+    "cap": 10230
+   },
+   {
+    "club": "Omonia Nicosia",
+    "title": "AC Omonia",
+    "estadio": "Nicosia",
+    "cap": 22859
+   },
+   {
+    "club": "Pafos",
+    "title": "Pafos FC",
+    "estadio": "Paphos",
+    "cap": 9394
+   }
+  ]
+ },
+ "SVK": {
+  "pais": "Slovakia",
+  "liga": "Slovak First Football League",
+  "pagina": "2025–26 Slovak First Football League",
+  "clubes": [
+   {
+    "club": "Tatran Prešov",
+    "title": "1. FC Tatran Prešov",
+    "estadio": "Ľuboš Micheľ",
+    "cap": null
+   },
+   {
+    "club": "Košice",
+    "title": "FC Košice",
+    "estadio": "Dušan Trnka",
+    "cap": null
+   },
+   {
+    "club": "Podbrezová",
+    "title": "FK Železiarne Podbrezová",
+    "estadio": "Július Kriváň",
+    "cap": null
+   },
+   {
+    "club": "Skalica",
+    "title": "MFK Skalica",
+    "estadio": "Peter Bartoš",
+    "cap": null
+   },
+   {
+    "club": "Slovan Bratislava",
+    "title": "ŠK Slovan Bratislava",
+    "estadio": "Ivan Kmotrík",
+    "cap": null
+   },
+   {
+    "club": "Spartak Trnava",
+    "title": "FC Spartak Trnava",
+    "estadio": "Peter Macho",
+    "cap": null
+   },
+   {
+    "club": "Zemplín Michalovce",
+    "title": "MFK Zemplín Michalovce",
+    "estadio": "Ján Sabol",
+    "cap": null
+   },
+   {
+    "club": "Komárno",
+    "title": "KFC Komárno",
+    "estadio": "Juraj Baráth",
+    "cap": null
+   },
+   {
+    "club": "Žilina",
+    "title": "MŠK Žilina",
+    "estadio": "Jozef Antošík",
+    "cap": null
+   }
+  ]
+ },
+ "SVN": {
+  "pais": "Slovenia",
+  "liga": "Slovenian PrvaLiga",
+  "pagina": "2025–26 Slovenian PrvaLiga",
+  "clubes": [
+   {
+    "club": "Aluminij",
+    "title": "NK Aluminij",
+    "estadio": "Kidričevo",
+    "cap": null
+   },
+   {
+    "club": "Bravo",
+    "title": "NK Bravo",
+    "estadio": "Ljubljana",
+    "cap": 16038
+   },
+   {
+    "club": "Celje",
+    "title": "NK Celje",
+    "estadio": "Stadion Z'dežele",
+    "cap": 13059
+   },
+   {
+    "club": "Domžale",
+    "title": "NK Domžale",
+    "estadio": "Domžale Sports Park",
+    "cap": 3100
+   },
+   {
+    "club": "Koper",
+    "title": "FC Koper",
+    "estadio": "Bonifika Stadium",
+    "cap": 4047
+   },
+   {
+    "club": "Maribor",
+    "title": "NK Maribor",
+    "estadio": "Ljudski vrt",
+    "cap": 11709
+   },
+   {
+    "club": "Mura",
+    "title": "NŠ Mura",
+    "estadio": "Murska Sobota",
+    "cap": 4506
+   },
+   {
+    "club": "Olimpija Ljubljana",
+    "title": "NK Olimpija Ljubljana",
+    "estadio": "Ljubljana",
+    "cap": 16038
+   },
+   {
+    "club": "Primorje",
+    "title": "ND Primorje",
+    "estadio": "Ajdovščina",
+    "cap": 1630
+   },
+   {
+    "club": "Radomlje",
+    "title": "NK Radomlje",
+    "estadio": "Domžale Sports Park",
+    "cap": 3100
+   }
+  ]
+ },
+ "IRL": {
+  "pais": "Ireland",
+  "liga": "League of Ireland Premier Division",
+  "pagina": "2025 League of Ireland Premier Division",
+  "clubes": [
+   {
+    "club": "Bohemians",
+    "title": "Bohemian F.C.",
+    "estadio": "Dublin (Phibsborough)",
+    "cap": 4500
+   },
+   {
+    "club": "Cork City",
+    "title": "Cork City F.C.",
+    "estadio": "Cork",
+    "cap": 7485
+   },
+   {
+    "club": "Derry City",
+    "title": "Derry City F.C.",
+    "estadio": "Derry",
+    "cap": 6242
+   },
+   {
+    "club": "Drogheda United",
+    "title": "Drogheda United F.C.",
+    "estadio": "Drogheda",
+    "cap": 3500
+   },
+   {
+    "club": "Galway United",
+    "title": "Galway United F.C.",
+    "estadio": "Galway",
+    "cap": 5000
+   },
+   {
+    "club": "Shamrock Rovers",
+    "title": "Shamrock Rovers F.C.",
+    "estadio": "Dublin (Tallaght)",
+    "cap": 10500
+   },
+   {
+    "club": "Shelbourne",
+    "title": "Shelbourne F.C.",
+    "estadio": "Dublin (Drumcondra)",
+    "cap": 5750
+   },
+   {
+    "club": "Sligo Rovers",
+    "title": "Sligo Rovers F.C.",
+    "estadio": "Sligo",
+    "cap": 3873
+   },
+   {
+    "club": "St Patrick's Athletic",
+    "title": "St Patrick's Athletic F.C.",
+    "estadio": "Dublin (Inchicore)",
+    "cap": 5500
+   },
+   {
+    "club": "Waterford",
+    "title": "Waterford F.C.",
+    "estadio": "RSC",
+    "cap": 5160
+   }
+  ]
+ },
+ "NIR": {
+  "pais": "Northern Ireland",
+  "liga": "NIFL Premiership",
+  "pagina": "2025–26 NIFL Premiership",
+  "clubes": [
+   {
+    "club": "Ballymena United",
+    "title": "Ballymena United F.C.",
+    "estadio": "The Showgrounds",
+    "cap": null
+   },
+   {
+    "club": "Bangor",
+    "title": "Bangor F.C.",
+    "estadio": "Clandeboye Park",
+    "cap": null
+   },
+   {
+    "club": "Carrick Rangers",
+    "title": "Carrick Rangers F.C.",
+    "estadio": "Loughshore Hotel Arena",
+    "cap": null
+   },
+   {
+    "club": "Cliftonville",
+    "title": "Cliftonville F.C.",
+    "estadio": "Solitude",
+    "cap": null
+   },
+   {
+    "club": "Coleraine",
+    "title": "Coleraine F.C.",
+    "estadio": "The Showgrounds",
+    "cap": null
+   },
+   {
+    "club": "Crusaders",
+    "title": "Crusaders F.C.",
+    "estadio": "Seaview",
+    "cap": null
+   },
+   {
+    "club": "Dungannon Swifts",
+    "title": "Dungannon Swifts F.C.",
+    "estadio": "Stangmore Park",
+    "cap": null
+   },
+   {
+    "club": "Glenavon",
+    "title": "Glenavon F.C.",
+    "estadio": "Mourneview Park",
+    "cap": null
+   },
+   {
+    "club": "Glentoran",
+    "title": "Glentoran F.C.",
+    "estadio": "The Oval",
+    "cap": null
+   },
+   {
+    "club": "Larne",
+    "title": "Larne F.C.",
+    "estadio": "Inver Park",
+    "cap": null
+   },
+   {
+    "club": "Linfield",
+    "title": "Linfield F.C.",
+    "estadio": "Windsor Park",
+    "cap": null
+   },
+   {
+    "club": "Portadown",
+    "title": "Portadown F.C.",
+    "estadio": "Shamrock Park",
+    "cap": null
+   }
+  ]
+ },
+ "WAL": {
+  "pais": "Wales",
+  "liga": "Cymru Premier",
+  "pagina": "2025–26 Cymru Premier",
+  "clubes": [
+   {
+    "club": "Bala Town",
+    "title": "Bala Town F.C.",
+    "estadio": "Bala",
+    "cap": 3000
+   },
+   {
+    "club": "Barry Town United",
+    "title": "Barry Town United F.C.",
+    "estadio": "Barry",
+    "cap": 2650
+   },
+   {
+    "club": "Briton Ferry Llansawel",
+    "title": "Briton Ferry Llansawel A.F.C.",
+    "estadio": "Briton Ferry",
+    "cap": 2300
+   },
+   {
+    "club": "Caernarfon Town",
+    "title": "Caernarfon Town F.C.",
+    "estadio": "Caernarfon",
+    "cap": 3000
+   },
+   {
+    "club": "Cardiff Metropolitan University",
+    "title": "Cardiff Metropolitan University F.C.",
+    "estadio": "Cyncoed",
+    "cap": 1620
+   },
+   {
+    "club": "Connah's Quay Nomads",
+    "title": "Connah's Quay Nomads F.C.",
+    "estadio": "Connah's Quay",
+    "cap": 3000
+   },
+   {
+    "club": "Flint Town United",
+    "title": "Flint Town United F.C.",
+    "estadio": "Flint",
+    "cap": 3000
+   },
+   {
+    "club": "Haverfordwest County",
+    "title": "Haverfordwest County A.F.C.",
+    "estadio": "Haverfordwest",
+    "cap": 2100
+   },
+   {
+    "club": "Llanelli Town↑",
+    "title": "Llanelli Town A.F.C.",
+    "estadio": "Llanelli",
+    "cap": 3700
+   },
+   {
+    "club": "Penybont",
+    "title": "Penybont F.C.",
+    "estadio": "Bridgend",
+    "cap": 3000
+   },
+   {
+    "club": "The New Saints",
+    "title": "England",
+    "estadio": "Oswestry",
+    "cap": 2034
+   }
+  ]
  }
 }

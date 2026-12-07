@@ -8,7 +8,9 @@ import type { Mundo } from './carreira';
 export interface Negocio { ano: number; tipo: 'compra' | 'emprestimo'; jogador: string; de: string; para: string; valor: number; }
 
 const orcamentoDe = (c: ClubeBase): number => Math.max(0, (c.caixa ?? 0) * 0.5);
-const elencoDe = (m: Mundo, c: ClubeBase): JogadorBase[] => c.elenco.map((id) => m.base.jogadores.find((j) => j.id === id)!).filter(Boolean);
+/** Índice id → jogador, válido só durante uma operação em lote (janela, devolução de empréstimos). */
+let idx: Map<string, JogadorBase> | null = null;
+const elencoDe = (m: Mundo, c: ClubeBase): JogadorBase[] => c.elenco.map((id) => (idx ? idx.get(id) : m.base.jogadores.find((j) => j.id === id))!).filter(Boolean);
 const folhaAnual = (m: Mundo, c: ClubeBase): number => elencoDe(m, c).reduce((a, j) => a + salarioDe(j, m.ano) * 12, 0);
 const forcaPos = (js: JogadorBase[], pos: string): number => {
   const doPos = js.filter((j) => j.pos === pos).map((j) => notaGeral(j.pos, j.attrs)).sort((a, b) => b - a);
@@ -17,11 +19,13 @@ const forcaPos = (js: JogadorBase[], pos: string): number => {
 
 /** Devolve os jogadores emprestados aos clubes donos (fim da temporada). */
 export function devolverEmprestimos(m: Mundo): void {
+  const porId = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
+  const donos = new Map(m.base.clubes.map((c) => [c.id, c] as const));
   for (const c of m.base.clubes) {
     for (const id of [...c.elenco]) {
-      const j = m.base.jogadores.find((x) => x.id === id);
+      const j = porId.get(id);
       if (j?.emprestimo && j.emprestimo.ate <= m.ano) {
-        const dono = m.base.clubes.find((x) => x.id === j.emprestimo!.de);
+        const dono = donos.get(j.emprestimo!.de);
         c.elenco = c.elenco.filter((x) => x !== id);
         if (dono) dono.elenco.push(id);
         delete j.emprestimo;
@@ -37,7 +41,19 @@ function transferir(m: Mundo, j: JogadorBase, de: ClubeBase, para: ClubeBase): v
 
 /** Janela de transferências da IA: clubes com caixa compram o melhor reforço para a posição mais fraca; clubes apertados pegam emprestado. */
 export function janela(m: Mundo, rng: Rng, receitas: Record<string, number>): Negocio[] {
+  idx = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
+  try { return janelaIndexada(m, rng, receitas); } finally { idx = null; }
+}
+
+function janelaIndexada(m: Mundo, rng: Rng, receitas: Record<string, number>): Negocio[] {
   const negocios: Negocio[] = [];
+  /* titulares de cada clube vendedor, calculados uma vez e refeitos só quando o elenco muda */
+  const cacheTit = new Map<string, Set<string>>();
+  const titularesDe = (dono: ClubeBase, dj: JogadorBase[]): Set<string> => {
+    let t = cacheTit.get(dono.id);
+    if (!t) { t = new Set([...dj].sort((a, b) => overallMedio(b) - overallMedio(a)).slice(0, 12).map((j) => j.id)); cacheTit.set(dono.id, t); }
+    return t;
+  };
   const ordem = [...m.base.clubes].sort((a, b) => (b.caixa ?? 0) - (a.caixa ?? 0));
   for (const comp of ordem) {
     const meu = elencoDe(m, comp);
@@ -56,7 +72,7 @@ export function janela(m: Mundo, rng: Rng, receitas: Record<string, number>): Ne
       if (dono.id === comp.id) continue;
       const dj = elencoDe(m, dono);
       if (dj.length <= 20) continue;
-      const titulares = [...dj].sort((a, b) => overallMedio(b) - overallMedio(a)).slice(0, 12).map((j) => j.id);
+      const titulares = titularesDe(dono, dj);
       for (const j of dj) {
         if (j.pos !== carente || j.emprestimo) continue;
         const nota = notaGeral(j.pos, j.attrs);
@@ -68,7 +84,7 @@ export function janela(m: Mundo, rng: Rng, receitas: Record<string, number>): Ne
         if (folha + sal > tetoFolha * 1.05) continue;
         const valor = valorDe(j, m.ano);
         const apertado = (dono.caixa ?? 0) < 0;
-        const ehTitular = titulares.includes(j.id);
+        const ehTitular = titulares.has(j.id);
         /* compra: vendedor aceita se o preço ≥ 110% do valor (95% se está apertado); titular só por 140% */
         const mult = 1.05 + rng.next() * 0.25;
         const minimo = (apertado ? 0.95 : 1.1) * (ehTitular ? 1.3 : 1);
@@ -85,6 +101,7 @@ export function janela(m: Mundo, rng: Rng, receitas: Record<string, number>): Ne
     const { j, dono, preco, tipo } = melhor;
     comp.caixa = (comp.caixa ?? 0) - preco; dono.caixa = (dono.caixa ?? 0) + preco;
     transferir(m, j, dono, comp);
+    cacheTit.delete(dono.id); cacheTit.delete(comp.id);
     if (tipo === 'emprestimo') j.emprestimo = { de: dono.id, ate: m.ano + 1 };
     negocios.push({ ano: m.ano, tipo, jogador: j.id, de: dono.id, para: comp.id, valor: preco });
   }

@@ -77,8 +77,10 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
   let jogosFeitos = 0;
   const rng = createRng(m.semente * 1000 + m.ano);
   const registros: RegistroTemporada[] = [];
+  const clubePorId = new Map(m.base.clubes.map((c) => [c.id, c] as const));
+  const mapa = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
   for (const l of est.ligas) {
-    const clubes = m.base.clubes.filter((c) => l.clubes.includes(c.id));
+    const clubes = l.clubes.map((id) => clubePorId.get(id)!).filter(Boolean);
     const tabela = ordenar(l.tabela);
     jogosFeitos += l.jogos.length;
     onProgresso?.({ fase: 'tabelas', jogos: jogosFeitos, transferencias: 0, reformas: 0 });
@@ -86,30 +88,31 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
     const ordemForca = [...times].sort((a, b) => forcaTime(b) - forcaTime(a));
     const copa = simularCopa(ordemForca, m.semente * 31 + m.ano);
     registros.push({ ano: m.ano, campeao: tabela[0]!.id, copa: copa.campeao, tabela, aposentados: 0, novatos: 0, balancos: {}, vendas: 0, premios: { timeDoAno: [] }, negocios: [] });
-    const mapa = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
     const prem = premiar(mapa, l.stats, (clubes.length - 1) * 2, m.ano);
     registros[registros.length - 1]!.premios = prem;
-    m.base.jogadores = m.base.jogadores.map((j) => (clubes.some((c) => c.elenco.includes(j.id)) ? atualizarEstrela(j, prem) : j));
+    for (const c of clubes) for (const id of c.elenco) { const j = mapa.get(id); if (j) mapa.set(id, atualizarEstrela(j, prem)); }
   }
+  m.base.jogadores = m.base.jogadores.map((j) => mapa.get(j.id) ?? j);
   /* finanças: fecha o balanço de cada clube; caixa negativo força venda do jogador mais caro (regra simples de IA) */
   for (const r of registros) {
     const n = r.tabela.length;
     r.tabela.forEach((l, pos) => {
-      const c = m.base.clubes.find((x) => x.id === l.id)!;
-      const elenco = c.elenco.map((id) => m.base.jogadores.find((j) => j.id === id)!);
+      const c = clubePorId.get(l.id)!;
+      const elenco = c.elenco.map((id) => mapa.get(id)!);
       const b = balanco({ clube: c, elenco, ano: m.ano, posicao: pos, nClubes: n, jogosCasa: n - 1 });
       r.balancos[c.id] = b;
       c.caixa = (c.caixa ?? 0) + b.resultado;
       let guarda = 0;
       while ((c.caixa ?? 0) < -b.receitas.total * 0.25 && c.elenco.length > 18 && guarda++ < 3) {
-        const caro = c.elenco.map((id) => m.base.jogadores.find((j) => j.id === id)!).sort((a, b2) => salarioDe(b2, m.ano) - salarioDe(a, m.ano))[0]!;
+        const caro = c.elenco.map((id) => mapa.get(id)!).sort((a, b2) => salarioDe(b2, m.ano) - salarioDe(a, m.ano))[0]!;
         c.caixa = (c.caixa ?? 0) + valorDe(caro, m.ano);
         c.elenco = c.elenco.filter((id) => id !== caro.id);
-        m.base.jogadores = m.base.jogadores.filter((j) => j.id !== caro.id);
+        mapa.delete(caro.id);
         r.vendas++;
       }
     });
   }
+  m.base.jogadores = m.base.jogadores.filter((j) => mapa.has(j.id));
   /* treinadores: avaliação da diretoria, demissões e contratações, liga por liga */
   for (const r of registros) {
     const ids = new Set(r.tabela.map((l) => l.id));
@@ -122,7 +125,7 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
   }
   /* IA investe quando tem sobra de caixa: prioriza o que tem menos nível */
   if (m.iaInveste !== false) for (const r of registros) for (const l of r.tabela) {
-    const c = m.base.clubes.find((x) => x.id === l.id)!;
+    const c = clubePorId.get(l.id)!;
     const bal = r.balancos[c.id];
     if (bal && (c.caixa ?? 0) > bal.receitas.total * 1.0) {
       const alvo = [...INVESTIMENTOS].filter((i) => nivelDe(c, i.id) < i.maxNivel).sort((a, b) => nivelDe(c, a.id) - nivelDe(c, b.id))[0];
@@ -133,26 +136,26 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
   /* reputação anda com os resultados: sobe quem vai bem, cai quem vai mal (6% do caminho até o alvo por ano) */
   for (const r of registros) {
     r.tabela.forEach((l, pos) => {
-      const c = m.base.clubes.find((x) => x.id === l.id)!;
+      const c = clubePorId.get(l.id)!;
       const alvo = 78 - pos * (36 / Math.max(1, r.tabela.length - 1));
       c.reputacao = Math.max(1, Math.min(100, Math.round(c.reputacao + (alvo - c.reputacao) * 0.06)));
     });
   }
   /* promoção e rebaixamento entre divisões do mesmo país */
   {
+    const regDaLiga = new Map(registros.map((r) => [clubePorId.get(r.tabela[0]!.id)!.liga, r] as const));
     const porPais = new Map<string, typeof m.base.ligas>();
     for (const l of m.base.ligas) porPais.set(l.pais, [...(porPais.get(l.pais) ?? []), l]);
     for (const ligas of porPais.values()) {
       ligas.sort((a, b) => a.nivel - b.nivel);
       for (let i = 0; i + 1 < ligas.length; i++) {
         const sup = ligas[i]!, inf = ligas[i + 1]!;
-        const rs = registros.find((r) => r.tabela.some((l) => m.base.clubes.find((c) => c.id === l.id)?.liga === sup.id));
-        const ri = registros.find((r) => r.tabela.some((l) => m.base.clubes.find((c) => c.id === l.id)?.liga === inf.id));
+        const rs = regDaLiga.get(sup.id), ri = regDaLiga.get(inf.id);
         if (!rs || !ri) continue;
         const n = Math.min(sup.rebaixados, inf.promovidos || sup.rebaixados);
         const caem = rs.tabela.slice(-n).map((l) => l.id), sobem = ri.tabela.slice(0, n).map((l) => l.id);
-        for (const id of caem) m.base.clubes.find((c) => c.id === id)!.liga = inf.id;
-        for (const id of sobem) m.base.clubes.find((c) => c.id === id)!.liga = sup.id;
+        for (const id of caem) clubePorId.get(id)!.liga = inf.id;
+        for (const id of sobem) clubePorId.get(id)!.liga = sup.id;
       }
     }
   }
@@ -187,7 +190,9 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
     c.elenco = mantidos;
     concluirObras(c, anoNovo);
   }
-  m.base.jogadores = [...porId.values()].filter((j) => m.base.clubes.some((c) => c.elenco.includes(j.id)));
+  const emElenco = new Set<string>();
+  for (const c of m.base.clubes) for (const id of c.elenco) emElenco.add(id);
+  m.base.jogadores = [...porId.values()].filter((j) => emElenco.has(j.id));
   m.ano = anoNovo;
   devolverEmprestimos(m);
   const receitas: Record<string, number> = {};
