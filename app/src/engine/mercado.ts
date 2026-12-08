@@ -4,6 +4,7 @@ import { LIMITE_EMPRESTADOS, TAXA_EMPRESTIMO, salarioDe, valorDe } from './econo
 import { overallMedio } from './evolucao';
 import { notaGeral } from './overall';
 import type { Mundo } from './carreira';
+import { balanco, REGRAS_SAUDE, type NivelSaude } from './financas';
 
 export interface Negocio { ano: number; tipo: 'compra' | 'emprestimo'; jogador: string; de: string; para: string; valor: number; }
 
@@ -58,6 +59,7 @@ function janelaIndexada(m: Mundo, rng: Rng, receitas: Record<string, number>): N
   for (const comp of ordem) {
     const meu = elencoDe(m, comp);
     if (meu.length >= 26) continue;
+    if (bloqueioDeContratacao(m, comp, 0)) continue;
     const orc = orcamentoDe(comp);
     const folha = folhaAnual(m, comp);
     const tetoFolha = (receitas[comp.id] ?? 0) * 0.68;
@@ -108,6 +110,32 @@ function janelaIndexada(m: Mundo, rng: Rng, receitas: Record<string, number>): N
   return negocios;
 }
 
+/** Regra de saúde financeira para contratar (compra ou empréstimo). Devolve o motivo da recusa, ou null se pode. */
+export function bloqueioDeContratacao(m: Mundo, c: ClubeBase, salarioNovoAnual: number): string | null {
+  const regra = REGRAS_SAUDE[(c.saude as NivelSaude) ?? 'estavel'];
+  if (regra.contratar === 'proibida') return 'A diretoria proibiu contratações: saúde financeira crítica.';
+  if (regra.contratar === 'limitada') {
+    const n = m.base.clubes.filter((x) => x.liga === c.liga).length;
+    const rec = balanco({ clube: c, elenco: elencoDe(m, c), ano: m.ano, posicao: Math.floor(n / 2), nClubes: n, jogosCasa: n - 1 }).receitas.total;
+    if (folhaAnual(m, c) + salarioNovoAnual > rec * 0.75) return 'Saúde financeira ruim: a folha não pode passar de 75% da receita.';
+  }
+  return null;
+}
+
+/** Ação do jogador (humano): rescinde o contrato de um jogador pagando 50% dos salários de um ano. O jogador sai do jogo. */
+export function dispensarJogador(m: Mundo, clubeId: string, jogadorId: string): Resultado {
+  const c = m.base.clubes.find((x) => x.id === clubeId);
+  const j = m.base.jogadores.find((x) => x.id === jogadorId);
+  if (!c || !j || !c.elenco.includes(jogadorId)) return { ok: false, motivo: 'Jogador não está no clube.' };
+  if (j.emprestimo) return { ok: false, motivo: 'Jogador emprestado não pode ser dispensado.' };
+  if (c.elenco.length <= 18) return { ok: false, motivo: 'Elenco mínimo de 18 jogadores.' };
+  const custo = Math.round(salarioDe(j, m.ano) * 12 * 0.5);
+  c.caixa = (c.caixa ?? 0) - custo;
+  c.elenco = c.elenco.filter((x) => x !== jogadorId);
+  m.base.jogadores = m.base.jogadores.filter((x) => x.id !== jogadorId);
+  return { ok: true, valor: custo };
+}
+
 export type Resultado = { ok: true; valor: number } | { ok: false; motivo: string };
 
 /** Ação do jogador (humano): vende um jogador ao mercado por 90% do valor. */
@@ -136,6 +164,8 @@ export function pegarEmprestado(m: Mundo, clubeId: string, jogadorId: string): R
   if ((j.estrela ?? 0) === 2) return { ok: false, motivo: 'Estrela vermelha não é emprestada.' };
   const top = [...elencoDe(m, dono)].sort((a, b) => overallMedio(b) - overallMedio(a)).slice(0, 12).map((x) => x.id);
   if (top.includes(jogadorId)) return { ok: false, motivo: 'O clube dono não empresta titular.' };
+  const bloqueio = bloqueioDeContratacao(m, c, salarioDe(j, m.ano) * 12);
+  if (bloqueio) return { ok: false, motivo: bloqueio };
   const fee = Math.round(valorDe(j, m.ano) * TAXA_EMPRESTIMO);
   c.caixa = (c.caixa ?? 0) - fee; dono.caixa = (dono.caixa ?? 0) + fee;
   transferir(m, j, dono, c);
@@ -155,6 +185,8 @@ export function comprarJogador(m: Mundo, clubeId: string, jogadorId: string): Re
   const top = [...elencoDe(m, dono)].sort((a, b) => overallMedio(b) - overallMedio(a)).slice(0, 12).map((x) => x.id);
   const preco = Math.round(valorDe(j, m.ano) * (top.includes(jogadorId) ? 1.4 : 1.15));
   if ((c.caixa ?? 0) < preco) return { ok: false, motivo: 'Caixa insuficiente.' };
+  const bloqueio = bloqueioDeContratacao(m, c, salarioDe(j, m.ano) * 12);
+  if (bloqueio) return { ok: false, motivo: bloqueio };
   c.caixa = (c.caixa ?? 0) - preco; dono.caixa = (dono.caixa ?? 0) + preco;
   transferir(m, j, dono, c);
   return { ok: true, valor: preco };

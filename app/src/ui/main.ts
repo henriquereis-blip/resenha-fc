@@ -1,6 +1,6 @@
 import { avancarTemporada, encerrarTemporada, jogoDoClube, iniciarTemporada, jogarRodada, novoMundo, temporadaAcabou, type EstadoTemporada, type JogoDaRodada, type Mundo } from '../engine/carreira';
 import { gerarBase } from '../dados/gerar_base';
-import { comprarJogador, pegarEmprestado, venderJogador } from '../engine/mercado';
+import { comprarJogador, dispensarJogador, pegarEmprestado, venderJogador } from '../engine/mercado';
 import { aceitarConvite, convites, pedirDemissao } from '../engine/treinadores';
 import { escudoSvg } from './escudo';
 import { gravar, ler } from './armazem';
@@ -8,7 +8,7 @@ import type { Acao } from '../engine/types';
 import type { BaseDados } from '../dados/formato';
 import { notaGeral } from '../engine/overall';
 import { salarioDe, valorDe } from '../engine/economia';
-import { balanco } from '../engine/financas';
+import { balanco, REGRAS_SAUDE, saudeFinanceira, type NivelSaude } from '../engine/financas';
 import { INVESTIMENTOS, iniciarObra, nivelDe } from '../engine/investimentos';
 import { carregar, serializar } from '../engine/save';
 import { classeDeReputacao } from '../engine/treinadores';
@@ -25,7 +25,7 @@ const CHAVE = 'manager-fc-save';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 /** Só na tela: o motor está calibrado em unidades pequenas; ESCALA_R$ leva os valores para a ordem de grandeza do mundo real. */
-const ESCALA = 15;
+const ESCALA = 5;
 const mi = (v: number) => { const x = (v / 1000) * ESCALA; return `R$ ${Math.abs(x) >= 1000 ? (x / 1000).toFixed(2) + ' bi' : x.toFixed(x < 10 ? 1 : 0) + ' mi'}`; };
 const clube = (id: string) => J!.m.base.clubes.find((c) => c.id === id)!;
 const jogador = (id: string) => J!.m.base.jogadores.find((j) => j.id === id)!;
@@ -155,7 +155,7 @@ function telaElenco(): string {
   const c = clube(J!.clube); const ano = J!.m.ano;
   const ordemPos = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
   const js = c.elenco.map(jogador).sort((a, b) => ordemPos.indexOf(a.pos) - ordemPos.indexOf(b.pos) || notaGeral(b.pos, b.attrs) - notaGeral(a.pos, a.attrs));
-  const l = js.map((j) => `<div class="linha"><span>${estrela(j.estrela)} ${esc(j.nome)} <span class="tag">${j.pos}</span><span class="tag">${ano - j.nasc}a</span></span><span><b>${Math.round(notaGeral(j.pos, j.attrs))}</b> <span class="mut sm">${Math.round(salarioDe(j, ano) * ESCALA).toLocaleString('pt-BR')} mil/mês · ${mi(valorDe(j, ano))}</span></span></div>${j.emprestimo ? '' : `<div class="acao"><button class="peq sec" data-acao="vender" data-id="${j.id}">Vender por ${mi(Math.round(valorDe(j, ano) * 0.9))}</button></div>`}`).join('');
+  const l = js.map((j) => `<div class="linha"><span>${estrela(j.estrela)} ${esc(j.nome)} <span class="tag">${j.pos}</span><span class="tag">${ano - j.nasc}a</span></span><span><b>${Math.round(notaGeral(j.pos, j.attrs))}</b> <span class="mut sm">${Math.round(salarioDe(j, ano) * ESCALA).toLocaleString('pt-BR')} mil/mês · ${mi(valorDe(j, ano))}</span></span></div>${j.emprestimo ? '' : `<div class="acao"><button class="peq sec" data-acao="vender" data-id="${j.id}">Vender por ${mi(Math.round(valorDe(j, ano) * 0.9))}</button><button class="peq sec" data-acao="rescindir" data-id="${j.id}">Rescindir · custa ${mi(Math.round(salarioDe(j, ano) * 6))}</button></div>`}`).join('');
   return `${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}${cabecalho()}<h2>Elenco (${js.length})</h2><div class="card">${l}</div>`;
 }
 
@@ -183,15 +183,21 @@ function telaClube(): string {
   const b = balanco({ clube: c, elenco: c.elenco.map(jogador), ano: J!.m.ano, posicao: pos, nClubes: tab.length, jogosCasa: tab.length - 1 });
   const inv = INVESTIMENTOS.map((i) => { const n = nivelDe(c, i.id); const obra = c.obras?.find((o) => o.id === i.id);
     return `<div class="card"><b>${i.nome}</b> <span class="tag">nível ${n}/${i.maxNivel}</span>${obra ? '<span class="tag">em obra</span>' : ''}<div class="mut sm">${i.efeito}</div>${n < i.maxNivel && !obra ? `<button class="peq sec" data-acao="obra" data-id="${i.id}">Construir nível ${n + 1} · ${mi(i.custo(n + 1))}</button>` : ''}</div>`; }).join('');
-  return `${cabecalho()}<h2>Finanças (projeção do ano)</h2><div class="card"><div class="linha"><span>Receita</span><b>${mi(b.receitas.total)}</b></div><div class="linha"><span class="mut">Bilhetes / TV / Patrocínio</span><span class="mut">${mi(b.receitas.bilhetes)} / ${mi(b.receitas.tv)} / ${mi(b.receitas.patrocinio)}</span></div><div class="linha"><span>Despesa</span><b>${mi(b.despesas.total)}</b></div><div class="linha"><span class="mut">Salários</span><span class="mut">${mi(b.despesas.salarios)}</span></div><div class="linha"><span>Resultado</span><b style="color:${b.resultado >= 0 ? 'var(--verde)' : 'var(--verm)'}">${mi(b.resultado)}</b></div><div class="linha"><span>Estádio</span><span>${c.capacidade.toLocaleString('pt-BR')} lugares</span></div></div><h2>Investimentos</h2>${inv}<h2>Carreira</h2>${J!.confirmaDem ? '<div class="card">Pedir demissão do ' + esc(c.nome) + '? Você fica sem clube e passa a receber convites de outros times.<button class="peq" data-acao="confirmar-dem">Confirmar demissão</button><button class="peq sec" data-acao="cancelar-dem">Cancelar</button></div>' : '<button class="sec" data-acao="pedir-dem">Pedir demissão</button>'}`;
+  const sd = saudeFinanceira(c.caixa ?? 0, b); const COR: Record<NivelSaude, string> = { excelente: 'var(--verde)', boa: 'var(--verde)', estavel: 'var(--amar)', ruim: '#f08a24', critica: 'var(--verm)' };
+  const fe = c.fecho ? `<div class="mut sm">Último fechamento (${c.fecho.ano}): juros pagos ${mi(c.fecho.juros)}${c.fecho.distribuicao ? ` · distribuído aos sócios ${mi(c.fecho.distribuicao)}` : ''}${c.fecho.contencao ? ' · vendeu jogador para conter gastos' : ''}</div>` : '';
+  const saudeHtml = `<h2>Saúde financeira</h2><div class="card"><div class="linha"><span><b style="color:${COR[sd.nivel]}">${sd.rotulo}</b> <span class="tag">${sd.pontos}/100</span></span><span>Caixa <b style="color:${(c.caixa ?? 0) < 0 ? 'var(--verm)' : 'inherit'}">${mi(c.caixa ?? 0)}</b></span></div>${sd.motivos.map((x) => `<div class="mut sm">${x}</div>`).join('')}<div class="sm" style="margin-top:6px">${REGRAS_SAUDE[sd.nivel].efeito}</div>${fe}</div>`;
+  const pr = c.preco ?? 1; const pbt = (v: number, n: string) => `<button class="peq ${pr === v ? '' : 'sec'}" data-acao="preco" data-v="${v}">${n}</button>`;
+  const precoHtml = `<h2>Preço do ingresso</h2><div class="card"><div class="mut sm">Barato enche mais o estádio; caro rende mais por torcedor, mas afasta público. Efeito já aparece na projeção abaixo.</div>${pbt(0.8, 'Barato')}${pbt(1, 'Normal')}${pbt(1.25, 'Caro')}</div>`;
+  return `${cabecalho()}${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}${saudeHtml}${precoHtml}<h2>Finanças (projeção do ano)</h2><div class="card"><div class="linha"><span>Receita</span><b>${mi(b.receitas.total)}</b></div><div class="linha"><span class="mut">Bilhetes / TV / Patrocínio</span><span class="mut">${mi(b.receitas.bilhetes)} / ${mi(b.receitas.tv)} / ${mi(b.receitas.patrocinio)}</span></div><div class="linha"><span>Despesa</span><b>${mi(b.despesas.total)}</b></div><div class="linha"><span class="mut">Salários</span><span class="mut">${mi(b.despesas.salarios)}</span></div><div class="linha"><span>Resultado</span><b style="color:${b.resultado >= 0 ? 'var(--verde)' : 'var(--verm)'}">${mi(b.resultado)}</b></div><div class="linha"><span>Estádio</span><span>${c.capacidade.toLocaleString('pt-BR')} lugares</span></div></div><h2>Investimentos</h2>${inv}<h2>Carreira</h2>${J!.confirmaDem ? '<div class="card">Pedir demissão do ' + esc(c.nome) + '? Você fica sem clube e passa a receber convites de outros times.<button class="peq" data-acao="confirmar-dem">Confirmar demissão</button><button class="peq sec" data-acao="cancelar-dem">Cancelar</button></div>' : '<button class="sec" data-acao="pedir-dem">Pedir demissão</button>'}`;
 }
 
 function telaMundo(): string {
   const h = J!.m.historico; const ligaId = clube(J!.clube).liga;
   const camp = h.filter((r) => r.tabela.some((l) => clube(l.id).liga === ligaId || true)).slice(-8).reverse().map((r) => `<div class="linha"><span>${r.ano}</span><span>${esc(clube(r.campeao).nome)}</span></div>`).join('');
   const tec = J!.m.treinadores.filter((t) => t.clube).sort((a, b) => b.pontos - a.pontos).slice(0, 10).map((t) => `<div class="linha"><span>${esc(t.nome)} <span class="tag">${classeDeReputacao(t.reputacao)}</span></span><span class="mut">${t.clube ? esc(clube(t.clube).nome) : ''} · ${t.titulos} tít.</span></div>`).join('');
+  const crise = J!.m.base.clubes.filter((c) => c.saude === 'critica').sort((a, b) => (a.caixa ?? 0) - (b.caixa ?? 0)).slice(0, 8).map((c) => `<div class="linha"><span>${esc(c.nome)}</span><span class="mut">dívida ${mi(-(c.caixa ?? 0))}</span></div>`).join('');
   const ev = J!.m.eventosTreinadores.slice(-6).reverse().map((e) => `<div class="ev">${e.ano}: ${esc(e.texto)}</div>`).join('');
-  return `${cabecalho()}<h2>Campeões</h2><div class="card">${camp || '<span class="mut">A temporada ainda não acabou.</span>'}</div><h2>Ranking de técnicos</h2><div class="card">${tec}</div><h2>Notícias dos técnicos</h2><div class="card">${ev || '<span class="mut">Nada ainda.</span>'}</div>`;
+  return `${cabecalho()}<h2>Campeões</h2><div class="card">${camp || '<span class="mut">A temporada ainda não acabou.</span>'}</div><h2>Clubes em crise financeira</h2><div class="card">${crise || '<span class="mut">Nenhum clube em situação crítica.</span>'}</div><h2>Ranking de técnicos</h2><div class="card">${tec}</div><h2>Notícias dos técnicos</h2><div class="card">${ev || '<span class="mut">Nada ainda.</span>'}</div>`;
 }
 
 function nav(): string {
@@ -274,6 +280,11 @@ app.addEventListener('click', (ev) => {
     const r = a === 'vender' ? venderJogador(J.m, J.clube, id) : a === 'comprar' ? comprarJogador(J.m, J.clube, id) : pegarEmprestado(J.m, J.clube, id);
     J.aviso = r.ok ? `${a === 'vender' ? 'Vendido' : a === 'comprar' ? 'Comprado' : 'Emprestado'}: ${esc(nome)} por ${mi(r.valor)}.` : esc(r.motivo);
     salvar();
+  }
+  else if (a === 'preco') { clube(J.clube).preco = Number(el.dataset['v']); J.aviso = ''; salvar(); }
+  else if (a === 'rescindir') {
+    const id = el.dataset['id']!; const nome = jogador(id)?.nome ?? ''; const r = dispensarJogador(J.m, J.clube, id);
+    J.aviso = r.ok ? `Contrato rescindido: ${esc(nome)}. Custo ${mi(r.valor)}.` : esc(r.motivo); salvar();
   }
   else if (a === 'pedir-dem') J.confirmaDem = true;
   else if (a === 'cancelar-dem') J.confirmaDem = false;

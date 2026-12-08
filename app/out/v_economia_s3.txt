@@ -1,0 +1,11 @@
+inicio: {"ruim":235,"estavel":357,"boa":267,"critica":82,"excelente":85}
+ano 2027 | caixa/receita: mediana 0.15 máx 0.72 mín -0.76 | em dívida 315 | juros 181760 | distribuído 128816 | contenções 350 | saúde {"critica":273,"ruim":212,"estavel":278,"boa":195,"excelente":68}
+ano 2028 | caixa/receita: mediana 0.21 máx 0.85 mín -0.81 | em dívida 309 | juros 206089 | distribuído 186230 | contenções 290 | saúde {"critica":220,"ruim":236,"estavel":225,"boa":216,"excelente":129}
+ano 2029 | caixa/receita: mediana 0.27 máx 0.99 mín -0.71 | em dívida 278 | juros 199904 | distribuído 332026 | contenções 188 | saúde {"critica":174,"estavel":202,"ruim":221,"boa":219,"excelente":210}
+ano 2030 | caixa/receita: mediana 0.36 máx 1.04 mín -0.69 | em dívida 250 | juros 183443 | distribuído 593048 | contenções 175 | saúde {"critica":147,"estavel":160,"excelente":292,"boa":217,"ruim":210}
+ano 2031 | caixa/receita: mediana 0.45 máx 1.09 mín -0.63 | em dívida 215 | juros 153433 | distribuído 994156 | contenções 125 | saúde {"critica":112,"boa":192,"ruim":174,"excelente":396,"estavel":152}
+ano 2032 | caixa/receita: mediana 0.58 máx 1.17 mín -0.61 | em dívida 169 | juros 120142 | distribuído 1581946 | contenções 75 | saúde {"ruim":148,"excelente":498,"critica":70,"boa":191,"estavel":119}
+ano 2033 | caixa/receita: mediana 0.67 máx 1.17 mín -0.60 | em dívida 138 | juros 85883 | distribuído 2340093 | contenções 61 | saúde {"ruim":130,"excelente":603,"critica":49,"boa":150,"estavel":94}
+ano 2034 | caixa/receita: mediana 0.74 máx 1.29 mín -0.64 | em dívida 104 | juros 55916 | distribuído 3251072 | contenções 60 | saúde {"ruim":106,"excelente":671,"boa":133,"critica":39,"estavel":77}
+ano 2035 | caixa/receita: mediana 0.80 máx 1.41 mín -0.75 | em dívida 76 | juros 36633 | distribuído 4221192 | contenções 50 | saúde {"ruim":76,"excelente":726,"critica":33,"estavel":67,"boa":124}
+ano 2036 | caixa/receita: mediana 0.85 máx 1.50 mín -0.70 | em dívida 57 | juros 24277 | distribuído 5202717 | contenções 42 | saúde {"boa":108,"excelente":773,"critica":25,"ruim":61,"estavel":59}

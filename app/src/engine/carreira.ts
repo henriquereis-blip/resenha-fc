@@ -11,7 +11,7 @@ import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
 import { janela, devolverEmprestimos, type Negocio } from './mercado';
 import { concluirObras, efeitos, iniciarObra, INVESTIMENTOS, nivelDe } from './investimentos';
 import { criarTreinadores, rodadaDeTreinadores, treinadorDoAno, type Treinador, type EventoTreino } from './treinadores';
-import { balanco, type Balanco } from './financas';
+import { balanco, saudeFinanceira, taxaJuros, TETO_CAIXA, FRACAO_DISTRIBUIDA, type Balanco, type NivelSaude } from './financas';
 import { valorDe, salarioDe } from './economia';
 
 export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; negocios: Negocio[]; }
@@ -24,22 +24,36 @@ export function novoMundo(base: BaseDados, ano = 2026, semente = 1, opcoes: { ca
   return m;
 }
 
-/** Calibra o mundo novo: cada clube recebe `marca` (TV e patrocínio) para a folha inicial pesar ~62% da receita, e caixa inicial de 25% da receita.
- *  Necessário porque as notas dos elencos reais são bem maiores que as dos elencos gerados que calibraram a economia. */
+/** Situação financeira inicial de cada clube. margem = resultado/receita no 1º ano; caixa = múltiplo da receita (negativo = dívida). */
+export const SITUACAO_INICIAL: Record<NivelSaude, { peso: number; margem: number; caixa: number }> = {
+  excelente: { peso: 0.10, margem: 0.12, caixa: 0.65 },
+  boa: { peso: 0.25, margem: 0.07, caixa: 0.35 },
+  estavel: { peso: 0.35, margem: 0.03, caixa: 0.12 },
+  ruim: { peso: 0.22, margem: -0.04, caixa: -0.12 },
+  critica: { peso: 0.08, margem: -0.12, caixa: -0.40 },
+};
+
+/** Dá a cada clube uma situação financeira: sorteia o nível, calibra a `marca` (TV e patrocínio) para a margem do nível e define o caixa (ou dívida). */
 function darCaixaInicial(m: Mundo): void {
+  const rng = createRng(m.semente * 77 + 13);
   const jogs = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
+  const niveis = Object.keys(SITUACAO_INICIAL) as NivelSaude[];
   for (const l of m.base.ligas) {
     const cs = m.base.clubes.filter((c) => c.liga === l.id).sort((a, b) => b.reputacao - a.reputacao);
     cs.forEach((c, pos) => {
       const elenco = c.elenco.map((id) => jogs.get(id)).filter((j): j is JogadorBase => !!j);
       const ent = { clube: c, elenco, ano: m.ano, posicao: pos, nClubes: cs.length, jogosCasa: cs.length - 1 };
+      let r = rng.next(), nivel: NivelSaude = 'estavel';
+      for (const n of niveis) { r -= SITUACAO_INICIAL[n].peso; if (r <= 0) { nivel = n; break; } }
+      const sit = SITUACAO_INICIAL[nivel];
       if (c.marca === undefined) {
         c.marca = 1;
         const b = balanco(ent);
         const fixo = b.receitas.bilhetes + b.receitas.premios, variavel = b.receitas.tv + b.receitas.patrocinio;
-        c.marca = Math.max(0.4, Math.min(8, (b.despesas.salarios / 0.62 - fixo) / Math.max(1, variavel)));
+        c.marca = Math.max(0.3, Math.min(8, (b.despesas.total / (1 - sit.margem) - fixo) / Math.max(1, variavel)));
       }
-      if (c.caixa === undefined) c.caixa = Math.round(balanco(ent).receitas.total * 0.25);
+      if (c.caixa === undefined) c.caixa = Math.round(balanco(ent).receitas.total * sit.caixa);
+      c.saude = nivel;
     });
   }
 }
@@ -144,8 +158,22 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
       const b = balanco({ clube: c, elenco, ano: m.ano, posicao: pos, nClubes: n, jogosCasa: n - 1 });
       r.balancos[c.id] = b;
       c.caixa = (c.caixa ?? 0) + b.resultado;
+      /* juros sobre a dívida; o que passa do teto de reserva é distribuído aos sócios (freia o caixa infinito) */
+      let juros = 0, distribuicao = 0, contencao = 0;
+      if ((c.caixa ?? 0) < 0) { juros = Math.round(-(c.caixa ?? 0) * taxaJuros(c.caixa ?? 0, b.receitas.total)); c.caixa = (c.caixa ?? 0) - juros; }
+      else if ((c.caixa ?? 0) > b.receitas.total * TETO_CAIXA) { distribuicao = Math.round(((c.caixa ?? 0) - b.receitas.total * TETO_CAIXA) * FRACAO_DISTRIBUIDA); c.caixa = (c.caixa ?? 0) - distribuicao; }
+      /* contenção de gastos da IA em clube de saúde ruim/crítica com prejuízo: vende o maior salário fora dos 4 melhores (1 por ano) */
+      const humano = m.treinadores.some((t) => t.humano && t.clube === c.id);
+      const sn = saudeFinanceira(c.caixa ?? 0, b).nivel;
+      if (!humano && b.resultado < 0 && (sn === 'ruim' || sn === 'critica') && c.elenco.length > 20) {
+        const ord = c.elenco.map((id) => mapa.get(id)!).sort((a, b2) => overallMedio(b2) - overallMedio(a));
+        const alvo = ord.slice(4).sort((a, b2) => salarioDe(b2, m.ano) - salarioDe(a, m.ano))[0];
+        if (alvo && !alvo.emprestimo) { c.caixa = (c.caixa ?? 0) + Math.round(valorDe(alvo, m.ano) * 0.9); c.elenco = c.elenco.filter((id) => id !== alvo.id); mapa.delete(alvo.id); contencao = 1; r.vendas++; }
+      }
+      c.fecho = { ano: m.ano, juros, distribuicao, contencao };
+      c.saude = sn;
       let guarda = 0;
-      while ((c.caixa ?? 0) < -b.receitas.total * 0.25 && c.elenco.length > 18 && guarda++ < 3) {
+      while ((c.caixa ?? 0) < -b.receitas.total * 0.6 && c.elenco.length > 18 && guarda++ < 3) {
         const caro = c.elenco.map((id) => mapa.get(id)!).sort((a, b2) => salarioDe(b2, m.ano) - salarioDe(a, m.ano))[0]!;
         c.caixa = (c.caixa ?? 0) + valorDe(caro, m.ano);
         c.elenco = c.elenco.filter((id) => id !== caro.id);
@@ -220,7 +248,9 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
       for (const id of mantidos) cont.set(porId.get(id)!.pos, (cont.get(porId.get(id)!.pos) ?? 0) + 1);
       const meta: Record<Pos, number> = { GK: 3, CB: 4, FB: 3, DM: 2, CM: 3, AM: 2, W: 3, ST: 3 };
       const falta = FORCA_POS.map((p) => [p, (meta[p] ?? 0) - (cont.get(p) ?? 0)] as const).sort((a, b) => b[1] - a[1])[0]![0];
-      const nivelClube = c.reputacao * 0.78 + 6;
+      /* a base acompanha o nível do elenco atual (elencos reais são mais fortes que a fórmula da reputação) */
+      const topo = mantidos.map((id) => overallMedio(porId.get(id)!)).sort((a, b) => b - a).slice(0, 16);
+      const nivelClube = topo.length >= 12 ? (topo.reduce((a, b) => a + b, 0) / topo.length) * 0.75 + (c.reputacao * 0.78 + 6) * 0.25 : c.reputacao * 0.78 + 6;
       const efc = efeitos(c);
       const nivel = nivelClube * 0.88 + efc.baseOverall + rng.gauss() * 3;
       const p = criarJogador(rng, `${c.id}-n${anoNovo}-${seq++}`, falta, nivel);
