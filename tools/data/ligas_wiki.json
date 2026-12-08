@@ -2246,5 +2246,278 @@
     "cap": 60254
    }
   ]
+ },
+ "THA": {
+  "pais": "Thailand",
+  "liga": "Thai League 1",
+  "pagina": "2025–26 Thai League 1",
+  "clubes": [
+   {
+    "club": "Rank",
+    "title": "Provinces of Thailand",
+    "estadio": "Province",
+    "cap": null
+   },
+   {
+    "club": "1",
+    "title": "Pathum Thani province",
+    "estadio": "Pathum Thani",
+    "cap": null
+   },
+   {
+    "club": "2",
+    "title": "Bangkok",
+    "estadio": "Bangkok1",
+    "cap": null
+   },
+   {
+    "club": "Buriram",
+    "title": "Buriram province",
+    "estadio": "Buriram United",
+    "cap": null
+   },
+   {
+    "club": "Chiang Rai",
+    "title": "Chiang Rai province",
+    "estadio": "Chiangrai United",
+    "cap": null
+   },
+   {
+    "club": "Chonburi",
+    "title": "Chonburi province",
+    "estadio": null,
+    "cap": null
+   },
+   {
+    "club": "Kanchanaburi",
+    "title": "Kanchanaburi province",
+    "estadio": "Kanchanaburi Power",
+    "cap": null
+   },
+   {
+    "club": "Lamphun",
+    "title": "Lamphun province",
+    "estadio": "Lamphun Warriors",
+    "cap": null
+   },
+   {
+    "club": "Nakhon Ratchasima",
+    "title": "Nakhon Ratchasima province",
+    "estadio": null,
+    "cap": null
+   },
+   {
+    "club": "Nonthaburi",
+    "title": "Nonthaburi province",
+    "estadio": "Muangthong United",
+    "cap": null
+   },
+   {
+    "club": "Phra Nakhon Si Ayutthaya",
+    "title": "Phra Nakhon Si Ayutthaya province",
+    "estadio": "Ayutthaya United",
+    "cap": null
+   },
+   {
+    "club": "Prachuap Khiri Khan",
+    "title": "Prachuap Khiri Khan province",
+    "estadio": "PT Prachuap",
+    "cap": null
+   },
+   {
+    "club": "Ratchaburi",
+    "title": "Ratchaburi province",
+    "estadio": null,
+    "cap": null
+   },
+   {
+    "club": "Rayong",
+    "title": "Rayong province",
+    "estadio": null,
+    "cap": null
+   },
+   {
+    "club": "Sukhothai",
+    "title": "Sukhothai province",
+    "estadio": null,
+    "cap": null
+   },
+   {
+    "club": "Uthai Thani",
+    "title": "Uthai Thani province",
+    "estadio": null,
+    "cap": null
+   }
+  ]
+ },
+ "IDN": {
+  "pais": "Indonesia",
+  "liga": "Liga 1 (Indonesia)",
+  "pagina": "2025–26 Super League (Indonesia)",
+  "clubes": [
+   {
+    "club": "Number",
+    "title": "Provinces of Indonesia",
+    "estadio": "Province",
+    "cap": null
+   },
+   {
+    "club": "4",
+    "title": "East Java",
+    "estadio": "East Java",
+    "cap": null
+   },
+   {
+    "club": "2",
+    "title": "Banten",
+    "estadio": "Banten",
+    "cap": null
+   },
+   {
+    "club": "Central Java",
+    "title": "Central Java",
+    "estadio": "Persijap and Persis",
+    "cap": null
+   },
+   {
+    "club": "1",
+    "title": "Bali",
+    "estadio": "Bali",
+    "cap": null
+   },
+   {
+    "club": "East Kalimantan",
+    "title": "East Kalimantan",
+    "estadio": "Borneo Samarinda",
+    "cap": null
+   },
+   {
+    "club": "Jakarta",
+    "title": "Jakarta",
+    "estadio": "Persija",
+    "cap": null
+   },
+   {
+    "club": "Lampung",
+    "title": "Lampung",
+    "estadio": "Bhayangkara",
+    "cap": null
+   },
+   {
+    "club": "North Maluku",
+    "title": "North Maluku",
+    "estadio": "Malut United",
+    "cap": null
+   },
+   {
+    "club": "Papua",
+    "title": "Papua (province)",
+    "estadio": "PSBS",
+    "cap": null
+   },
+   {
+    "club": "South Sulawesi",
+    "title": "South Sulawesi",
+    "estadio": "PSM",
+    "cap": null
+   },
+   {
+    "club": "Special Region of Yogyakarta",
+    "title": "Special Region of Yogyakarta",
+    "estadio": "PSIM",
+    "cap": null
+   },
+   {
+    "club": "West Java",
+    "title": "West Java",
+    "estadio": "Persib",
+    "cap": null
+   },
+   {
+    "club": "West Sumatra",
+    "title": "West Sumatra",
+    "estadio": "Semen Padang",
+    "cap": null
+   }
+  ]
+ },
+ "MAS": {
+  "pais": "Malaysia",
+  "liga": "Malaysia Super League",
+  "pagina": "2025–26 Malaysia Super League",
+  "clubes": [
+   {
+    "club": "Immigration",
+    "title": "Immigration F.C.",
+    "estadio": "Kangar",
+    "cap": 20000
+   },
+   {
+    "club": "Johor Darul Ta'zim",
+    "title": "Johor Darul Ta'zim F.C.",
+    "estadio": "Iskandar Puteri",
+    "cap": 40000
+   },
+   {
+    "club": "Kelantan The Real Warriors",
+    "title": "Kelantan The Real Warriors F.C.",
+    "estadio": "Kota Bharu",
+    "cap": 30000
+   },
+   {
+    "club": "Kuala Lumpur City",
+    "title": "Kuala Lumpur City F.C.",
+    "estadio": "Cheras",
+    "cap": 18000
+   },
+   {
+    "club": "Kuching City",
+    "title": "Kuching City F.C.",
+    "estadio": "Kuching",
+    "cap": 26000
+   },
+   {
+    "club": "Melaka",
+    "title": "Melaka F.C.",
+    "estadio": "Krubong",
+    "cap": 40000
+   },
+   {
+    "club": "Negeri Sembilan",
+    "title": "Negeri Sembilan FC",
+    "estadio": "Seremban",
+    "cap": 25550
+   },
+   {
+    "club": "PDRM",
+    "title": "Polis Diraja Malaysia FC",
+    "estadio": "Selayang",
+    "cap": 30000
+   },
+   {
+    "club": "Penang",
+    "title": "Penang F.C.",
+    "estadio": "George Town",
+    "cap": 20000
+   },
+   {
+    "club": "Sabah",
+    "title": "Sabah F.C. (Malaysia)",
+    "estadio": "Kota Kinabalu",
+    "cap": 35000
+   },
+   {
+    "club": "Selangor",
+    "title": "Selangor F.C.",
+    "estadio": "Petaling Jaya",
+    "cap": 10661
+   },
+   {
+    "club": "Terengganu",
+    "title": "Terengganu FC",
+    "estadio": "Kuala Nerus",
+    "cap": 50000
+   }
+  ]
  }
 }
