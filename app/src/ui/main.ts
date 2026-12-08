@@ -1,5 +1,6 @@
 import { avancarTemporada, encerrarTemporada, jogoDoClube, iniciarTemporada, jogarRodada, novoMundo, temporadaAcabou, type EstadoTemporada, type JogoDaRodada, type Mundo } from '../engine/carreira';
 import { gerarBase } from '../dados/gerar_base';
+import { comprarJogador, pegarEmprestado, venderJogador } from '../engine/mercado';
 import { aceitarConvite, convites, pedirDemissao } from '../engine/treinadores';
 import { escudoSvg } from './escudo';
 import { gravar, ler } from './armazem';
@@ -14,8 +15,8 @@ import { classeDeReputacao } from '../engine/treinadores';
 import { ordenar } from '../engine/liga';
 import type { Estilo, Marcacao, Tatica } from '../engine/types';
 
-type Tela = 'vivo' | 'convites' | 'novo' | 'home' | 'elenco' | 'tabela' | 'clube' | 'mundo' | 'jogo';
-interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; semClube?: boolean; confirmaDem?: boolean; vivo?: Vivo; }
+type Tela = 'mercado' | 'vivo' | 'convites' | 'novo' | 'home' | 'elenco' | 'tabela' | 'clube' | 'mundo' | 'jogo';
+interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; semClube?: boolean; confirmaDem?: boolean; vivo?: Vivo; merc?: { pos: string; ordem: string; pais: string }; }
 interface Vivo { pausa: number; iv: { minuto: number; acoes: Acao[] }[]; estilo: string; marc: string; fora: string[]; }
 const app = document.getElementById('app')!;
 let tela: Tela = 'novo';
@@ -128,8 +129,21 @@ function telaElenco(): string {
   const c = clube(J!.clube); const ano = J!.m.ano;
   const ordemPos = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
   const js = c.elenco.map(jogador).sort((a, b) => ordemPos.indexOf(a.pos) - ordemPos.indexOf(b.pos) || notaGeral(b.pos, b.attrs) - notaGeral(a.pos, a.attrs));
-  const l = js.map((j) => `<div class="linha"><span>${estrela(j.estrela)} ${esc(j.nome)} <span class="tag">${j.pos}</span><span class="tag">${ano - j.nasc}a</span></span><span><b>${Math.round(notaGeral(j.pos, j.attrs))}</b> <span class="mut sm">${(salarioDe(j, ano) / 1).toFixed(0)} mil/mês · ${mi(valorDe(j, ano))}</span></span></div>`).join('');
-  return `${cabecalho()}<h2>Elenco (${js.length})</h2><div class="card">${l}</div>`;
+  const l = js.map((j) => `<div class="linha"><span>${estrela(j.estrela)} ${esc(j.nome)} <span class="tag">${j.pos}</span><span class="tag">${ano - j.nasc}a</span></span><span><b>${Math.round(notaGeral(j.pos, j.attrs))}</b> <span class="mut sm">${(salarioDe(j, ano) / 1).toFixed(0)} mil/mês · ${mi(valorDe(j, ano))}</span></span></div>${j.emprestimo ? '' : `<div class="acao"><button class="peq sec" data-acao="vender" data-id="${j.id}">Vender por ${mi(Math.round(valorDe(j, ano) * 0.9))}</button></div>`}`).join('');
+  return `${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}${cabecalho()}<h2>Elenco (${js.length})</h2><div class="card">${l}</div>`;
+}
+
+function telaMercado(): string {
+  const me = clube(J!.clube); const ano = J!.m.ano; const f = (J!.merc ??= { pos: 'ST', ordem: 'nota', pais: '' });
+  const dono = new Map<string, string>(); for (const c of J!.m.base.clubes) for (const id of c.elenco) dono.set(id, c.id);
+  let lista = J!.m.base.jogadores.filter((j) => dono.has(j.id) && dono.get(j.id) !== me.id && !j.emprestimo && (!f.pos || j.pos === f.pos) && (!f.pais || clube(dono.get(j.id)!).pais === f.pais));
+  const nt = (j: (typeof lista)[number]) => notaGeral(j.pos, j.attrs);
+  lista = lista.sort((a, b) => (f.ordem === 'jovem' ? (b.potencial - a.potencial) : f.ordem === 'barato' ? (nt(b) / (valorDe(b, ano) + 1)) - (nt(a) / (valorDe(a, ano) + 1)) : nt(b) - nt(a))).slice(0, 25);
+  const op = (v: string, n: string, a: string) => `<option value="${v}" ${v === a ? 'selected' : ''}>${n}</option>`;
+  const paises = [...J!.m.base.paises].sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+  const filtros = `<div class="card"><div class="mut sm">Posição</div><select data-merc="pos">${['', 'GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'].map((p) => op(p, p || 'Todas', f.pos)).join('')}</select><div class="mut sm">País do clube</div><select data-merc="pais">${op('', 'Todos', f.pais)}${paises.map((p) => op(p.id, p.nome, f.pais)).join('')}</select><div class="mut sm">Ordenar por</div><select data-merc="ordem">${op('nota', 'Melhor nota', f.ordem)}${op('jovem', 'Maior potencial', f.ordem)}${op('barato', 'Custo-benefício', f.ordem)}</select></div>`;
+  const linhas = lista.map((j) => { const cl = clube(dono.get(j.id)!); const v = valorDe(j, ano); return `<div class="card"><div class="linha"><span>${estrela(j.estrela)} ${esc(j.nome)} <span class="tag">${j.pos}</span><span class="tag">${ano - j.nasc}a</span></span><b>${Math.round(nt(j))}</b></div><div class="mut sm">${esc(cl.nome)} · pot. ${j.potencial} · valor ${mi(v)}</div><button class="peq" data-acao="comprar" data-id="${j.id}">Comprar ~${mi(Math.round(v * 1.15))}</button><button class="peq sec" data-acao="emprestar" data-id="${j.id}">Emprestar ${mi(Math.round(v * 0.12))}</button></div>`; }).join('');
+  return `${cabecalho()}${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}<h2>Mercado</h2>${filtros}${linhas || '<div class="card mut">Ninguém encontrado.</div>'}`;
 }
 
 function telaTabela(): string {
@@ -155,12 +169,12 @@ function telaMundo(): string {
 }
 
 function nav(): string {
-  const it: [Tela, string][] = J!.semClube ? [['convites', 'Convites'], ['mundo', 'Mundo']] : [['home', 'Jogar'], ['elenco', 'Elenco'], ['tabela', 'Tabela'], ['clube', 'Clube'], ['mundo', 'Mundo']];
+  const it: [Tela, string][] = J!.semClube ? [['convites', 'Convites'], ['mundo', 'Mundo']] : [['home', 'Jogar'], ['elenco', 'Elenco'], ['mercado', 'Mercado'], ['tabela', 'Tabela'], ['clube', 'Clube'], ['mundo', 'Mundo']];
   return `<div class="nav"><div>${it.map(([t, n]) => `<a href="#" data-tela="${t}" class="${tela === t ? 'on' : ''}">${n}</a>`).join('')}</div></div>`;
 }
 
 function desenhar(): void {
-  const corpo = tela === 'novo' || !J ? telaNovo() : tela === 'vivo' && J.vivo ? telaVivo() : J.semClube && tela !== 'mundo' ? telaConvites() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
+  const corpo = tela === 'novo' || !J ? telaNovo() : tela === 'vivo' && J.vivo ? telaVivo() : J.semClube && tela !== 'mundo' ? telaConvites() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'mercado' ? telaMercado() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
   app.innerHTML = corpo + (J && tela !== 'novo' ? nav() : '');
 }
 
@@ -170,7 +184,9 @@ function pegarTatica(): void {
 }
 
 app.addEventListener('change', (ev) => {
-  const el = ev.target as HTMLElement; const k = el.dataset['muda'];
+  const el = ev.target as HTMLElement;
+  if (el.dataset['merc'] && J) { (J.merc ??= { pos: 'ST', ordem: 'nota', pais: '' })[el.dataset['merc'] as 'pos' | 'ordem' | 'pais'] = (el as HTMLSelectElement).value; desenhar(); return; }
+  const k = el.dataset['muda'];
   if (!k) return;
   const v = (el as HTMLSelectElement).value;
   if (k === 'pais') { sel0.pais = v; sel0.liga = ''; } else sel0.liga = v;
@@ -226,6 +242,12 @@ app.addEventListener('click', (ev) => {
     J.ultimo = r.find((x) => x.jogo.casa === J!.clube || x.jogo.fora === J!.clube); J.aviso = ''; tela = J.ultimo ? 'jogo' : 'home'; salvar();
   }
   else if (a === 'home') tela = 'home';
+  else if (a === 'vender' || a === 'comprar' || a === 'emprestar') {
+    const id = el.dataset['id']!; const nome = jogador(id)?.nome ?? '';
+    const r = a === 'vender' ? venderJogador(J.m, J.clube, id) : a === 'comprar' ? comprarJogador(J.m, J.clube, id) : pegarEmprestado(J.m, J.clube, id);
+    J.aviso = r.ok ? `${a === 'vender' ? 'Vendido' : a === 'comprar' ? 'Comprado' : 'Emprestado'}: ${esc(nome)} por ${mi(r.valor)}.` : esc(r.motivo);
+    salvar();
+  }
   else if (a === 'pedir-dem') J.confirmaDem = true;
   else if (a === 'cancelar-dem') J.confirmaDem = false;
   else if (a === 'confirmar-dem') {
