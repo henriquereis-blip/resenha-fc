@@ -1,5 +1,6 @@
 import { avancarTemporada, encerrarTemporada, iniciarTemporada, jogarRodada, novoMundo, temporadaAcabou, type EstadoTemporada, type JogoDaRodada, type Mundo } from '../engine/carreira';
 import { gerarBase } from '../dados/gerar_base';
+import { aceitarConvite, convites, pedirDemissao } from '../engine/treinadores';
 import { escudoSvg } from './escudo';
 import { gravar, ler } from './armazem';
 import type { BaseDados } from '../dados/formato';
@@ -12,8 +13,8 @@ import { classeDeReputacao } from '../engine/treinadores';
 import { ordenar } from '../engine/liga';
 import type { Estilo, Marcacao, Tatica } from '../engine/types';
 
-type Tela = 'novo' | 'home' | 'elenco' | 'tabela' | 'clube' | 'mundo' | 'jogo';
-interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; }
+type Tela = 'convites' | 'novo' | 'home' | 'elenco' | 'tabela' | 'clube' | 'mundo' | 'jogo';
+interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; semClube?: boolean; confirmaDem?: boolean; }
 const app = document.getElementById('app')!;
 let tela: Tela = 'novo';
 let J: Jogo | null = null;
@@ -40,6 +41,21 @@ function novoJogo(seed: number, clubeId: string, nome: string): void {
   tela = 'home'; salvar(); desenhar();
 }
 
+const humano = () => J!.m.treinadores.find((t) => t.humano)!;
+function posicoesUltimas(): Record<string, number> {
+  const r: Record<string, number> = {}; const h = J!.m.historico; if (!h.length) return r;
+  const ano = h[h.length - 1]!.ano;
+  for (const reg of h.filter((x) => x.ano === ano)) reg.tabela.forEach((l, i) => { r[l.id] = i + 1; });
+  return r;
+}
+
+function telaConvites(): string {
+  const t = humano(); const lista = convites(J!.m.treinadores, J!.m.base.clubes, t, posicoesUltimas()).slice(0, 40);
+  const ligas = new Map(J!.m.base.ligas.map((l) => [l.id, l] as const)); const paises = new Map(J!.m.base.paises.map((p) => [p.id, p.nome] as const));
+  const linhas = lista.map((c) => { const cl = clube(c.clube); const lg = ligas.get(cl.liga); return `<div class="card"><div class="cabl">${escudoSvg(cl, 34)}<div><b>${esc(c.nome)}</b><div class="mut sm">${esc(lg?.nome ?? '')} · ${esc(paises.get(cl.pais) ?? '')} · rep. ${c.reputacao}${c.posicao ? ` · ${c.posicao}º na última` : ''}</div></div></div><button class="peq" data-acao="aceitar" data-id="${c.clube}">Aceitar</button></div>`; }).join('');
+  return `${cabecalho()}<h1>Convites</h1><div class="card">Você está sem clube. Sua reputação define quem te chama (até +12 acima da sua). Clubes de ligas de todo o mundo aparecem aqui.</div>${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}<button class="sec" data-acao="esperar">Esperar a próxima temporada</button>${linhas || '<div class="card mut">Nenhum convite agora. Espere a próxima temporada.</div>'}`;
+}
+
 function ligaDoClube() { const c = clube(J!.clube); return J!.est.ligas.find((l) => l.clubes.includes(c.id))!; }
 function proximo() {
   const l = ligaDoClube();
@@ -47,6 +63,7 @@ function proximo() {
 }
 
 function cabecalho(): string {
+  if (J!.semClube) return `<div class="cab" style="background:#2a2f3a"><b>${esc(J!.nome)} · sem clube</b><div class="sm">${J!.m.ano} · reputação do técnico ${humano().reputacao}</div></div>`;
   const c = clube(J!.clube); const l = ligaDoClube(); const tab = ordenar(l.tabela); const pos = tab.findIndex((x) => x.id === c.id) + 1;
   return `<div class="cab" style="background:linear-gradient(135deg,${c.cores[0]},${c.cores[0]} 55%,${c.cores[1]})"><div class="cabl">${escudoSvg(c, 44)}<div><b>${esc(c.nome)}</b><div class="sm">${J!.m.ano} · rodada ${J!.est.rodada}/${J!.est.totalRodadas} · ${pos}º lugar · caixa ${mi(c.caixa ?? 0)}</div></div></div></div>`;
 }
@@ -102,7 +119,7 @@ function telaClube(): string {
   const b = balanco({ clube: c, elenco: c.elenco.map(jogador), ano: J!.m.ano, posicao: pos, nClubes: tab.length, jogosCasa: tab.length - 1 });
   const inv = INVESTIMENTOS.map((i) => { const n = nivelDe(c, i.id); const obra = c.obras?.find((o) => o.id === i.id);
     return `<div class="card"><b>${i.nome}</b> <span class="tag">nível ${n}/${i.maxNivel}</span>${obra ? '<span class="tag">em obra</span>' : ''}<div class="mut sm">${i.efeito}</div>${n < i.maxNivel && !obra ? `<button class="peq sec" data-acao="obra" data-id="${i.id}">Construir nível ${n + 1} · ${mi(i.custo(n + 1))}</button>` : ''}</div>`; }).join('');
-  return `${cabecalho()}<h2>Finanças (projeção do ano)</h2><div class="card"><div class="linha"><span>Receita</span><b>${mi(b.receitas.total)}</b></div><div class="linha"><span class="mut">Bilhetes / TV / Patrocínio</span><span class="mut">${mi(b.receitas.bilhetes)} / ${mi(b.receitas.tv)} / ${mi(b.receitas.patrocinio)}</span></div><div class="linha"><span>Despesa</span><b>${mi(b.despesas.total)}</b></div><div class="linha"><span class="mut">Salários</span><span class="mut">${mi(b.despesas.salarios)}</span></div><div class="linha"><span>Resultado</span><b style="color:${b.resultado >= 0 ? 'var(--verde)' : 'var(--verm)'}">${mi(b.resultado)}</b></div><div class="linha"><span>Estádio</span><span>${c.capacidade.toLocaleString('pt-BR')} lugares</span></div></div><h2>Investimentos</h2>${inv}`;
+  return `${cabecalho()}<h2>Finanças (projeção do ano)</h2><div class="card"><div class="linha"><span>Receita</span><b>${mi(b.receitas.total)}</b></div><div class="linha"><span class="mut">Bilhetes / TV / Patrocínio</span><span class="mut">${mi(b.receitas.bilhetes)} / ${mi(b.receitas.tv)} / ${mi(b.receitas.patrocinio)}</span></div><div class="linha"><span>Despesa</span><b>${mi(b.despesas.total)}</b></div><div class="linha"><span class="mut">Salários</span><span class="mut">${mi(b.despesas.salarios)}</span></div><div class="linha"><span>Resultado</span><b style="color:${b.resultado >= 0 ? 'var(--verde)' : 'var(--verm)'}">${mi(b.resultado)}</b></div><div class="linha"><span>Estádio</span><span>${c.capacidade.toLocaleString('pt-BR')} lugares</span></div></div><h2>Investimentos</h2>${inv}<h2>Carreira</h2>${J!.confirmaDem ? '<div class="card">Pedir demissão do ' + esc(c.nome) + '? Você fica sem clube e passa a receber convites de outros times.<button class="peq" data-acao="confirmar-dem">Confirmar demissão</button><button class="peq sec" data-acao="cancelar-dem">Cancelar</button></div>' : '<button class="sec" data-acao="pedir-dem">Pedir demissão</button>'}`;
 }
 
 function telaMundo(): string {
@@ -114,12 +131,12 @@ function telaMundo(): string {
 }
 
 function nav(): string {
-  const it: [Tela, string][] = [['home', 'Jogar'], ['elenco', 'Elenco'], ['tabela', 'Tabela'], ['clube', 'Clube'], ['mundo', 'Mundo']];
+  const it: [Tela, string][] = J!.semClube ? [['convites', 'Convites'], ['mundo', 'Mundo']] : [['home', 'Jogar'], ['elenco', 'Elenco'], ['tabela', 'Tabela'], ['clube', 'Clube'], ['mundo', 'Mundo']];
   return `<div class="nav"><div>${it.map(([t, n]) => `<a href="#" data-tela="${t}" class="${tela === t ? 'on' : ''}">${n}</a>`).join('')}</div></div>`;
 }
 
 function desenhar(): void {
-  const corpo = tela === 'novo' || !J ? telaNovo() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
+  const corpo = tela === 'novo' || !J ? telaNovo() : J.semClube && tela !== 'mundo' ? telaConvites() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
   app.innerHTML = corpo + (J && tela !== 'novo' ? nav() : '');
 }
 
@@ -160,10 +177,25 @@ app.addEventListener('click', (ev) => {
     const t = J.m.treinadores.find((x) => x.humano);
     const demitido = t && !t.clube;
     J.aviso = `Temporada ${J.m.ano - 1} encerrada: ${pos}º lugar. Campeão: ${clube(meu.campeao).nome}.${demitido ? ' <b>Você foi demitido.</b>' : ''}`;
-    if (demitido) { const outro = J.m.base.clubes.find((c) => !J!.m.treinadores.some((x) => x.clube === c.id)); if (outro) { t!.clube = outro.id; J.clube = outro.id; J.aviso += ` Contratado pelo ${outro.nome}.`; } }
+    if (demitido) { J.semClube = true; tela = 'convites'; }
     salvar();
   }
   else if (a === 'home') tela = 'home';
+  else if (a === 'pedir-dem') J.confirmaDem = true;
+  else if (a === 'cancelar-dem') J.confirmaDem = false;
+  else if (a === 'confirmar-dem') {
+    const ev = pedirDemissao(J.m.treinadores, humano().id, J.m.base.clubes, J.m.ano);
+    if (ev) J.m.eventosTreinadores.push(ev);
+    J.confirmaDem = false; J.semClube = true; J.aviso = 'Você pediu demissão. Escolha um convite ou espere a próxima temporada.'; tela = 'convites'; salvar();
+  }
+  else if (a === 'aceitar') {
+    if (aceitarConvite(J.m.treinadores, humano().id, el.dataset['id']!, J.m.base.clubes, posicoesUltimas())) { J.clube = el.dataset['id']!; J.semClube = false; J.tatica = {}; J.aviso = `Você assumiu o ${clube(J.clube).nome}.`; tela = 'home'; salvar(); }
+  }
+  else if (a === 'esperar') {
+    while (!temporadaAcabou(J.est)) jogarRodada(J.m, J.est, {});
+    encerrarTemporada(J.m, J.est); J.est = iniciarTemporada(J.m);
+    J.aviso = `Temporada ${J.m.ano - 1} passou sem você. Veja os novos convites.`; salvar();
+  }
   else if (a === 'obra') { const r = iniciarObra(clube(J.clube), el.dataset['id']!, J.m.ano); J.aviso = r.ok ? 'Obra iniciada.' : r.motivo; }
   desenhar();
 });
