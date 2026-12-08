@@ -172,11 +172,11 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
         if (alvo && !alvo.emprestimo) { c.caixa = (c.caixa ?? 0) + Math.round(valorDe(alvo, m.ano) * 0.9); c.elenco = c.elenco.filter((id) => id !== alvo.id); mapa.delete(alvo.id); contencao = 1; r.vendas++; }
       }
       c.fatorSalarial = Math.round(novoFatorSalarial(c.fatorSalarial ?? 1, (b.resultado - juros) / Math.max(1, b.receitas.total)) * 1000) / 1000;
-      /* choques: patrocinador sai (−18% de TV/patrocínio) ou contrato bom entra (+15%) */
+      /* choques: patrocinador sai (7% dos clubes/ano, −22% de TV e patrocínio) ou contrato bom entra (3%, +12%) */
       let evento: string | undefined;
       const sorte = rng.next();
-      if (sorte < 0.035) { c.marca = Math.max(0.3, (c.marca ?? 1) * 0.82); evento = 'Perdeu um patrocinador importante.'; }
-      else if (sorte > 0.97) { c.marca = Math.min(8, (c.marca ?? 1) * 1.15); evento = 'Fechou um contrato de patrocínio melhor.'; }
+      if (sorte < 0.07) { c.marca = Math.max(0.3, (c.marca ?? 1) * 0.78); evento = 'Perdeu um patrocinador importante (−22% de TV/patrocínio).'; }
+      else if (sorte > 0.97) { c.marca = Math.min(8, (c.marca ?? 1) * 1.12); evento = 'Fechou um contrato de patrocínio melhor.'; }
       c.fecho = { ano: m.ano, juros, distribuicao, contencao, ...(evento ? { evento } : {}) };
       c.saude = sn;
       let guarda = 0;

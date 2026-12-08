@@ -1,11 +1,11 @@
 inicio: {"ruim":235,"estavel":357,"boa":267,"critica":82,"excelente":85}
-ano 2027 | caixa/receita: mediana 0.15 máx 0.68 mín -0.76 | em dívida 315 | juros 181760 | distribuído 204165 | contenções 306 | saúde {"critica":139,"estavel":321,"boa":288,"ruim":186,"excelente":92}
-ano 2028 | caixa/receita: mediana 0.21 máx 0.77 mín -0.68 | em dívida 290 | juros 148420 | distribuído 197832 | contenções 77 | saúde {"critica":57,"estavel":205,"ruim":258,"boa":398,"excelente":108}
-ano 2029 | caixa/receita: mediana 0.27 máx 0.82 mín -0.60 | em dívida 222 | juros 105254 | distribuído 240550 | contenções 39 | saúde {"ruim":223,"boa":468,"critica":12,"estavel":195,"excelente":128}
-ano 2030 | caixa/receita: mediana 0.33 máx 0.83 mín -0.57 | em dívida 173 | juros 75787 | distribuído 313357 | contenções 37 | saúde {"ruim":179,"boa":500,"estavel":183,"excelente":158,"critica":6}
-ano 2031 | caixa/receita: mediana 0.39 máx 0.89 mín -0.56 | em dívida 126 | juros 53652 | distribuído 452835 | contenções 11 | saúde {"critica":2,"estavel":161,"ruim":126,"excelente":212,"boa":525}
-ano 2032 | caixa/receita: mediana 0.47 máx 0.86 mín -0.55 | em dívida 96 | juros 37226 | distribuído 657137 | contenções 7 | saúde {"ruim":97,"boa":518,"excelente":280,"estavel":130,"critica":1}
-ano 2033 | caixa/receita: mediana 0.52 máx 0.90 mín -0.49 | em dívida 72 | juros 24849 | distribuído 928130 | contenções 9 | saúde {"ruim":73,"excelente":332,"estavel":114,"boa":507}
-ano 2034 | caixa/receita: mediana 0.54 máx 0.99 mín -0.51 | em dívida 55 | juros 14844 | distribuído 1252460 | contenções 2 | saúde {"boa":468,"excelente":421,"estavel":81,"ruim":56}
-ano 2035 | caixa/receita: mediana 0.56 máx 1.04 mín -0.54 | em dívida 43 | juros 8542 | distribuído 1614052 | contenções 1 | saúde {"boa":433,"excelente":497,"ruim":45,"estavel":51}
-ano 2036 | caixa/receita: mediana 0.59 máx 1.12 mín -0.52 | em dívida 27 | juros 4634 | distribuído 2004100 | contenções 2 | saúde {"boa":366,"excelente":583,"ruim":29,"estavel":48}
+ano 2027 | caixa/receita: mediana 0.15 máx 0.62 mín -0.76 | em dívida 315 | juros 181760 | distribuído 495199 | contenções 306 | saúde {"critica":139,"estavel":321,"boa":294,"ruim":186,"excelente":86}
+ano 2028 | caixa/receita: mediana 0.22 máx 0.67 mín -0.76 | em dívida 287 | juros 149371 | distribuído 441480 | contenções 90 | saúde {"ruim":262,"estavel":204,"critica":58,"boa":442,"excelente":60}
+ano 2029 | caixa/receita: mediana 0.27 máx 0.69 mín -0.88 | em dívida 225 | juros 112698 | distribuído 460478 | contenções 65 | saúde {"ruim":218,"boa":512,"critica":31,"estavel":205,"excelente":60}
+ano 2030 | caixa/receita: mediana 0.33 máx 0.72 mín -0.91 | em dívida 183 | juros 85804 | distribuído 533054 | contenções 62 | saúde {"ruim":188,"estavel":206,"boa":545,"critica":19,"excelente":68}
+ano 2031 | caixa/receita: mediana 0.36 máx 0.69 mín -0.70 | em dívida 144 | juros 65999 | distribuído 728882 | contenções 30 | saúde {"critica":8,"boa":601,"excelente":103,"ruim":150,"estavel":164}
+ano 2032 | caixa/receita: mediana 0.39 máx 0.67 mín -0.55 | em dívida 111 | juros 43739 | distribuído 976937 | contenções 24 | saúde {"ruim":117,"boa":643,"excelente":135,"critica":7,"estavel":124}
+ano 2033 | caixa/receita: mediana 0.41 máx 0.74 mín -0.53 | em dívida 88 | juros 29204 | distribuído 1257691 | contenções 28 | saúde {"ruim":95,"excelente":189,"boa":633,"estavel":103,"critica":6}
+ano 2034 | caixa/receita: mediana 0.42 máx 0.86 mín -0.56 | em dívida 77 | juros 21399 | distribuído 1567815 | contenções 22 | saúde {"ruim":81,"boa":604,"critica":4,"excelente":235,"estavel":102}
+ano 2035 | caixa/receita: mediana 0.44 máx 0.95 mín -0.90 | em dívida 54 | juros 11117 | distribuído 1921013 | contenções 17 | saúde {"estavel":76,"boa":583,"ruim":60,"excelente":305,"critica":2}
+ano 2036 | caixa/receita: mediana 0.46 máx 0.98 mín -0.76 | em dívida 39 | juros 6635 | distribuído 2228012 | contenções 16 | saúde {"boa":556,"ruim":45,"excelente":343,"estavel":78,"critica":4}
