@@ -83,7 +83,9 @@ function condicaoOk(c: Condicao, minuto: number, eu: Lado, adv: Lado, lado: 'cas
   return true;
 }
 
-export interface OpcoesPartida { seed: number; campoNeutro?: boolean; /** mata-mata: empate vai para prorrogação e pênaltis */ mataMata?: boolean; }
+/** Mudança feita pelo técnico humano no começo do minuto `minuto` (aplicada antes de o minuto rodar). */
+export interface Intervencao { minuto: number; lado: 'casa' | 'fora'; acoes: Acao[]; }
+export interface OpcoesPartida { seed: number; intervencoes?: Intervencao[]; campoNeutro?: boolean; /** mata-mata: empate vai para prorrogação e pênaltis */ mataMata?: boolean; }
 
 /** Joga a partida inteira (90 min + acréscimos) e devolve placar, eventos, estatísticas e notas. */
 export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): ResultadoPartida {
@@ -104,6 +106,7 @@ export function jogarPartida(casa: Time, fora: Time, op: OpcoesPartida): Resulta
   for (let m = 1; m <= limite; m++) {
     if (m === 91 + acresc && prorrogacao) eventos.push({ minuto: 90, tipo: 'prorrogacao', texto: 'Começa a prorrogação.' });
     if (m === 46) eventos.push({ minuto: 45, tipo: 'intervalo', texto: `Intervalo: ${L.casa.gols} x ${L.fora.gols}.` });
+    for (const iv of op.intervencoes ?? []) if (iv.minuto === m) for (const a of iv.acoes) aplicarAcao(L[iv.lado], a, m, eventos, iv.lado);
     for (const lado of ['casa', 'fora'] as const) {
       const eu = L[lado], adv = L[lado === 'casa' ? 'fora' : 'casa'];
       eu.time.ordens.forEach((o: Ordem, i) => {

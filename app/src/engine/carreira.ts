@@ -1,6 +1,6 @@
 import { createRng } from './rng';
 import { aplicarResultado, calendario, ordenar, tabelaVazia, type Jogo, type JogoJogado, type Linha, type StatsJogador } from './liga';
-import { jogarPartida } from './match';
+import { jogarPartida, type Intervencao } from './match';
 import { simularCopa } from './copa';
 import { aposenta, evoluir, idadeDe, overallMedio } from './evolucao';
 import { criarJogador } from '../dados/gerador';
@@ -42,7 +42,7 @@ export function iniciarTemporada(m: Mundo): EstadoTemporada {
 }
 
 /** Joga a próxima rodada de todas as ligas. `taticas` permite ao usuário trocar a tática do seu clube antes do jogo. */
-export function jogarRodada(m: Mundo, est: EstadoTemporada, taticas: Record<string, Partial<Tatica>> = {}): JogoDaRodada[] {
+export function jogarRodada(m: Mundo, est: EstadoTemporada, taticas: Record<string, Partial<Tatica>> = {}, intervencoes: Record<string, { minuto: number; acoes: Intervencao['acoes'] }[]> = {}): JogoDaRodada[] {
   est.rodada++;
   const feitos: JogoDaRodada[] = [];
   for (const l of est.ligas) {
@@ -50,7 +50,11 @@ export function jogarRodada(m: Mundo, est: EstadoTemporada, taticas: Record<stri
       if (j.rodada !== est.rodada) return;
       const casa = taticas[j.casa] ? { ...l.times.get(j.casa)!, tatica: { ...l.times.get(j.casa)!.tatica, ...taticas[j.casa] } } : l.times.get(j.casa)!;
       const fora = taticas[j.fora] ? { ...l.times.get(j.fora)!, tatica: { ...l.times.get(j.fora)!.tatica, ...taticas[j.fora] } } : l.times.get(j.fora)!;
-      const r = jogarPartida(casa, fora, { seed: (m.semente * 100 + m.ano) * 10007 + i });
+      const iv: Intervencao[] = [
+        ...(intervencoes[j.casa] ?? []).map((x) => ({ ...x, lado: 'casa' as const })),
+        ...(intervencoes[j.fora] ?? []).map((x) => ({ ...x, lado: 'fora' as const })),
+      ];
+      const r = jogarPartida(casa, fora, { seed: (m.semente * 100 + m.ano) * 10007 + i, ...(iv.length ? { intervencoes: iv } : {}) });
       aplicarResultado(l.tabela, j.casa, j.fora, r.placar);
       for (const t of [casa, fora]) for (const p of t.titulares) {
         const st = (l.stats[p.id] ??= { jogos: 0, gols: 0, notaSoma: 0 });
@@ -61,6 +65,22 @@ export function jogarRodada(m: Mundo, est: EstadoTemporada, taticas: Record<stri
     });
   }
   return feitos;
+}
+
+/** Pré-visualiza o jogo do clube na próxima rodada SEM aplicar nada (base do jogo ao vivo). Mesma semente, então o resultado final é idêntico ao da rodada. */
+export function jogoDoClube(m: Mundo, est: EstadoTemporada, clubeId: string, taticas: Record<string, Partial<Tatica>>, intervencoes: { minuto: number; acoes: Intervencao['acoes'] }[]): { casa: Time; fora: Time; resultado: ResultadoPartida; casaId: string } | undefined {
+  const rodada = est.rodada + 1;
+  for (const l of est.ligas) {
+    const i = l.cal.findIndex((j) => j.rodada === rodada && (j.casa === clubeId || j.fora === clubeId));
+    if (i < 0) continue;
+    const j = l.cal[i]!;
+    const mk = (id: string): Time => (taticas[id] ? { ...l.times.get(id)!, tatica: { ...l.times.get(id)!.tatica, ...taticas[id] } } : l.times.get(id)!);
+    const casa = mk(j.casa), fora = mk(j.fora);
+    const lado: 'casa' | 'fora' = j.casa === clubeId ? 'casa' : 'fora';
+    const resultado = jogarPartida(casa, fora, { seed: (m.semente * 100 + m.ano) * 10007 + i, intervencoes: intervencoes.map((x) => ({ ...x, lado })) });
+    return { casa, fora, resultado, casaId: j.casa };
+  }
+  return undefined;
 }
 
 export const temporadaAcabou = (est: EstadoTemporada): boolean => est.rodada >= est.totalRodadas;

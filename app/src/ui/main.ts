@@ -1,8 +1,9 @@
-import { avancarTemporada, encerrarTemporada, iniciarTemporada, jogarRodada, novoMundo, temporadaAcabou, type EstadoTemporada, type JogoDaRodada, type Mundo } from '../engine/carreira';
+import { avancarTemporada, encerrarTemporada, jogoDoClube, iniciarTemporada, jogarRodada, novoMundo, temporadaAcabou, type EstadoTemporada, type JogoDaRodada, type Mundo } from '../engine/carreira';
 import { gerarBase } from '../dados/gerar_base';
 import { aceitarConvite, convites, pedirDemissao } from '../engine/treinadores';
 import { escudoSvg } from './escudo';
 import { gravar, ler } from './armazem';
+import type { Acao } from '../engine/types';
 import type { BaseDados } from '../dados/formato';
 import { notaGeral } from '../engine/overall';
 import { salarioDe, valorDe } from '../engine/economia';
@@ -13,8 +14,9 @@ import { classeDeReputacao } from '../engine/treinadores';
 import { ordenar } from '../engine/liga';
 import type { Estilo, Marcacao, Tatica } from '../engine/types';
 
-type Tela = 'convites' | 'novo' | 'home' | 'elenco' | 'tabela' | 'clube' | 'mundo' | 'jogo';
-interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; semClube?: boolean; confirmaDem?: boolean; }
+type Tela = 'vivo' | 'convites' | 'novo' | 'home' | 'elenco' | 'tabela' | 'clube' | 'mundo' | 'jogo';
+interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; semClube?: boolean; confirmaDem?: boolean; vivo?: Vivo; }
+interface Vivo { pausa: number; iv: { minuto: number; acoes: Acao[] }[]; estilo: string; marc: string; fora: string[]; }
 const app = document.getElementById('app')!;
 let tela: Tela = 'novo';
 let J: Jogo | null = null;
@@ -56,6 +58,28 @@ function telaConvites(): string {
   return `${cabecalho()}<h1>Convites</h1><div class="card">Você está sem clube. Sua reputação define quem te chama (até +12 acima da sua). Clubes de ligas de todo o mundo aparecem aqui.</div>${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}<button class="sec" data-acao="esperar">Esperar a próxima temporada</button>${linhas || '<div class="card mut">Nenhum convite agora. Espere a próxima temporada.</div>'}`;
 }
 
+const PAUSAS = [0, 45, 60, 75, 120];
+function telaVivo(): string {
+  const v = J!.vivo!;
+  const jg = jogoDoClube(J!.m, J!.est, J!.clube, { [J!.clube]: J!.tatica }, v.iv);
+  if (!jg) return `${cabecalho()}<div class="card">Sem jogo.</div>`;
+  const r = jg.resultado; const fim = v.pausa >= 90;
+  const meu = jg.casaId === J!.clube ? jg.casa : jg.fora; const adv = jg.casaId === J!.clube ? jg.fora : jg.casa;
+  const evs = r.eventos.filter((e) => fim || e.minuto <= v.pausa);
+  const gols = evs.filter((e) => e.tipo === 'gol'); const gc = gols.filter((e) => e.time === 'casa').length, gf = gols.length - gc;
+  const lista = evs.slice().reverse().map((e) => `<div class="ev ${e.tipo === 'gol' ? 'gol' : e.tipo === 'amarelo' ? 'amar' : e.tipo === 'vermelho' ? 'verm' : ''}">${e.minuto}' ${esc(e.texto)}</div>`).join('') || '<div class="mut">Bola vai rolar.</div>';
+  const sel = (id: string, v0: string, ops: [string, string][]) => `<select id="${id}">${ops.map(([k, n]) => `<option value="${k}" ${v0 === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  const ESTILOS: [string, string][] = [['equilibrado', 'Equilibrado'], ['ataque_total', 'Ataque total'], ['contra_ataque', 'Contra-ataque'], ['bloco_baixo', 'Bloco baixo'], ['posse', 'Posse de bola'], ['jogo_vertical', 'Jogo vertical'], ['jogo_direto', 'Jogo direto'], ['pressao_alta', 'Pressão alta']];
+  const MARCS: [string, string][] = [['leve', 'Leve'], ['pesada', 'Pesada'], ['muito_pesada', 'Muito pesada']];
+  const noCampo = meu.titulares.filter((p) => !v.fora.includes(p.id)); const ids = new Set(noCampo.map((p) => p.id));
+  const banco = [...meu.banco, ...meu.titulares.filter((p) => v.fora.includes(p.id))].filter((p) => !ids.has(p.id) && !v.fora.includes(p.id));
+  const prox = PAUSAS.find((p) => p > v.pausa) ?? 120;
+  const rotulo = v.pausa === 0 ? 'Começar partida' : prox >= 90 ? 'Seguir até o fim' : `Seguir até os ${prox}'`;
+  const controles = fim ? `<button data-acao="vivo-fim">Ver resultado final</button>` : `<h2>Mudanças</h2><div class="card"><div class="mut sm">Estilo</div>${sel('v-estilo', v.estilo, ESTILOS)}<div class="mut sm">Marcação</div>${sel('v-marc', v.marc, MARCS)}<div class="mut sm">Substituição (opcional)</div><select id="v-sai"><option value="">— sai —</option>${noCampo.filter((p) => p.pos !== 'GK').map((p) => `<option value="${p.id}">${esc(p.nome)} (${p.pos})</option>`).join('')}</select><select id="v-entra"><option value="">— entra —</option>${banco.map((p) => `<option value="${p.id}">${esc(p.nome)} (${p.pos})</option>`).join('')}</select></div><button data-acao="vivo-segue">${rotulo}</button>`;
+  const topo = v.pausa === 0 ? `<div class="card"><b>${esc(jg.casa.nome)} x ${esc(jg.fora.nome)}</b><div class="mut sm">Pré-jogo · adversário: ${esc(adv.nome)}</div></div>` : `<div class="card"><div class="mut sm">${fim ? 'Fim de jogo' : `${v.pausa}'`}</div><b>${esc(jg.casa.nome)} ${fim ? r.placar[0] : gc} × ${fim ? r.placar[1] : gf} ${esc(jg.fora.nome)}</b></div>`;
+  return `${cabecalho()}${topo}${controles}<h2>Lances</h2><div class="card">${lista}</div>`;
+}
+
 function ligaDoClube() { const c = clube(J!.clube); return J!.est.ligas.find((l) => l.clubes.includes(c.id))!; }
 function proximo() {
   const l = ligaDoClube();
@@ -65,7 +89,7 @@ function proximo() {
 function cabecalho(): string {
   if (J!.semClube) return `<div class="cab" style="background:#2a2f3a"><b>${esc(J!.nome)} · sem clube</b><div class="sm">${J!.m.ano} · reputação do técnico ${humano().reputacao}</div></div>`;
   const c = clube(J!.clube); const l = ligaDoClube(); const tab = ordenar(l.tabela); const pos = tab.findIndex((x) => x.id === c.id) + 1;
-  return `<div class="cab" style="background:linear-gradient(135deg,${c.cores[0]},${c.cores[0]} 55%,${c.cores[1]})"><div class="cabl">${escudoSvg(c, 44)}<div><b>${esc(c.nome)}</b><div class="sm">${J!.m.ano} · rodada ${J!.est.rodada}/${J!.est.totalRodadas} · ${pos}º lugar · caixa ${mi(c.caixa ?? 0)}</div></div></div></div>`;
+  return `<div class="cab" style="background:linear-gradient(135deg,${c.cores[0]},${c.cores[0]} 55%,${c.cores[1]})"><div class="cabl">${escudoSvg(c, 44)}<div><b>${esc(c.nome)}</b><div class="sm">${J!.m.ano} · rodada ${Math.min(J!.est.rodada, Math.max(...l.cal.map((j) => j.rodada)))}/${Math.max(...l.cal.map((j) => j.rodada))} · ${pos}º lugar · caixa ${mi(c.caixa ?? 0)}</div></div></div></div>`;
 }
 
 function telaNovo(): string {
@@ -86,7 +110,7 @@ function telaHome(): string {
   const t = J!.tatica;
   const sel = (id: string, v: string | undefined, ops: [string, string][]) => `<select id="${id}">${ops.map(([k, n]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
   const taticaHtml = `<h2>Tática</h2><div class="card"><div class="mut sm">Estilo</div>${sel('estilo', t.estilo, [['equilibrado', 'Equilibrado'], ['ataque_total', 'Ataque total'], ['contra_ataque', 'Contra-ataque'], ['bloco_baixo', 'Bloco baixo'], ['posse', 'Posse de bola'], ['jogo_vertical', 'Jogo vertical'], ['jogo_direto', 'Jogo direto'], ['pressao_alta', 'Pressão alta']])}<div class="mut sm">Marcação</div>${sel('marc', t.marcacao, [['leve', 'Leve (menos cartões)'], ['pesada', 'Pesada (mais bolas, mais cartões)'], ['muito_pesada', 'Muito pesada (no limite)']])}</div>`;
-  const botoes = temporadaAcabou(est) ? `<button data-acao="fechar">Fechar temporada ${J!.m.ano}</button>` : `<button data-acao="rodada">Jogar rodada ${est.rodada + 1}</button><button class="sec" data-acao="ate-fim">Simular até o fim da temporada</button>`;
+  const botoes = temporadaAcabou(est) ? `<button data-acao="fechar">Fechar temporada ${J!.m.ano}</button>` : `<button data-acao="vivo-inicio">Jogar ao vivo (rodada ${est.rodada + 1})</button><button class="sec" data-acao="rodada">Jogar rodada direto</button><button class="sec" data-acao="ate-fim">Simular até o fim da temporada</button>`;
   return `${cabecalho()}${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}${prox}${botoes}${taticaHtml}`;
 }
 
@@ -136,7 +160,7 @@ function nav(): string {
 }
 
 function desenhar(): void {
-  const corpo = tela === 'novo' || !J ? telaNovo() : J.semClube && tela !== 'mundo' ? telaConvites() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
+  const corpo = tela === 'novo' || !J ? telaNovo() : tela === 'vivo' && J.vivo ? telaVivo() : J.semClube && tela !== 'mundo' ? telaConvites() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
   app.innerHTML = corpo + (J && tela !== 'novo' ? nav() : '');
 }
 
@@ -179,6 +203,27 @@ app.addEventListener('click', (ev) => {
     J.aviso = `Temporada ${J.m.ano - 1} encerrada: ${pos}º lugar. Campeão: ${clube(meu.campeao).nome}.${demitido ? ' <b>Você foi demitido.</b>' : ''}`;
     if (demitido) { J.semClube = true; tela = 'convites'; }
     salvar();
+  }
+  else if (a === 'vivo-inicio') { J.vivo = { pausa: 0, iv: [], estilo: J.tatica.estilo ?? 'equilibrado', marc: J.tatica.marcacao ?? 'leve', fora: [] }; tela = 'vivo'; }
+  else if (a === 'vivo-segue' && J.vivo) {
+    const v = J.vivo; const val = (id: string) => (document.getElementById(id) as HTMLSelectElement | null)?.value ?? '';
+    if (v.pausa === 0) { J.tatica = { estilo: val('v-estilo') as Estilo, marcacao: val('v-marc') as Marcacao }; v.estilo = val('v-estilo'); v.marc = val('v-marc'); }
+    else {
+      const acoes: Acao[] = [];
+      if (val('v-estilo') !== v.estilo) { acoes.push({ tipo: 'estilo', valor: val('v-estilo') as Estilo }); v.estilo = val('v-estilo'); }
+      if (val('v-marc') !== v.marc) { acoes.push({ tipo: 'marcacao', valor: val('v-marc') as Marcacao }); v.marc = val('v-marc'); }
+      if (val('v-sai') && val('v-entra')) { acoes.push({ tipo: 'substituicao', sai: val('v-sai'), entra: val('v-entra') }); v.fora.push(val('v-sai')); }
+      if (acoes.length) v.iv.push({ minuto: v.pausa + 1, acoes });
+    }
+    v.pausa = PAUSAS.find((p) => p > v.pausa) ?? 120;
+    const jg = jogoDoClube(J.m, J.est, J.clube, { [J.clube]: J.tatica }, v.iv);
+    if (jg && !jg.resultado.prorrogacao && v.pausa > 90) v.pausa = 120;
+    if (v.pausa >= 120) v.pausa = 120;
+  }
+  else if (a === 'vivo-fim' && J.vivo) {
+    const iv = J.vivo.iv; J.vivo = undefined;
+    const r = jogarRodada(J.m, J.est, { [J.clube]: J.tatica }, { [J.clube]: iv });
+    J.ultimo = r.find((x) => x.jogo.casa === J!.clube || x.jogo.fora === J!.clube); J.aviso = ''; tela = J.ultimo ? 'jogo' : 'home'; salvar();
   }
   else if (a === 'home') tela = 'home';
   else if (a === 'pedir-dem') J.confirmaDem = true;
