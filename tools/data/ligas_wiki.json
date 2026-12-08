@@ -3210,5 +3210,563 @@
     "cap": 11000
    }
   ]
+ },
+ "GHA": {
+  "pais": "Ghana",
+  "liga": "Ghana Premier League",
+  "pagina": "2025–26 Ghana Premier League",
+  "clubes": [
+   {
+    "club": "Aduana Stars",
+    "title": "Aduana Stars F.C.",
+    "estadio": "Dormaa",
+    "cap": 7000
+   },
+   {
+    "club": "All Black",
+    "title": "Swedru All Blacks F.C.",
+    "estadio": "Swedru",
+    "cap": 5000
+   },
+   {
+    "club": "Asante Kotoko",
+    "title": "Asante Kotoko S.C.",
+    "estadio": "Kumasi",
+    "cap": 40528
+   },
+   {
+    "club": "Basake Holy Stars",
+    "title": "Ainyinase",
+    "estadio": "Ainyinase",
+    "cap": 5000
+   },
+   {
+    "club": "Bechem United",
+    "title": "Bechem United F.C.",
+    "estadio": "Bechem",
+    "cap": 5000
+   },
+   {
+    "club": "Berekum Chelsea",
+    "title": "Berekum Chelsea F.C.",
+    "estadio": "Berekum",
+    "cap": 5000
+   },
+   {
+    "club": "Bibiani Goldstars",
+    "title": "Bibiani Gold Stars F.C.",
+    "estadio": "Bibiani",
+    "cap": 7000
+   },
+   {
+    "club": "Dreams",
+    "title": "Dreams F.C.",
+    "estadio": "Dawu",
+    "cap": 5000
+   },
+   {
+    "club": "Heart of Lions",
+    "title": "Heart of Lions F.C.",
+    "estadio": "Kpando",
+    "cap": 5000
+   },
+   {
+    "club": "Hearts of Oak",
+    "title": "Accra Hearts of Oak S.C.",
+    "estadio": "Accra",
+    "cap": 40000
+   },
+   {
+    "club": "Hohoe United",
+    "title": "Hohoe",
+    "estadio": "Hohoe",
+    "cap": 2000
+   },
+   {
+    "club": "Karela United",
+    "title": "Karela United FC",
+    "estadio": "Nalerigu",
+    "cap": 1000
+   },
+   {
+    "club": "Medeama",
+    "title": "Medeama S.C.",
+    "estadio": "Tarkwa",
+    "cap": 15000
+   },
+   {
+    "club": "Nations FC",
+    "title": "Kumasi",
+    "estadio": "Kumasi",
+    "cap": 12000
+   },
+   {
+    "club": "Samartex",
+    "title": "Samartex",
+    "estadio": "Samreboi",
+    "cap": 7000
+   },
+   {
+    "club": "Vision FC",
+    "title": "Vision F.C.",
+    "estadio": "Tema",
+    "cap": 2500
+   },
+   {
+    "club": "Young Apostles FC",
+    "title": "Wenchi",
+    "estadio": "Wenchi",
+    "cap": 1000
+   }
+  ]
+ },
+ "CMR": {
+  "pais": "Cameroon",
+  "liga": "Elite One",
+  "pagina": "2024–25 Elite One",
+  "clubes": [
+   {
+    "club": "Aigle Royal de Mungo",
+    "title": "Aigle Royal de Mungo (page does not exist)",
+    "estadio": "Melong",
+    "cap": 1500
+   },
+   {
+    "club": "Bamboutos",
+    "title": "Bamboutos FC",
+    "estadio": "Mbouda",
+    "cap": 12000
+   },
+   {
+    "club": "Canon Yaoundé",
+    "title": "Canon Yaoundé",
+    "estadio": "Yaoundé",
+    "cap": 42500
+   },
+   {
+    "club": "Colombe Sportive",
+    "title": "Colombe Sportive",
+    "estadio": "Yaoundé",
+    "cap": 2000
+   },
+   {
+    "club": "Coton Sport",
+    "title": "Coton Sport FC de Garoua",
+    "estadio": "Garoua",
+    "cap": 30000
+   },
+   {
+    "club": "Dynamo de Douala",
+    "title": "Dynamo de Douala FC (page does not exist)",
+    "estadio": "Douala",
+    "cap": 39000
+   },
+   {
+    "club": "Fauve Azur Elite",
+    "title": "Fauve Azur Elite FC (page does not exist)",
+    "estadio": "Yaoundé",
+    "cap": 5000
+   },
+   {
+    "club": "Fortuna",
+    "title": "AS Fortuna",
+    "estadio": "Yaoundé",
+    "cap": 5000
+   },
+   {
+    "club": "Gazelle",
+    "title": "Gazelle FC (Cameroon) (page does not exist)",
+    "estadio": "Garoua",
+    "cap": 22000
+   },
+   {
+    "club": "Les Astres",
+    "title": "Les Astres FC",
+    "estadio": "Douala",
+    "cap": 39000
+   },
+   {
+    "club": "Panthère du Ndé",
+    "title": "Panthère du Ndé",
+    "estadio": "Bangangte",
+    "cap": 2000
+   },
+   {
+    "club": "PWD Bamenda",
+    "title": "PWD Bamenda",
+    "estadio": "Bamenda",
+    "cap": 5000
+   },
+   {
+    "club": "Stade Renard de Melong [es]",
+    "title": "Stade Renard de Melong (page does not exist)",
+    "estadio": "Melong",
+    "cap": 1500
+   },
+   {
+    "club": "Union Douala",
+    "title": "Union Douala",
+    "estadio": "Douala",
+    "cap": 39000
+   },
+   {
+    "club": "Victoria United",
+    "title": "Victoria United FC (Cameroon)",
+    "estadio": "Limbé",
+    "cap": 20000
+   },
+   {
+    "club": "Yong Sports Academy",
+    "title": "Yong Sports Academy",
+    "estadio": "Bamenda",
+    "cap": 5000
+   }
+  ]
+ },
+ "SEN": {
+  "pais": "Senegal",
+  "liga": "Senegal Premier League",
+  "pagina": null,
+  "clubes": []
+ },
+ "CIV": {
+  "pais": "Ivory Coast",
+  "liga": "Ligue 1 (Ivory Coast)",
+  "pagina": "2024–25 Ligue 1 (Ivory Coast)",
+  "clubes": [
+   {
+    "club": "AFAD",
+    "title": "Academie de Foot Amadou Diallo",
+    "estadio": "Abidjan",
+    "cap": 20000
+   },
+   {
+    "club": "Bouaké",
+    "title": "Bouaké FC",
+    "estadio": "Stade de la Paix",
+    "cap": 40000
+   },
+   {
+    "club": "Denguélé",
+    "title": "AS Denguélé",
+    "estadio": "Odienné",
+    "cap": 3000
+   },
+   {
+    "club": "Korhogo",
+    "title": "CO Korhogo",
+    "estadio": "Amadou Gon Coulibaly Stadium",
+    "cap": 20000
+   },
+   {
+    "club": "LYS Sassandra",
+    "title": "LYS Sassandra",
+    "estadio": "Abidjan",
+    "cap": 10000
+   },
+   {
+    "club": "Mimosas",
+    "title": "ASEC Mimosas",
+    "estadio": "Abidjan",
+    "cap": 10000
+   },
+   {
+    "club": "Mouna",
+    "title": "Mouna FC (page does not exist)",
+    "estadio": "Akoupé",
+    "cap": null
+   },
+   {
+    "club": "RC Abidjan",
+    "title": "RC Abidjan",
+    "estadio": "Abidjan",
+    "cap": 10000
+   },
+   {
+    "club": "San Pédro",
+    "title": "FC San Pédro",
+    "estadio": "Stade Laurent Pokou",
+    "cap": 20000
+   },
+   {
+    "club": "SOA",
+    "title": "SOA (football club)",
+    "estadio": "Yamoussoukro",
+    "cap": 20000
+   },
+   {
+    "club": "SOL",
+    "title": "SOL FC (page does not exist)",
+    "estadio": "Abidjan",
+    "cap": 10000
+   },
+   {
+    "club": "Stade d'Abidjan",
+    "title": "Stade d'Abidjan",
+    "estadio": "Abidjan",
+    "cap": 10000
+   },
+   {
+    "club": "Stella",
+    "title": "Stella Club d'Adjamé",
+    "estadio": "Abidjan",
+    "cap": 10000
+   }
+  ]
+ },
+ "COD": {
+  "pais": "DR Congo",
+  "liga": "Linafoot",
+  "pagina": "2025–26 Linafoot",
+  "clubes": [
+   {
+    "club": "1",
+    "title": "TP Mazembe",
+    "estadio": "Mazembe (Q)",
+    "cap": null
+   },
+   {
+    "club": "2",
+    "title": "FC Saint-Eloi Lupopo",
+    "estadio": "Saint-Eloi Lupopo (Q)",
+    "cap": null
+   },
+   {
+    "club": "3",
+    "title": "CS Don Bosco",
+    "estadio": "Don Bosco (Q)",
+    "cap": null
+   },
+   {
+    "club": "4",
+    "title": "AS Simba",
+    "estadio": "Simba (Q)",
+    "cap": null
+   },
+   {
+    "club": "5",
+    "title": "Blessing FC",
+    "estadio": "Blessing",
+    "cap": null
+   },
+   {
+    "club": "6",
+    "title": "Lubumbashi Sport",
+    "estadio": "Lubumbashi Sport",
+    "cap": null
+   },
+   {
+    "club": "10",
+    "title": "SM Sanga Balende",
+    "estadio": "Sanga Balende",
+    "cap": null
+   },
+   {
+    "club": "11",
+    "title": "US Tshinkunku",
+    "estadio": "Tshinkunku",
+    "cap": null
+   },
+   {
+    "club": "16",
+    "title": "US Panda B52",
+    "estadio": "Panda (R)",
+    "cap": null
+   }
+  ]
+ },
+ "ANG": {
+  "pais": "Angola",
+  "liga": "Girabola",
+  "pagina": "2025–26 Girabola",
+  "clubes": [
+   {
+    "club": "Petróleos de Luanda",
+    "title": "Atlético Petróleos de Luanda",
+    "estadio": "Luanda",
+    "cap": 50000
+   },
+   {
+    "club": "Primeiro de Agosto",
+    "title": "C.D. Primeiro de Agosto",
+    "estadio": "Luanda",
+    "cap": 20000
+   },
+   {
+    "club": "Sagrada Esperança",
+    "title": "G.D. Sagrada Esperança",
+    "estadio": "Dundo",
+    "cap": 10000
+   },
+   {
+    "club": "Interclub",
+    "title": "G.D. Interclube",
+    "estadio": "Luanda",
+    "cap": 12000
+   },
+   {
+    "club": "Bravos do Maquis",
+    "title": "F.C. Bravos do Maquis",
+    "estadio": "Luena",
+    "cap": 4300
+   },
+   {
+    "club": "C.D. Huíla",
+    "title": "C.D. Huíla",
+    "estadio": "Lubango",
+    "cap": 25000
+   },
+   {
+    "club": "Luanda City",
+    "title": "F.C. Luanda",
+    "estadio": "Luanda",
+    "cap": 20000
+   },
+   {
+    "club": "Académica do Lobito",
+    "title": "Académica Petróleos do Lobito",
+    "estadio": "Lobito",
+    "cap": 15000
+   },
+   {
+    "club": "Recreativo do Libolo",
+    "title": "C.R.D. Libolo",
+    "estadio": "Calulo",
+    "cap": 5000
+   },
+   {
+    "club": "Guelson FC",
+    "title": "Quilamba Quiaxi",
+    "estadio": "Kilamba Kiaxi",
+    "cap": 20000
+   },
+   {
+    "club": "Wiliete",
+    "title": "Wiliete S.C.",
+    "estadio": "Benguela",
+    "cap": 35000
+   },
+   {
+    "club": "Lunda Sul",
+    "title": "C.D. Lunda Sul",
+    "estadio": "Saurimo",
+    "cap": 7000
+   },
+   {
+    "club": "Kabuscorp",
+    "title": "Kabuscorp S.C.P.",
+    "estadio": "Luanda",
+    "cap": 20000
+   },
+   {
+    "club": "Redonda FC",
+    "title": "Bengo (province)",
+    "estadio": "Bengo",
+    "cap": 5000
+   },
+   {
+    "club": "São Salvador do Kongo",
+    "title": "C.D. São Salvador",
+    "estadio": "M'Banza Kongo",
+    "cap": 3500
+   }
+  ]
+ },
+ "TAN": {
+  "pais": "Tanzania",
+  "liga": "Tanzanian Premier League",
+  "pagina": "2025–26 Tanzanian Premier League",
+  "clubes": [
+   {
+    "club": "Azam",
+    "title": "Azam F.C.",
+    "estadio": "Dar es Salaam (Chamazi)",
+    "cap": 10000
+   },
+   {
+    "club": "Coastal Union",
+    "title": "Coastal Union F.C.",
+    "estadio": "Tanga",
+    "cap": 15000
+   },
+   {
+    "club": "Dodoma Jiji",
+    "title": "Dodoma Jiji FC",
+    "estadio": "Dodoma",
+    "cap": 30000
+   },
+   {
+    "club": "Fountain Gate",
+    "title": "Fountain Gate F.C",
+    "estadio": "Manyara (Babati)",
+    "cap": 10000
+   },
+   {
+    "club": "JKT Tanzania",
+    "title": "JKT Tanzania",
+    "estadio": "Dar es Salaam (Mbweni)",
+    "cap": 15000
+   },
+   {
+    "club": "KMC",
+    "title": "Kinondoni Municipal Council F.C.",
+    "estadio": "Dar es Salaam (Mwenge)",
+    "cap": 6000
+   },
+   {
+    "club": "Mashujaa",
+    "title": "Kigoma Region",
+    "estadio": "Kigoma",
+    "cap": 20000
+   },
+   {
+    "club": "Mbeya City",
+    "title": "Mbeya City F.C.",
+    "estadio": "Mbeya",
+    "cap": 20000
+   },
+   {
+    "club": "Namungo",
+    "title": "Namungo FC",
+    "estadio": "Lindi",
+    "cap": 20000
+   },
+   {
+    "club": "Pamba",
+    "title": "Pamba S.C.",
+    "estadio": "Mwanza",
+    "cap": 35000
+   },
+   {
+    "club": "Prisons",
+    "title": "Tanzania Prisons S.C",
+    "estadio": "Mbeya",
+    "cap": 20000
+   },
+   {
+    "club": "Simba",
+    "title": "Simba S.C.",
+    "estadio": "Dar es Salaam (Kariakoo)",
+    "cap": 10000
+   },
+   {
+    "club": "Singida Black Stars",
+    "title": "Singida Black Stars FC",
+    "estadio": "Singida (Mtipa)",
+    "cap": 35000
+   },
+   {
+    "club": "TRA United",
+    "title": "TRA United",
+    "estadio": "Tabora",
+    "cap": 35000
+   },
+   {
+    "club": "Young Africans",
+    "title": "Young Africans S.C.",
+    "estadio": "Dar es Salaam (Kariakoo)",
+    "cap": 60000
+   }
+  ]
  }
 }
