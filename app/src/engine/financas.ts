@@ -24,8 +24,9 @@ export function balanco(e: EntradaBalanco, precoMult = 1): Balanco {
   const demanda = ocupacao(c.reputacao, e.posicao, e.nClubes) * Math.pow(1 / precoMult, 1.4);
   const ocup = Math.max(0.15, Math.min(1, demanda));
   const bilhetes = Math.round(e.jogosCasa * c.capacidade * ocup * precoBase(c.reputacao) * precoMult * 0.22 * ef.receitaBilhete);
-  const tv = Math.round(800 + c.reputacao * 40 + (e.nClubes - e.posicao) * 60);
-  const patrocinio = Math.round((600 + Math.pow(c.reputacao / 100, 2) * 11000) * ef.receitaPatrocinio);
+  const marca = c.marca ?? 1;
+  const tv = Math.round((800 + c.reputacao * 40 + (e.nClubes - e.posicao) * 60) * marca);
+  const patrocinio = Math.round((600 + Math.pow(c.reputacao / 100, 2) * 11000) * ef.receitaPatrocinio * marca);
   const premios = Math.round(Math.max(0, (e.nClubes / 2 - e.posicao)) * 50);
   const salarios = e.elenco.reduce((a, j) => a + salarioDe(j, e.ano) * 12, 0);
   const estadio = Math.round(c.capacidade * 0.03);

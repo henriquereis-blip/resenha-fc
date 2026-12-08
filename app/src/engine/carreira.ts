@@ -17,9 +17,31 @@ import { valorDe, salarioDe } from './economia';
 export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; negocios: Negocio[]; }
 export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; iaInveste?: boolean; treinadores: Treinador[]; eventosTreinadores: EventoTreino[]; }
 
-export function novoMundo(base: BaseDados, ano = 2026, semente = 1): Mundo {
+export function novoMundo(base: BaseDados, ano = 2026, semente = 1, opcoes: { caixaInicial?: boolean } = {}): Mundo {
   const rng = createRng(semente + 7);
-  return { base: structuredClone(base), ano, historico: [], semente, treinadores: criarTreinadores(rng, base.clubes), eventosTreinadores: [] };
+  const m: Mundo = { base: structuredClone(base), ano, historico: [], semente, treinadores: criarTreinadores(rng, base.clubes), eventosTreinadores: [] };
+  if (opcoes.caixaInicial) darCaixaInicial(m);
+  return m;
+}
+
+/** Calibra o mundo novo: cada clube recebe `marca` (TV e patrocínio) para a folha inicial pesar ~62% da receita, e caixa inicial de 25% da receita.
+ *  Necessário porque as notas dos elencos reais são bem maiores que as dos elencos gerados que calibraram a economia. */
+function darCaixaInicial(m: Mundo): void {
+  const jogs = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
+  for (const l of m.base.ligas) {
+    const cs = m.base.clubes.filter((c) => c.liga === l.id).sort((a, b) => b.reputacao - a.reputacao);
+    cs.forEach((c, pos) => {
+      const elenco = c.elenco.map((id) => jogs.get(id)).filter((j): j is JogadorBase => !!j);
+      const ent = { clube: c, elenco, ano: m.ano, posicao: pos, nClubes: cs.length, jogosCasa: cs.length - 1 };
+      if (c.marca === undefined) {
+        c.marca = 1;
+        const b = balanco(ent);
+        const fixo = b.receitas.bilhetes + b.receitas.premios, variavel = b.receitas.tv + b.receitas.patrocinio;
+        c.marca = Math.max(0.4, Math.min(8, (b.despesas.salarios / 0.62 - fixo) / Math.max(1, variavel)));
+      }
+      if (c.caixa === undefined) c.caixa = Math.round(balanco(ent).receitas.total * 0.25);
+    });
+  }
 }
 
 const FORCA_POS: Pos[] = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];

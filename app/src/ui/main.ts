@@ -24,7 +24,9 @@ let J: Jogo | null = null;
 const CHAVE = 'manager-fc-save';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-const mi = (v: number) => `R$ ${(v / 1000).toFixed(1)} mi`;
+/** Só na tela: o motor está calibrado em unidades pequenas; ESCALA_R$ leva os valores para a ordem de grandeza do mundo real. */
+const ESCALA = 15;
+const mi = (v: number) => { const x = (v / 1000) * ESCALA; return `R$ ${Math.abs(x) >= 1000 ? (x / 1000).toFixed(2) + ' bi' : x.toFixed(x < 10 ? 1 : 0) + ' mi'}`; };
 const clube = (id: string) => J!.m.base.clubes.find((c) => c.id === id)!;
 const jogador = (id: string) => J!.m.base.jogadores.find((j) => j.id === id)!;
 const estrela = (n?: number) => (n === 2 ? '<span class="est2">★</span>' : n === 1 ? '<span class="est1">★</span>' : '');
@@ -38,7 +40,7 @@ let baseNome = 'fictícia';
 const sel0 = { pais: '', liga: '' };
 
 function novoJogo(seed: number, clubeId: string, nome: string): void {
-  const m = novoMundo(structuredClone(BASE), 2026, seed);
+  const m = novoMundo(structuredClone(BASE), 2026, seed, { caixaInicial: true });
   const tec = m.treinadores.find((t) => t.clube === clubeId)!; tec.humano = true; tec.nome = nome || 'Você';
   J = { m, est: iniciarTemporada(m), clube: clubeId, nome: nome || 'Você', tatica: {} };
   tela = 'home'; salvar(); desenhar();
@@ -129,7 +131,7 @@ function telaElenco(): string {
   const c = clube(J!.clube); const ano = J!.m.ano;
   const ordemPos = ['GK', 'CB', 'FB', 'DM', 'CM', 'AM', 'W', 'ST'];
   const js = c.elenco.map(jogador).sort((a, b) => ordemPos.indexOf(a.pos) - ordemPos.indexOf(b.pos) || notaGeral(b.pos, b.attrs) - notaGeral(a.pos, a.attrs));
-  const l = js.map((j) => `<div class="linha"><span>${estrela(j.estrela)} ${esc(j.nome)} <span class="tag">${j.pos}</span><span class="tag">${ano - j.nasc}a</span></span><span><b>${Math.round(notaGeral(j.pos, j.attrs))}</b> <span class="mut sm">${(salarioDe(j, ano) / 1).toFixed(0)} mil/mês · ${mi(valorDe(j, ano))}</span></span></div>${j.emprestimo ? '' : `<div class="acao"><button class="peq sec" data-acao="vender" data-id="${j.id}">Vender por ${mi(Math.round(valorDe(j, ano) * 0.9))}</button></div>`}`).join('');
+  const l = js.map((j) => `<div class="linha"><span>${estrela(j.estrela)} ${esc(j.nome)} <span class="tag">${j.pos}</span><span class="tag">${ano - j.nasc}a</span></span><span><b>${Math.round(notaGeral(j.pos, j.attrs))}</b> <span class="mut sm">${Math.round(salarioDe(j, ano) * ESCALA).toLocaleString('pt-BR')} mil/mês · ${mi(valorDe(j, ano))}</span></span></div>${j.emprestimo ? '' : `<div class="acao"><button class="peq sec" data-acao="vender" data-id="${j.id}">Vender por ${mi(Math.round(valorDe(j, ano) * 0.9))}</button></div>`}`).join('');
   return `${J!.aviso ? `<div class="card">${J!.aviso}</div>` : ''}${cabecalho()}<h2>Elenco (${js.length})</h2><div class="card">${l}</div>`;
 }
 
