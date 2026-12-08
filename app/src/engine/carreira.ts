@@ -11,16 +11,16 @@ import { premiar, atualizarEstrela, type PremiosAno } from './estrelas';
 import { janela, devolverEmprestimos, type Negocio } from './mercado';
 import { concluirObras, efeitos, iniciarObra, INVESTIMENTOS, nivelDe } from './investimentos';
 import { criarTreinadores, rodadaDeTreinadores, treinadorDoAno, type Treinador, type EventoTreino } from './treinadores';
-import { balanco, saudeFinanceira, taxaJuros, TETO_CAIXA, FRACAO_DISTRIBUIDA, type Balanco, type NivelSaude } from './financas';
+import { balanco, novoFatorSalarial, saudeFinanceira, taxaJuros, TETO_CAIXA, FRACAO_DISTRIBUIDA, type Balanco, type NivelSaude } from './financas';
 import { valorDe, salarioDe } from './economia';
 
 export interface RegistroTemporada { ano: number; campeao: string; copa: string; tabela: Linha[]; aposentados: number; novatos: number; balancos: Record<string, Balanco>; vendas: number; premios: PremiosAno; negocios: Negocio[]; }
 export interface Mundo { base: BaseDados; ano: number; historico: RegistroTemporada[]; semente: number; iaInveste?: boolean; treinadores: Treinador[]; eventosTreinadores: EventoTreino[]; }
 
-export function novoMundo(base: BaseDados, ano = 2026, semente = 1, opcoes: { caixaInicial?: boolean } = {}): Mundo {
+export function novoMundo(base: BaseDados, ano = 2026, semente = 1, opcoes: { caixaInicial?: boolean; clubeHumano?: string; situacaoHumano?: NivelSaude } = {}): Mundo {
   const rng = createRng(semente + 7);
   const m: Mundo = { base: structuredClone(base), ano, historico: [], semente, treinadores: criarTreinadores(rng, base.clubes), eventosTreinadores: [] };
-  if (opcoes.caixaInicial) darCaixaInicial(m);
+  if (opcoes.caixaInicial) darCaixaInicial(m, opcoes.clubeHumano, opcoes.situacaoHumano);
   return m;
 }
 
@@ -34,7 +34,7 @@ export const SITUACAO_INICIAL: Record<NivelSaude, { peso: number; margem: number
 };
 
 /** Dá a cada clube uma situação financeira: sorteia o nível, calibra a `marca` (TV e patrocínio) para a margem do nível e define o caixa (ou dívida). */
-function darCaixaInicial(m: Mundo): void {
+function darCaixaInicial(m: Mundo, clubeHumano?: string, situacaoHumano?: NivelSaude): void {
   const rng = createRng(m.semente * 77 + 13);
   const jogs = new Map(m.base.jogadores.map((j) => [j.id, j] as const));
   const niveis = Object.keys(SITUACAO_INICIAL) as NivelSaude[];
@@ -45,6 +45,7 @@ function darCaixaInicial(m: Mundo): void {
       const ent = { clube: c, elenco, ano: m.ano, posicao: pos, nClubes: cs.length, jogosCasa: cs.length - 1 };
       let r = rng.next(), nivel: NivelSaude = 'estavel';
       for (const n of niveis) { r -= SITUACAO_INICIAL[n].peso; if (r <= 0) { nivel = n; break; } }
+      if (clubeHumano === c.id && situacaoHumano) nivel = situacaoHumano;
       const sit = SITUACAO_INICIAL[nivel];
       if (c.marca === undefined) {
         c.marca = 1;
@@ -170,6 +171,7 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
         const alvo = ord.slice(4).sort((a, b2) => salarioDe(b2, m.ano) - salarioDe(a, m.ano))[0];
         if (alvo && !alvo.emprestimo) { c.caixa = (c.caixa ?? 0) + Math.round(valorDe(alvo, m.ano) * 0.9); c.elenco = c.elenco.filter((id) => id !== alvo.id); mapa.delete(alvo.id); contencao = 1; r.vendas++; }
       }
+      c.fatorSalarial = Math.round(novoFatorSalarial(c.fatorSalarial ?? 1, (b.resultado - juros) / Math.max(1, b.receitas.total)) * 1000) / 1000;
       c.fecho = { ano: m.ano, juros, distribuicao, contencao };
       c.saude = sn;
       let guarda = 0;

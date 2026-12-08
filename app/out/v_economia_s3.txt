@@ -1,11 +1,11 @@
 inicio: {"ruim":235,"estavel":357,"boa":267,"critica":82,"excelente":85}
-ano 2027 | caixa/receita: mediana 0.15 máx 0.72 mín -0.76 | em dívida 315 | juros 181760 | distribuído 128816 | contenções 350 | saúde {"critica":273,"ruim":212,"estavel":278,"boa":195,"excelente":68}
-ano 2028 | caixa/receita: mediana 0.21 máx 0.85 mín -0.81 | em dívida 309 | juros 206089 | distribuído 186230 | contenções 290 | saúde {"critica":220,"ruim":236,"estavel":225,"boa":216,"excelente":129}
-ano 2029 | caixa/receita: mediana 0.27 máx 0.99 mín -0.71 | em dívida 278 | juros 199904 | distribuído 332026 | contenções 188 | saúde {"critica":174,"estavel":202,"ruim":221,"boa":219,"excelente":210}
-ano 2030 | caixa/receita: mediana 0.36 máx 1.04 mín -0.69 | em dívida 250 | juros 183443 | distribuído 593048 | contenções 175 | saúde {"critica":147,"estavel":160,"excelente":292,"boa":217,"ruim":210}
-ano 2031 | caixa/receita: mediana 0.45 máx 1.09 mín -0.63 | em dívida 215 | juros 153433 | distribuído 994156 | contenções 125 | saúde {"critica":112,"boa":192,"ruim":174,"excelente":396,"estavel":152}
-ano 2032 | caixa/receita: mediana 0.58 máx 1.17 mín -0.61 | em dívida 169 | juros 120142 | distribuído 1581946 | contenções 75 | saúde {"ruim":148,"excelente":498,"critica":70,"boa":191,"estavel":119}
-ano 2033 | caixa/receita: mediana 0.67 máx 1.17 mín -0.60 | em dívida 138 | juros 85883 | distribuído 2340093 | contenções 61 | saúde {"ruim":130,"excelente":603,"critica":49,"boa":150,"estavel":94}
-ano 2034 | caixa/receita: mediana 0.74 máx 1.29 mín -0.64 | em dívida 104 | juros 55916 | distribuído 3251072 | contenções 60 | saúde {"ruim":106,"excelente":671,"boa":133,"critica":39,"estavel":77}
-ano 2035 | caixa/receita: mediana 0.80 máx 1.41 mín -0.75 | em dívida 76 | juros 36633 | distribuído 4221192 | contenções 50 | saúde {"ruim":76,"excelente":726,"critica":33,"estavel":67,"boa":124}
-ano 2036 | caixa/receita: mediana 0.85 máx 1.50 mín -0.70 | em dívida 57 | juros 24277 | distribuído 5202717 | contenções 42 | saúde {"boa":108,"excelente":773,"critica":25,"ruim":61,"estavel":59}
+ano 2027 | caixa/receita: mediana 0.15 máx 0.72 mín -0.76 | em dívida 315 | juros 181760 | distribuído 128816 | contenções 306 | saúde {"critica":139,"estavel":321,"boa":286,"ruim":186,"excelente":94}
+ano 2028 | caixa/receita: mediana 0.21 máx 0.88 mín -0.85 | em dívida 312 | juros 202540 | distribuído 183931 | contenções 209 | saúde {"critica":122,"estavel":182,"boa":316,"excelente":186,"ruim":220}
+ano 2029 | caixa/receita: mediana 0.28 máx 0.97 mín -0.69 | em dívida 279 | juros 192377 | distribuído 332571 | contenções 155 | saúde {"critica":82,"boa":279,"excelente":282,"ruim":241,"estavel":142}
+ano 2030 | caixa/receita: mediana 0.34 máx 1.04 mín -0.69 | em dívida 242 | juros 171450 | distribuído 611030 | contenções 139 | saúde {"critica":64,"boa":237,"excelente":371,"ruim":233,"estavel":121}
+ano 2031 | caixa/receita: mediana 0.44 máx 1.08 mín -0.64 | em dívida 198 | juros 142178 | distribuído 1008031 | contenções 90 | saúde {"ruim":188,"boa":214,"excelente":463,"critica":40,"estavel":121}
+ano 2032 | caixa/receita: mediana 0.58 máx 1.16 mín -0.60 | em dívida 163 | juros 107385 | distribuído 1577332 | contenções 45 | saúde {"ruim":156,"excelente":566,"critica":23,"boa":171,"estavel":110}
+ano 2033 | caixa/receita: mediana 0.68 máx 1.16 mín -0.63 | em dívida 116 | juros 78387 | distribuído 2320325 | contenções 40 | saúde {"ruim":116,"excelente":647,"critica":19,"estavel":86,"boa":158}
+ano 2034 | caixa/receita: mediana 0.75 máx 1.32 mín -0.60 | em dívida 92 | juros 55045 | distribuído 3176159 | contenções 33 | saúde {"ruim":96,"excelente":717,"boa":137,"critica":12,"estavel":64}
+ano 2035 | caixa/receita: mediana 0.81 máx 1.42 mín -0.59 | em dívida 69 | juros 29700 | distribuído 4127085 | contenções 26 | saúde {"ruim":71,"excelente":783,"boa":107,"estavel":56,"critica":9}
+ano 2036 | caixa/receita: mediana 0.88 máx 1.48 mín -0.59 | em dívida 39 | juros 14537 | distribuído 5156575 | contenções 14 | saúde {"ruim":43,"excelente":830,"boa":111,"estavel":36,"critica":6}

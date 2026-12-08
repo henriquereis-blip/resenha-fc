@@ -39,8 +39,8 @@ let BASE: BaseDados = gerarBase(1, 20, 3);
 let baseNome = 'fictícia';
 const sel0 = { pais: '', liga: '' };
 
-function novoJogo(seed: number, clubeId: string, nome: string): void {
-  const m = novoMundo(structuredClone(BASE), 2026, seed, { caixaInicial: true });
+function novoJogo(seed: number, clubeId: string, nome: string, situacao?: NivelSaude): void {
+  const m = novoMundo(structuredClone(BASE), 2026, seed, { caixaInicial: true, clubeHumano: clubeId, ...(situacao ? { situacaoHumano: situacao } : {}) });
   const tec = m.treinadores.find((t) => t.clube === clubeId)!; tec.humano = true; tec.nome = nome || 'Você';
   J = { m, est: iniciarTemporada(m), clube: clubeId, nome: nome || 'Você', tatica: {} };
   tela = 'home'; salvar(); desenhar();
@@ -127,7 +127,7 @@ function telaNovo(): string {
   const clubes = BASE.clubes.filter((c) => c.liga === sel0.liga).sort((a, b) => b.reputacao - a.reputacao);
   const op = (v: string, n: string, atual: string) => `<option value="${esc(v)}" ${v === atual ? 'selected' : ''}>${esc(n)}</option>`;
   const salvo = temSave;
-  return `<h1>Novo jogo</h1><div class="card"><div class="mut sm">Seu nome</div><input id="nome" value="Henrique"><div class="mut sm">País</div><select id="pais" data-muda="pais">${paises.map((p) => op(p.id, p.nome, sel0.pais)).join('')}</select><div class="mut sm">Divisão</div><select id="liga" data-muda="liga">${ligas.map((l) => op(l.id, `${l.nome} (${l.clubes} clubes)`, sel0.liga)).join('')}</select><div class="mut sm">Clube</div><select id="clube">${clubes.map((c) => `<option value="${c.id}">${esc(c.nome)} (rep. ${c.reputacao})</option>`).join('')}</select><button data-acao="comecar">Começar carreira</button></div>${salvo ? '<button class="sec" data-acao="continuar">Continuar jogo salvo</button>' : ''}<p class="mut sm">Base ${baseNome}: ${BASE.paises.length} países, ${BASE.ligas.length} divisões, ${BASE.clubes.length} clubes. Protótipo do motor novo.</p>`;
+  return `<h1>Novo jogo</h1><div class="card"><div class="mut sm">Seu nome</div><input id="nome" value="Henrique"><div class="mut sm">País</div><select id="pais" data-muda="pais">${paises.map((p) => op(p.id, p.nome, sel0.pais)).join('')}</select><div class="mut sm">Divisão</div><select id="liga" data-muda="liga">${ligas.map((l) => op(l.id, `${l.nome} (${l.clubes} clubes)`, sel0.liga)).join('')}</select><div class="mut sm">Clube</div><select id="clube">${clubes.map((c) => `<option value="${c.id}">${esc(c.nome)} (rep. ${c.reputacao})</option>`).join('')}</select><div class="mut sm">Situação financeira do seu clube</div><select id="sit"><option value="">Sorteada (como no mundo real)</option><option value="estavel">Estável</option><option value="critica">Em crise (desafio)</option><option value="excelente">Rico</option></select><button data-acao="comecar">Começar carreira</button></div>${salvo ? '<button class="sec" data-acao="continuar">Continuar jogo salvo</button>' : ''}<p class="mut sm">Base ${baseNome}: ${BASE.paises.length} países, ${BASE.ligas.length} divisões, ${BASE.clubes.length} clubes. Protótipo do motor novo.</p>`;
 }
 
 function telaHome(): string {
@@ -230,7 +230,7 @@ app.addEventListener('click', (ev) => {
   ev.preventDefault();
   if (el.dataset['tela']) { pegarTatica(); tela = el.dataset['tela'] as Tela; desenhar(); return; }
   const a = el.dataset['acao'];
-  if (a === 'comecar') { novoJogo(1, (document.getElementById('clube') as HTMLSelectElement).value, (document.getElementById('nome') as HTMLInputElement).value); return; }
+  if (a === 'comecar') { novoJogo(1, (document.getElementById('clube') as HTMLSelectElement).value, (document.getElementById('nome') as HTMLInputElement).value, ((document.getElementById('sit') as HTMLSelectElement).value || undefined) as NivelSaude | undefined); return; }
   if (a === 'continuar') {
     void ler(CHAVE).then((txt) => {
       const r = carregar(txt ?? '');

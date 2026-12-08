@@ -12,7 +12,7 @@ const orcamentoDe = (c: ClubeBase): number => Math.max(0, (c.caixa ?? 0) * 0.5);
 /** Índice id → jogador, válido só durante uma operação em lote (janela, devolução de empréstimos). */
 let idx: Map<string, JogadorBase> | null = null;
 const elencoDe = (m: Mundo, c: ClubeBase): JogadorBase[] => c.elenco.map((id) => (idx ? idx.get(id) : m.base.jogadores.find((j) => j.id === id))!).filter(Boolean);
-const folhaAnual = (m: Mundo, c: ClubeBase): number => elencoDe(m, c).reduce((a, j) => a + salarioDe(j, m.ano) * 12, 0);
+const folhaAnual = (m: Mundo, c: ClubeBase): number => elencoDe(m, c).reduce((a, j) => a + salarioDe(j, m.ano) * 12, 0) * (c.fatorSalarial ?? 1);
 const forcaPos = (js: JogadorBase[], pos: string): number => {
   const doPos = js.filter((j) => j.pos === pos).map((j) => notaGeral(j.pos, j.attrs)).sort((a, b) => b - a);
   return doPos[0] ?? 0;

@@ -49,7 +49,10 @@ export function saudeFinanceira(caixa: number, b: Balanco): Saude {
 /** Juros anuais sobre a dívida (caixa negativo). */
 export const taxaJuros = (caixa: number, receita: number): number => (caixa < -0.3 * receita ? 0.12 : 0.08);
 /** Reserva de caixa que o clube mantém; o que passar de 0,6x a receita anual é distribuído (40% do excedente por ano). */
-export const TETO_CAIXA = 0.6, FRACAO_DISTRIBUIDA = 0.4;
+/** Pressão salarial anual: margem acima de 4% faz a folha subir (até +12%/ano); abaixo, a folha é renegociada para baixo (até −10%/ano). */
+export const MARGEM_ALVO = 0.04;
+export const novoFatorSalarial = (atual: number, margem: number): number => Math.max(0.5, Math.min(2.5, atual * Math.max(0.9, Math.min(1.12, 1 + (margem - MARGEM_ALVO) * 1.2))));
+export const TETO_CAIXA = 0.5, FRACAO_DISTRIBUIDA = 0.4;
 
 export function balanco(e: EntradaBalanco, precoMult = e.clube.preco ?? 1): Balanco {
   const c = e.clube;
@@ -61,7 +64,7 @@ export function balanco(e: EntradaBalanco, precoMult = e.clube.preco ?? 1): Bala
   const tv = Math.round((800 + c.reputacao * 40 + (e.nClubes - e.posicao) * 60) * marca);
   const patrocinio = Math.round((600 + Math.pow(c.reputacao / 100, 2) * 11000) * ef.receitaPatrocinio * marca * (REGRAS_SAUDE[(c.saude as NivelSaude) ?? 'estavel']?.receita ?? 1));
   const premios = Math.round(Math.max(0, (e.nClubes / 2 - e.posicao)) * 50);
-  const salarios = e.elenco.reduce((a, j) => a + salarioDe(j, e.ano) * 12, 0);
+  const salarios = Math.round(e.elenco.reduce((a, j) => a + salarioDe(j, e.ano) * 12, 0) * (c.fatorSalarial ?? 1));
   const estadio = Math.round(c.capacidade * 0.03);
   const administrativo = Math.round(900 + c.reputacao * 14 + manutencaoTotal(c));
   const rt = bilhetes + tv + patrocinio + premios, dt = salarios + estadio + administrativo;
