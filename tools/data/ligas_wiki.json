@@ -2519,5 +2519,696 @@
     "cap": 50000
    }
   ]
+ },
+ "VIE": {
+  "pais": "Vietnam",
+  "liga": "V.League 1",
+  "pagina": "2025–26 V.League 1",
+  "clubes": [
+   {
+    "club": "Becamex Ho Chi Minh City",
+    "title": "Becamex HCMC FC",
+    "estadio": "Ho Chi Minh City",
+    "cap": 13035
+   },
+   {
+    "club": "Cong An Ho Chi Minh City",
+    "title": "Cong An Ho Chi Minh City FC",
+    "estadio": "Thong NhatBinh Duong[a]",
+    "cap": null
+   },
+   {
+    "club": "Dong A Thanh Hoa",
+    "title": "Dong A Thanh Hoa",
+    "estadio": "Thanh Hoa",
+    "cap": 12000
+   },
+   {
+    "club": "Haiphong FC",
+    "title": "Haiphong FC",
+    "estadio": "Haiphong",
+    "cap": 30000
+   },
+   {
+    "club": "Cong An Hanoi",
+    "title": "Cong An Hanoi FC",
+    "estadio": "Hanoi",
+    "cap": 22500
+   },
+   {
+    "club": "Hanoi FC",
+    "title": "Hanoi FC",
+    "estadio": "VL1 (2nd)",
+    "cap": null
+   },
+   {
+    "club": "The Cong-Viettel",
+    "title": "The Cong-Viettel FC",
+    "estadio": "My DinhHang Day[b]",
+    "cap": null
+   },
+   {
+    "club": "Hoang Anh Gia Lai",
+    "title": "Hoang Anh Gia Lai FC",
+    "estadio": "Gia Lai",
+    "cap": 12000
+   },
+   {
+    "club": "Hong Linh Ha Tinh",
+    "title": "Hong Linh Ha Tinh",
+    "estadio": "Ha Tinh",
+    "cap": 20000
+   },
+   {
+    "club": "Ninh Binh FC",
+    "title": "Ninh Binh FC",
+    "estadio": "Ninh Binh",
+    "cap": 25000
+   },
+   {
+    "club": "Thep Xanh Nam Dinh",
+    "title": "Thep Xanh Nam Dinh",
+    "estadio": "Thien Truong",
+    "cap": 30000
+   },
+   {
+    "club": "PVF-CAND",
+    "title": "PVF-CAND FC",
+    "estadio": "Hưng Yên",
+    "cap": 4500
+   },
+   {
+    "club": "SHB Da Nang",
+    "title": "SHB Da Nang",
+    "estadio": "Da Nang",
+    "cap": 20500
+   },
+   {
+    "club": "Song Lam Nghe An",
+    "title": "Song Lam Nghe An",
+    "estadio": "Nghe An",
+    "cap": 18000
+   }
+  ]
+ },
+ "UZB": {
+  "pais": "Uzbekistan",
+  "liga": "Uzbekistan Super League",
+  "pagina": "2025 Uzbekistan Super League",
+  "clubes": [
+   {
+    "club": "AGMK",
+    "title": "FC AGMK",
+    "estadio": "Giorgi Papava",
+    "cap": null
+   },
+   {
+    "club": "Andijon",
+    "title": "FK Andijon",
+    "estadio": "Altin Kryeziu",
+    "cap": null
+   },
+   {
+    "club": "Bukhara",
+    "title": "FC Bukhara",
+    "estadio": "Dominik Begić",
+    "cap": null
+   },
+   {
+    "club": "Bunyodkor",
+    "title": "FC Bunyodkor",
+    "estadio": "Martin Šroler",
+    "cap": null
+   },
+   {
+    "club": "Dinamo",
+    "title": "FC Dinamo Samarqand",
+    "estadio": "Jurani Ferreira",
+    "cap": null
+   },
+   {
+    "club": "Kokand 1912",
+    "title": "FC Kokand 1912",
+    "estadio": "Klejdi Daci",
+    "cap": null
+   },
+   {
+    "club": "Khorazm",
+    "title": "FC Khorazm",
+    "estadio": "Artyom Potapov",
+    "cap": null
+   },
+   {
+    "club": "Nasaf",
+    "title": "FC Nasaf",
+    "estadio": "Adenis Shala",
+    "cap": null
+   },
+   {
+    "club": "Navbahor",
+    "title": "FC Navbahor",
+    "estadio": "Guilherme Guedes",
+    "cap": null
+   },
+   {
+    "club": "Neftchi",
+    "title": "FC Neftchi Fergana",
+    "estadio": "Joel Kojo",
+    "cap": null
+   },
+   {
+    "club": "Shurtan",
+    "title": "FC Shurtan Guzar",
+    "estadio": "Daler Sharipov",
+    "cap": null
+   },
+   {
+    "club": "Sogdiana",
+    "title": "FC Sogdiana",
+    "estadio": "Rubin Hebaj",
+    "cap": null
+   },
+   {
+    "club": "Surkhon",
+    "title": "FC Surkhon",
+    "estadio": "Dzhamaldin Khodzhaniyazov",
+    "cap": null
+   }
+  ]
+ },
+ "IRQ": {
+  "pais": "Iraq",
+  "liga": "Iraq Stars League",
+  "pagina": "2025–26 Iraq Stars League",
+  "clubes": [
+   {
+    "club": "Al-Gharraf",
+    "title": "Al-Gharraf SC",
+    "estadio": "Qahtan Chathir",
+    "cap": 20000
+   },
+   {
+    "club": "Al-Kahrabaa",
+    "title": "Al-Kahrabaa SC",
+    "estadio": "Hassan Ahmed",
+    "cap": 15443
+   },
+   {
+    "club": "Al-Karkh",
+    "title": "Al-Karkh SC",
+    "estadio": "Ayman Hakeem",
+    "cap": 5150
+   },
+   {
+    "club": "Al-Karma",
+    "title": "Al-Karma SC",
+    "estadio": "Moamen Soliman",
+    "cap": 6000
+   },
+   {
+    "club": "Al-Minaa",
+    "title": "Al-Minaa SC",
+    "estadio": "Hussein Abdul-Wahed",
+    "cap": 30000
+   },
+   {
+    "club": "Al-Mosul",
+    "title": "Al-Mosul SC",
+    "estadio": "Haitham Al-Shboul",
+    "cap": 22800
+   },
+   {
+    "club": "Al-Naft",
+    "title": "Al-Naft SC",
+    "estadio": "Adel Nima",
+    "cap": 5150
+   },
+   {
+    "club": "Al-Najaf",
+    "title": "Al-Najaf SC",
+    "estadio": "Samer Saeed",
+    "cap": 30000
+   },
+   {
+    "club": "Al-Qasim",
+    "title": "Al-Qasim SC",
+    "estadio": "Hassan Hadi",
+    "cap": 30000
+   },
+   {
+    "club": "Al-Quwa Al-Jawiya",
+    "title": "Al-Quwa Al-Jawiya",
+    "estadio": "Rashid Jaber",
+    "cap": 35700
+   },
+   {
+    "club": "Al-Shorta",
+    "title": "Al-Shorta SC",
+    "estadio": "Ahmed Salah",
+    "cap": 10089
+   },
+   {
+    "club": "Al-Talaba",
+    "title": "Al-Talaba SC",
+    "estadio": "Alireza Mansourian",
+    "cap": 32000
+   },
+   {
+    "club": "Al-Zawraa",
+    "title": "Al-Zawraa SC",
+    "estadio": "Luay Salah",
+    "cap": 15443
+   },
+   {
+    "club": "Amanat Baghdad",
+    "title": "Amanat Baghdad SC",
+    "estadio": "Wissam Talib",
+    "cap": 32000
+   },
+   {
+    "club": "Diyala",
+    "title": "Diyala SC",
+    "estadio": "Yamen Zelfani",
+    "cap": 10000
+   },
+   {
+    "club": "Duhok",
+    "title": "Duhok SC",
+    "estadio": "Ahmed Khalaf",
+    "cap": 22800
+   },
+   {
+    "club": "Erbil",
+    "title": "Erbil SC",
+    "estadio": "Basim Qasim",
+    "cap": 25000
+   },
+   {
+    "club": "Naft Maysan",
+    "title": "Naft Maysan SC",
+    "estadio": "Ali Abdul-Jabbar",
+    "cap": 25000
+   },
+   {
+    "club": "Newroz",
+    "title": "Newroz SC",
+    "estadio": "Wali Kareem",
+    "cap": 14500
+   },
+   {
+    "club": "Zakho",
+    "title": "Zakho SC",
+    "estadio": "Abdul-Ghani Shahad",
+    "cap": 20000
+   }
+  ]
+ },
+ "JOR": {
+  "pais": "Jordan",
+  "liga": "Jordanian Pro League",
+  "pagina": "2025–26 Jordanian Pro League",
+  "clubes": [
+   {
+    "club": "Al-Ahli",
+    "title": "Al-Ahli SC (Amman)",
+    "estadio": "Amman",
+    "cap": 6000
+   },
+   {
+    "club": "Al-Baqa'a",
+    "title": "Al-Baqa'a SC",
+    "estadio": "Ain Al-Basha, Balqa Governorate",
+    "cap": 6000
+   },
+   {
+    "club": "Al-Faisaly",
+    "title": "Al-Faisaly SC",
+    "estadio": "Amman",
+    "cap": 18000
+   },
+   {
+    "club": "Al-Hussein",
+    "title": "Al-Hussein SC (Irbid)",
+    "estadio": "Irbid",
+    "cap": 12000
+   },
+   {
+    "club": "Al-Jazeera",
+    "title": "Al-Jazeera SC (Amman)",
+    "estadio": "Amman",
+    "cap": 18000
+   },
+   {
+    "club": "Al-Ramtha",
+    "title": "Al-Ramtha SC",
+    "estadio": "Ar-Ramtha",
+    "cap": 12000
+   },
+   {
+    "club": "Al-Salt",
+    "title": "Al-Salt SC",
+    "estadio": "Prince Hussein Bin Abdullah II Stadium",
+    "cap": 7500
+   },
+   {
+    "club": "Al-Sarhan",
+    "title": "Al-Sarhan SC",
+    "estadio": "Badiah Gharbiyah, Mafraq",
+    "cap": 12000
+   },
+   {
+    "club": "Al-Wehdat",
+    "title": "Al-Wehdat SC",
+    "estadio": "Amman",
+    "cap": 14000
+   },
+   {
+    "club": "Shabab Al-Ordon",
+    "title": "Shabab Al-Ordon SC",
+    "estadio": "Amman",
+    "cap": 14000
+   }
+  ]
+ },
+ "ALG": {
+  "pais": "Algeria",
+  "liga": "Algerian Ligue Professionnelle 1",
+  "pagina": "2025–26 Algerian Ligue Professionnelle 1",
+  "clubes": [
+   {
+    "club": "ASO Chlef",
+    "title": "ASO Chlef",
+    "estadio": "Chlef",
+    "cap": 18000
+   },
+   {
+    "club": "CR Belouizdad",
+    "title": "CR Belouizdad",
+    "estadio": "Algiers",
+    "cap": 40000
+   },
+   {
+    "club": "CS Constantine",
+    "title": "CS Constantine",
+    "estadio": "Constantine",
+    "cap": 22968
+   },
+   {
+    "club": "ES Mostaganem",
+    "title": "ES Mostaganem",
+    "estadio": "Mostaganem",
+    "cap": 18000
+   },
+   {
+    "club": "ES Sétif",
+    "title": "ES Sétif",
+    "estadio": "Sétif",
+    "cap": 25000
+   },
+   {
+    "club": "JS Kabylie",
+    "title": "JS Kabylie",
+    "estadio": "Tizi Ouzou",
+    "cap": 50766
+   },
+   {
+    "club": "JS Saoura",
+    "title": "JS Saoura",
+    "estadio": "Béchar",
+    "cap": 20000
+   },
+   {
+    "club": "MB Rouissat",
+    "title": "MB Rouissat",
+    "estadio": "Rouissat",
+    "cap": 18000
+   },
+   {
+    "club": "MC Alger",
+    "title": "MC Alger",
+    "estadio": "Algiers",
+    "cap": 40000
+   },
+   {
+    "club": "MC El Bayadh",
+    "title": "MC El Bayadh",
+    "estadio": "El Bayadh",
+    "cap": 15000
+   },
+   {
+    "club": "MC Oran",
+    "title": "MC Oran",
+    "estadio": "Oran",
+    "cap": 40143
+   },
+   {
+    "club": "Olympique Akbou",
+    "title": "Olympique Akbou",
+    "estadio": "Akbou",
+    "cap": 17500
+   },
+   {
+    "club": "Paradou AC",
+    "title": "Paradou AC",
+    "estadio": "Algiers",
+    "cap": 10000
+   },
+   {
+    "club": "USM Alger",
+    "title": "USM Alger",
+    "estadio": "Algiers",
+    "cap": 64000
+   },
+   {
+    "club": "USM Khenchela",
+    "title": "USM Khenchela",
+    "estadio": "Khenchela",
+    "cap": 8000
+   }
+  ]
+ },
+ "TUN": {
+  "pais": "Tunisia",
+  "liga": "Tunisian Ligue Professionnelle 1",
+  "pagina": "2025–26 Tunisian Ligue Professionnelle 1",
+  "clubes": [
+   {
+    "club": "AS Gabès",
+    "title": "AS Gabès",
+    "estadio": "Gabès",
+    "cap": 15000
+   },
+   {
+    "club": "AS Soliman",
+    "title": "AS Soliman",
+    "estadio": "Soliman",
+    "cap": 3000
+   },
+   {
+    "club": "Club Africain",
+    "title": "Club Africain",
+    "estadio": "Tunis (Bab Jedid)",
+    "cap": 65000
+   },
+   {
+    "club": "CA Bizertin",
+    "title": "CA Bizertin",
+    "estadio": "Bizerte",
+    "cap": 20000
+   },
+   {
+    "club": "CS Sfaxien",
+    "title": "CS Sfaxien",
+    "estadio": "Sfax",
+    "cap": 12600
+   },
+   {
+    "club": "ES Métlaoui",
+    "title": "ES Métlaoui",
+    "estadio": "Métlaoui",
+    "cap": 4000
+   },
+   {
+    "club": "Étoile du Sahel",
+    "title": "Étoile Sportive du Sahel",
+    "estadio": "Sousse",
+    "cap": 40000
+   },
+   {
+    "club": "Espérance de Tunis",
+    "title": "Espérance Sportive de Tunis",
+    "estadio": "Tunis (Bab Souika)",
+    "cap": 65000
+   },
+   {
+    "club": "ES Zarzis",
+    "title": "ES Zarzis",
+    "estadio": "Zarzis",
+    "cap": 10000
+   },
+   {
+    "club": "JS Kairouan",
+    "title": "JS Kairouan",
+    "estadio": "Kairouan",
+    "cap": 5000
+   },
+   {
+    "club": "JS El Omrane",
+    "title": "JS El Omrane",
+    "estadio": "Tunis (El Omrane)",
+    "cap": 18000
+   },
+   {
+    "club": "Olympique Béja",
+    "title": "Olympique Béja",
+    "estadio": "Béja",
+    "cap": 15000
+   },
+   {
+    "club": "Stade Tunisien",
+    "title": "Stade Tunisien",
+    "estadio": "Tunis (Le Bardo)",
+    "cap": 11000
+   },
+   {
+    "club": "US Ben Guerdane",
+    "title": "US Ben Guerdane",
+    "estadio": "Ben Guerdane",
+    "cap": 10000
+   },
+   {
+    "club": "US Monastir",
+    "title": "US Monastir (football)",
+    "estadio": "Monastir",
+    "cap": 20000
+   }
+  ]
+ },
+ "NGA": {
+  "pais": "Nigeria",
+  "liga": "Nigeria Premier Football League",
+  "pagina": "2025–26 Nigeria Premier Football League",
+  "clubes": [
+   {
+    "club": "Abia Warriors",
+    "title": "Abia Warriors F.C.",
+    "estadio": "Owu",
+    "cap": 5000
+   },
+   {
+    "club": "Barau",
+    "title": "Barau FC",
+    "estadio": "Cone sport",
+    "cap": 16000
+   },
+   {
+    "club": "Bayelsa United",
+    "title": "Bayelsa United F.C.",
+    "estadio": "Yenagoa",
+    "cap": null
+   },
+   {
+    "club": "Bendel Insurance",
+    "title": "Bendel Insurance F.C.",
+    "estadio": "Fourteen",
+    "cap": 12000
+   },
+   {
+    "club": "El-Kanemi Warriors",
+    "title": "El-Kanemi Warriors",
+    "estadio": "Maiduguri",
+    "cap": 10000
+   },
+   {
+    "club": "Enugu Rangers",
+    "title": "Enugu Rangers",
+    "estadio": "Cone sport",
+    "cap": 22000
+   },
+   {
+    "club": "Enyimba",
+    "title": "Enyimba F.C.",
+    "estadio": "joma",
+    "cap": 16000
+   },
+   {
+    "club": "Ikorodu City",
+    "title": "Ikorodu City F.C.",
+    "estadio": "CF moto",
+    "cap": 10000
+   },
+   {
+    "club": "Kano Pillars",
+    "title": "Kano Pillars F.C.",
+    "estadio": "AO",
+    "cap": 16000
+   },
+   {
+    "club": "Katsina United",
+    "title": "Katsina United F.C.",
+    "estadio": "S sport",
+    "cap": 35000
+   },
+   {
+    "club": "Kun Khalifat",
+    "title": "Kun Khalifat FC",
+    "estadio": "Adidas",
+    "cap": 10000
+   },
+   {
+    "club": "Kwara United",
+    "title": "Kwara United F.C.",
+    "estadio": "Owu",
+    "cap": 18000
+   },
+   {
+    "club": "Nasarawa United",
+    "title": "Nasarawa United F.C.",
+    "estadio": "Elite king sport",
+    "cap": 10000
+   },
+   {
+    "club": "Niger Tornadoes",
+    "title": "Niger Tornadoes F.C.",
+    "estadio": "Ammaz",
+    "cap": 5000
+   },
+   {
+    "club": "Plateau United",
+    "title": "Plateau United F.C.",
+    "estadio": "Cone sport",
+    "cap": 44000
+   },
+   {
+    "club": "Remo Stars",
+    "title": "Remo Stars F.C.",
+    "estadio": "Dexie",
+    "cap": 10000
+   },
+   {
+    "club": "Rivers United",
+    "title": "Rivers United F.C.",
+    "estadio": "Owu",
+    "cap": 40000
+   },
+   {
+    "club": "Shooting Stars",
+    "title": "Shooting Stars S.C.",
+    "estadio": "Pavelet",
+    "cap": 15000
+   },
+   {
+    "club": "Warri Wolves",
+    "title": "Warri Wolves F.C.",
+    "estadio": "Tico",
+    "cap": 10000
+   },
+   {
+    "club": "Wikki Tourists",
+    "title": "Wikki Tourists F.C.",
+    "estadio": "M sports",
+    "cap": 11000
+   }
+  ]
  }
 }
