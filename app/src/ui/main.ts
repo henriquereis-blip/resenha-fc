@@ -16,7 +16,7 @@ import { ordenar } from '../engine/liga';
 import type { Estilo, Marcacao, Tatica } from '../engine/types';
 
 type Tela = 'mercado' | 'vivo' | 'convites' | 'novo' | 'home' | 'elenco' | 'tabela' | 'clube' | 'mundo' | 'jogo';
-interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; semClube?: boolean; confirmaDem?: boolean; vivo?: Vivo; merc?: { pos: string; ordem: string; pais: string }; }
+interface Jogo { m: Mundo; est: EstadoTemporada; clube: string; nome: string; tatica: Partial<Tatica>; ultimo?: JogoDaRodada; aviso?: string; semClube?: boolean; confirmaDem?: boolean; vivo?: Vivo; sim?: { rodada: number; total: number; parar: boolean; fechar: boolean }; merc?: { pos: string; ordem: string; pais: string }; }
 interface Vivo { pausa: number; iv: { minuto: number; acoes: Acao[] }[]; estilo: string; marc: string; fora: string[]; }
 const app = document.getElementById('app')!;
 let tela: Tela = 'novo';
@@ -81,6 +81,30 @@ function telaVivo(): string {
   const controles = fim ? `<button data-acao="vivo-fim">Ver resultado final</button>` : `<h2>Mudanças</h2><div class="card"><div class="mut sm">Estilo</div>${sel('v-estilo', v.estilo, ESTILOS)}<div class="mut sm">Marcação</div>${sel('v-marc', v.marc, MARCS)}<div class="mut sm">Substituição (opcional)</div><select id="v-sai"><option value="">— sai —</option>${noCampo.filter((p) => p.pos !== 'GK').map((p) => `<option value="${p.id}">${esc(p.nome)} (${p.pos})</option>`).join('')}</select><select id="v-entra"><option value="">— entra —</option>${banco.map((p) => `<option value="${p.id}">${esc(p.nome)} (${p.pos})</option>`).join('')}</select></div><button data-acao="vivo-segue">${rotulo}</button>`;
   const topo = v.pausa === 0 ? `<div class="card"><b>${esc(jg.casa.nome)} x ${esc(jg.fora.nome)}</b><div class="mut sm">Pré-jogo · adversário: ${esc(adv.nome)}</div></div>` : `<div class="card"><div class="mut sm">${fim ? 'Fim de jogo' : `${v.pausa}'`}</div><b>${esc(jg.casa.nome)} ${fim ? r.placar[0] : gc} × ${fim ? r.placar[1] : gf} ${esc(jg.fora.nome)}</b></div>`;
   return `${cabecalho()}${topo}${controles}<h2>Lances</h2><div class="card">${lista}</div>`;
+}
+
+/** Simula as rodadas restantes em fatias (a tela não congela) com progresso e botão Parar. `fechar`: encerra a temporada ao final. */
+function simular(fechar: boolean): void {
+  const jg = J!; jg.sim = { rodada: jg.est.rodada, total: jg.est.totalRodadas, parar: false, fechar };
+  desenhar();
+  const passo = (): void => {
+    const sim = jg.sim; if (!sim) return;
+    if (sim.parar || temporadaAcabou(jg.est)) {
+      jg.sim = undefined;
+      if (!sim.parar && sim.fechar) { encerrarTemporada(jg.m, jg.est); jg.est = iniciarTemporada(jg.m); jg.aviso = `Temporada ${jg.m.ano - 1} passou sem você. Veja os novos convites.`; }
+      else jg.aviso = sim.parar ? `Simulação parada na rodada ${jg.est.rodada}.` : 'Temporada simulada. Feche a temporada para ver o resultado.';
+      salvar(); desenhar(); return;
+    }
+    jogarRodada(jg.m, jg.est, jg.semClube ? {} : { [jg.clube]: jg.tatica });
+    sim.rodada = jg.est.rodada; desenhar();
+    setTimeout(passo, 0);
+  };
+  setTimeout(passo, 20);
+}
+
+function telaSim(): string {
+  const s = J!.sim!; const pct = Math.round((s.rodada / Math.max(1, s.total)) * 100);
+  return `<h1>Simulando o mundo</h1><div class="card"><div>Temporada ${J!.m.ano} · rodada ${s.rodada} de ${s.total}</div><div class="barra"><div style="width:${pct}%"></div></div><div class="mut sm">${J!.m.base.ligas.length} divisões, ${J!.m.base.clubes.length} clubes jogando ao mesmo tempo.</div></div><button class="sec" data-acao="parar-sim">Parar</button>`;
 }
 
 function ligaDoClube() { const c = clube(J!.clube); return J!.est.ligas.find((l) => l.clubes.includes(c.id))!; }
@@ -176,7 +200,7 @@ function nav(): string {
 }
 
 function desenhar(): void {
-  const corpo = tela === 'novo' || !J ? telaNovo() : tela === 'vivo' && J.vivo ? telaVivo() : J.semClube && tela !== 'mundo' ? telaConvites() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'mercado' ? telaMercado() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
+  const corpo = tela === 'novo' || !J ? telaNovo() : J.sim ? telaSim() : tela === 'vivo' && J.vivo ? telaVivo() : J.semClube && tela !== 'mundo' ? telaConvites() : tela === 'home' ? telaHome() : tela === 'jogo' ? telaJogo() : tela === 'elenco' ? telaElenco() : tela === 'mercado' ? telaMercado() : tela === 'tabela' ? telaTabela() : tela === 'clube' ? telaClube() : telaMundo();
   app.innerHTML = corpo + (J && tela !== 'novo' ? nav() : '');
 }
 
@@ -211,7 +235,8 @@ app.addEventListener('click', (ev) => {
   if (!J) return;
   pegarTatica();
   if (a === 'rodada') { const r = jogarRodada(J.m, J.est, { [J.clube]: J.tatica }); J.ultimo = r.find((x) => x.jogo.casa === J!.clube || x.jogo.fora === J!.clube); J.aviso = ''; tela = J.ultimo ? 'jogo' : 'home'; salvar(); }
-  else if (a === 'ate-fim') { while (!temporadaAcabou(J.est)) jogarRodada(J.m, J.est, { [J.clube]: J.tatica }); J.aviso = 'Temporada simulada. Feche a temporada para ver o resultado.'; }
+  else if (a === 'ate-fim') { simular(false); return; }
+  else if (a === 'parar-sim') { if (J.sim) J.sim.parar = true; return; }
   else if (a === 'fechar') {
     const reg = encerrarTemporada(J.m, J.est);
     const meu = reg.find((r) => r.tabela.some((l) => l.id === J!.clube))!; const pos = meu.tabela.findIndex((l) => l.id === J!.clube) + 1;
@@ -260,11 +285,7 @@ app.addEventListener('click', (ev) => {
   else if (a === 'aceitar') {
     if (aceitarConvite(J.m.treinadores, humano().id, el.dataset['id']!, J.m.base.clubes, posicoesUltimas())) { J.clube = el.dataset['id']!; J.semClube = false; J.tatica = {}; J.aviso = `Você assumiu o ${clube(J.clube).nome}.`; tela = 'home'; salvar(); }
   }
-  else if (a === 'esperar') {
-    while (!temporadaAcabou(J.est)) jogarRodada(J.m, J.est, {});
-    encerrarTemporada(J.m, J.est); J.est = iniciarTemporada(J.m);
-    J.aviso = `Temporada ${J.m.ano - 1} passou sem você. Veja os novos convites.`; salvar();
-  }
+  else if (a === 'esperar') { simular(true); return; }
   else if (a === 'obra') { const r = iniciarObra(clube(J.clube), el.dataset['id']!, J.m.ano); J.aviso = r.ok ? 'Obra iniciada.' : r.motivo; }
   desenhar();
 });
