@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Manager FC</string>
+    <string name="title_activity_main">Manager FC</string>
+    <string name="package_name">app.managerfc.dev</string>
+    <string name="custom_url_scheme">app.managerfc.dev</string>
+</resources>
