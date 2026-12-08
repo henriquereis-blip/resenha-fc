@@ -172,7 +172,12 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
         if (alvo && !alvo.emprestimo) { c.caixa = (c.caixa ?? 0) + Math.round(valorDe(alvo, m.ano) * 0.9); c.elenco = c.elenco.filter((id) => id !== alvo.id); mapa.delete(alvo.id); contencao = 1; r.vendas++; }
       }
       c.fatorSalarial = Math.round(novoFatorSalarial(c.fatorSalarial ?? 1, (b.resultado - juros) / Math.max(1, b.receitas.total)) * 1000) / 1000;
-      c.fecho = { ano: m.ano, juros, distribuicao, contencao };
+      /* choques: patrocinador sai (−18% de TV/patrocínio) ou contrato bom entra (+15%) */
+      let evento: string | undefined;
+      const sorte = rng.next();
+      if (sorte < 0.035) { c.marca = Math.max(0.3, (c.marca ?? 1) * 0.82); evento = 'Perdeu um patrocinador importante.'; }
+      else if (sorte > 0.97) { c.marca = Math.min(8, (c.marca ?? 1) * 1.15); evento = 'Fechou um contrato de patrocínio melhor.'; }
+      c.fecho = { ano: m.ano, juros, distribuicao, contencao, ...(evento ? { evento } : {}) };
       c.saude = sn;
       let guarda = 0;
       while ((c.caixa ?? 0) < -b.receitas.total * 0.6 && c.elenco.length > 18 && guarda++ < 3) {
@@ -226,8 +231,8 @@ export function encerrarTemporada(m: Mundo, est: EstadoTemporada, onProgresso?: 
         if (!rs || !ri) continue;
         const n = Math.min(sup.rebaixados, inf.promovidos || sup.rebaixados);
         const caem = rs.tabela.slice(-n).map((l) => l.id), sobem = ri.tabela.slice(0, n).map((l) => l.id);
-        for (const id of caem) clubePorId.get(id)!.liga = inf.id;
-        for (const id of sobem) clubePorId.get(id)!.liga = sup.id;
+        for (const id of caem) { const c = clubePorId.get(id)!; c.liga = inf.id; c.marca = Math.max(0.3, (c.marca ?? 1) * 0.75); c.fecho = { ...(c.fecho ?? { ano: m.ano, juros: 0, distribuicao: 0, contencao: 0 }), evento: 'Rebaixado: receita de TV e patrocínio cai 25%.' }; }
+        for (const id of sobem) { const c = clubePorId.get(id)!; c.liga = sup.id; c.marca = Math.min(8, (c.marca ?? 1) * 1.2); c.fecho = { ...(c.fecho ?? { ano: m.ano, juros: 0, distribuicao: 0, contencao: 0 }), evento: 'Promovido: receita de TV e patrocínio sobe 20%.' }; }
       }
     }
   }

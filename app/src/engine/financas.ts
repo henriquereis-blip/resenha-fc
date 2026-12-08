@@ -52,7 +52,7 @@ export const taxaJuros = (caixa: number, receita: number): number => (caixa < -0
 /** Pressão salarial anual: margem acima de 4% faz a folha subir (até +12%/ano); abaixo, a folha é renegociada para baixo (até −10%/ano). */
 export const MARGEM_ALVO = 0.04;
 export const novoFatorSalarial = (atual: number, margem: number): number => Math.max(0.5, Math.min(2.5, atual * Math.max(0.9, Math.min(1.12, 1 + (margem - MARGEM_ALVO) * 1.2))));
-export const TETO_CAIXA = 0.5, FRACAO_DISTRIBUIDA = 0.4;
+export const TETO_CAIXA = 0.35, FRACAO_DISTRIBUIDA = 0.4;
 
 export function balanco(e: EntradaBalanco, precoMult = e.clube.preco ?? 1): Balanco {
   const c = e.clube;
