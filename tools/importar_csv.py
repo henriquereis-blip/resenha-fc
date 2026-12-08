@@ -24,6 +24,25 @@ def pos(p):
     if g == 'ATA': return 'W' if 'Wing' in s else 'ST'
     return 'CM'
 
+import re, colorsys
+PRE = {'associação','associacao','sociedade','esportiva','esporte','clube','club','de','do','da','regatas','football','futebol','sport','sporting','atlético','s.a.f.','saf','fc','cf','ac','as','afc','sc','ec','cd','ca','real'} - {'atlético','sporting','real','sport'}
+SUF = {'futebol','clube','club','fc','cf','football','foot','ball','foot-ball','de','fútbol','futbol','sad','s.a.d.','s.a.f.','saf','esporte','sociedade','anónima','desportiva','esportivo'}
+OVR_NOME = {'Sport Club Corinthians Paulista': 'Corinthians', 'S. A. F. Botafogo': 'Botafogo', 'Sport Club Internacional': 'Internacional', 'Grêmio Foot-Ball Porto Alegrense': 'Grêmio', 'Atlético Paranaense': 'Athletico-PR', 'Mirasol': 'Mirassol', 'Atlético Mineiro': 'Atlético-MG'}
+def curto(n):
+    if n in OVR_NOME: return OVR_NOME[n]
+    p = n.split()
+    while len(p) > 1 and p[0].lower() in PRE: p = p[1:]
+    while len(p) > 1 and p[-1].lower() in SUF: p = p[:-1]
+    return ' '.join(p)
+
+def cor(h, k):
+    r, g, b = colorsys.hls_to_rgb(((h >> k) % 360) / 360, 0.38, 0.65)
+    return '#%02x%02x%02x' % (int(r * 255), int(g * 255), int(b * 255))
+
+CORES_REAIS = {}
+for m_ in re.finditer(r"\['([^']+)','[A-Z0-9]+',\d+,\d+,'(#[0-9a-fA-F]{6})','(#[0-9a-fA-F]{6})'", open('data.js', encoding='utf-8').read()):
+    CORES_REAIS[m_.group(1)] = [m_.group(2), m_.group(3)]
+
 def fnum(x, d=0):
     try: return float(x)
     except: return d
@@ -53,7 +72,6 @@ for lid, cs in validos.items():
         v = max(fnum(c['valor_elenco_eur']), 1e6)
         rep = int(max(25, min(95, 22 + 13 * math.log10(v / 1e6) * 1.35)))
         h = int(hashlib.md5(c['clube'].encode()).hexdigest(), 16)
-        cor = lambda k: '#%06x' % ((h >> k) & 0xFFFFFF)
         elenco = sorted(jog_por_clube[c['clube_id']], key=lambda p: -fnum(p['overall']))[:26]
         ids = []
         for p in elenco:
@@ -61,6 +79,6 @@ for lid, cs in validos.items():
             jid = 'p' + p['player_id']
             jogs[jid] = {'id': jid, 'nome': p['nome'], 'nasc': 2026 - int(idade), 'pos': pos(p), 'nacao': p['nacionalidade'][:3].upper(), 'ovr': ovr, 'potencial': int(pot)}
             ids.append(jid)
-        clubes.append({'id': 'c' + c['clube_id'], 'nome': c['clube'], 'sigla': ''.join(w[0] for w in c['clube'].split()[:3]).upper().ljust(3, 'X')[:3], 'pais': pid, 'liga': lid, 'cores': ['#%06x' % (h & 0xFFFFFF), '#ffffff'], 'estadio': c['estadio'] or 'Estádio', 'capacidade': int(max(3000, fnum(c['capacidade'], 15000))), 'reputacao': rep, 'elenco': ids})
+        clubes.append({'id': 'c' + c['clube_id'], 'nome': curto(c['clube']), 'sigla': (re.sub(r'[^A-Za-zÀ-ÿ]', '', curto(c['clube']))[:3] or 'XXX').upper(), 'pais': pid, 'liga': lid, 'cores': CORES_REAIS.get(curto(c['clube']), [cor(h, 0), '#f2f2f2' if (h >> 9) % 2 else cor(h, 11)]), 'estadio': c['estadio'] or 'Estádio', 'capacidade': int(max(3000, fnum(c['capacidade'], 15000))), 'reputacao': rep, 'elenco': ids})
 json.dump({'versao': 1, 'nome': 'Base DEV (so teste; nao comercial)', 'paises': [{'id': k, 'nome': v} for k, v in paises.items()], 'ligas': ligas, 'clubes': clubes, 'jogadores': list(jogs.values())}, open('/tmp/base_dev_raw.json', 'w'), ensure_ascii=False)
 print(len(paises), 'paises', len(ligas), 'ligas', len(clubes), 'clubes', len(jogs), 'jogadores')

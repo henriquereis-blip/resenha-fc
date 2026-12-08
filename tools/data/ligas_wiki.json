@@ -2064,5 +2064,187 @@
     "cap": 21872
    }
   ]
+ },
+ "UAE": {
+  "pais": "United Arab Emirates",
+  "liga": "UAE Pro League",
+  "pagina": "2025–26 UAE Pro League",
+  "clubes": [
+   {
+    "club": "Ajman",
+    "title": "Ajman Club",
+    "estadio": "Goran Tufegdžić",
+    "cap": null
+   },
+   {
+    "club": "Al Ain",
+    "title": "Al Ain FC",
+    "estadio": "Vladimir Ivić",
+    "cap": null
+   },
+   {
+    "club": "Al Bataeh",
+    "title": "Al Bataeh Club",
+    "estadio": "Farhad Majidi",
+    "cap": null
+   },
+   {
+    "club": "Al Dhafra",
+    "title": "Al Dhafra FC",
+    "estadio": "Željko Petrović",
+    "cap": null
+   },
+   {
+    "club": "Al Jazira",
+    "title": "Al Jazira Club",
+    "estadio": "Marino Pušić",
+    "cap": null
+   },
+   {
+    "club": "Al-Nasr",
+    "title": "Al-Nasr SC (Dubai)",
+    "estadio": "Slaviša Jokanović",
+    "cap": null
+   },
+   {
+    "club": "Al Wahda",
+    "title": "Al Wahda FC",
+    "estadio": "Darko Milanič",
+    "cap": null
+   },
+   {
+    "club": "Al Wasl",
+    "title": "Al Wasl F.C.",
+    "estadio": "Rui Vitória",
+    "cap": null
+   },
+   {
+    "club": "Baniyas",
+    "title": "Baniyas Club",
+    "estadio": "Daniel Isăilă",
+    "cap": null
+   },
+   {
+    "club": "Dibba",
+    "title": "Dibba FC",
+    "estadio": "Abdullah Mesfer",
+    "cap": null
+   },
+   {
+    "club": "Kalba",
+    "title": "Kalba FC",
+    "estadio": "Ghazi Fahad",
+    "cap": null
+   },
+   {
+    "club": "Khor Fakkan",
+    "title": "Khor Fakkan Club",
+    "estadio": "Damir Krznar",
+    "cap": null
+   },
+   {
+    "club": "Shabab Al Ahli",
+    "title": "Shabab Al Ahli Club",
+    "estadio": "Paulo Sousa",
+    "cap": null
+   },
+   {
+    "club": "Sharjah",
+    "title": "Sharjah FC",
+    "estadio": "José Morais",
+    "cap": null
+   }
+  ]
+ },
+ "IND": {
+  "pais": "India",
+  "liga": "Indian Super League",
+  "pagina": "2025–26 Indian Super League",
+  "clubes": [
+   {
+    "club": "Bengaluru",
+    "title": "Bengaluru FC",
+    "estadio": "Sree Kanteerava Stadium",
+    "cap": 25810
+   },
+   {
+    "club": "Chennaiyin",
+    "title": "Chennaiyin FC",
+    "estadio": "Chennai",
+    "cap": 40000
+   },
+   {
+    "club": "Delhi",
+    "title": "SC Delhi",
+    "estadio": "New Delhi",
+    "cap": 60254
+   },
+   {
+    "club": "East Bengal",
+    "title": "East Bengal FC",
+    "estadio": "Kolkata",
+    "cap": 85000
+   },
+   {
+    "club": "Goa",
+    "title": "FC Goa",
+    "estadio": "Margao",
+    "cap": 19000
+   },
+   {
+    "club": "Inter Kashi{{cite web|title=AIFF roll out tentative ISL 2025–26 fixtures |date=27 January 2026 |url=https://khelnow.com/football/indian-football-isl-tentative-fixtures-202601 |website=khelnow.com |access-date=29 January 2026}}</ref><ref>{{cite web|title=Inter Kashi announces new international-level football stadium in Varanasi, Uttar Pradesh |date=6 January 2026 |url=https://sportstar.thehindu.com/football/indian-football/inter-kashi-new-international-level-football-stadium-varanasi-uttar-pradesh/article70478253.ece |website=[[Sportstar]] |access-date=2 June 2026}}</ref>\"}},\"i\":0}}]}'>[a]",
+    "title": "Inter Kashi FC",
+    "estadio": "Varanasi",
+    "cap": 12000
+   },
+   {
+    "club": "Jamshedpur",
+    "title": "Jamshedpur FC",
+    "estadio": "JRD Tata Sports Complex",
+    "cap": 24424
+   },
+   {
+    "club": "Kerala Blasters",
+    "title": "Kerala Blasters FC",
+    "estadio": "Kochi",
+    "cap": 40000
+   },
+   {
+    "club": "Mohammedan",
+    "title": "Mohammedan SC (Kolkata)",
+    "estadio": "Kolkata",
+    "cap": 12000
+   },
+   {
+    "club": "Mohun Bagan",
+    "title": "Mohun Bagan Super Giant",
+    "estadio": "Vivekananda Yuba Bharati Krirangan",
+    "cap": 85000
+   },
+   {
+    "club": "Mumbai City",
+    "title": "Mumbai City FC",
+    "estadio": "Mumbai",
+    "cap": 7000
+   },
+   {
+    "club": "NorthEast United",
+    "title": "NorthEast United FC",
+    "estadio": "Guwahati",
+    "cap": 21600
+   },
+   {
+    "club": "Odisha",
+    "title": "Odisha FC",
+    "estadio": "Bhubaneswar",
+    "cap": 15000
+   },
+   {
+    "club": "Punjab{{cite web|title=Punjab FC to remain in Delhi for ISL home games|date=20 August 2024 |url=https://www.news9live.com/sports/football/punjab-fc-to-remain-in-delhi-for-isl-home-games-2663948 |website=news9live |access-date=21 August 2024}}</ref>\"}},\"i\":0}}]}'>[b]",
+    "title": "Punjab FC",
+    "estadio": "Mohali",
+    "cap": 60254
+   }
+  ]
  }
 }

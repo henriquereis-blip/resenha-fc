@@ -1,5 +1,7 @@
 import { avancarTemporada, encerrarTemporada, iniciarTemporada, jogarRodada, novoMundo, temporadaAcabou, type EstadoTemporada, type JogoDaRodada, type Mundo } from '../engine/carreira';
 import { gerarBase } from '../dados/gerar_base';
+import { escudoSvg } from './escudo';
+import { gravar, ler } from './armazem';
 import type { BaseDados } from '../dados/formato';
 import { notaGeral } from '../engine/overall';
 import { salarioDe, valorDe } from '../engine/economia';
@@ -23,7 +25,8 @@ const clube = (id: string) => J!.m.base.clubes.find((c) => c.id === id)!;
 const jogador = (id: string) => J!.m.base.jogadores.find((j) => j.id === id)!;
 const estrela = (n?: number) => (n === 2 ? '<span class="est2">★</span>' : n === 1 ? '<span class="est1">★</span>' : '');
 
-function salvar(): void { try { if (J) localStorage.setItem(CHAVE, serializar(J.m, J.nome)); } catch { /* sem storage */ } }
+let temSave = false;
+function salvar(): void { if (J) { const txt = serializar(J.m, J.nome); void gravar(CHAVE, txt).then((ok) => { if (ok) temSave = true; }); } }
 
 /** Base usada no novo jogo: a base de desenvolvimento (public/base_dev.json), se existir; senão a fictícia. */
 let BASE: BaseDados = gerarBase(1, 20, 3);
@@ -45,7 +48,7 @@ function proximo() {
 
 function cabecalho(): string {
   const c = clube(J!.clube); const l = ligaDoClube(); const tab = ordenar(l.tabela); const pos = tab.findIndex((x) => x.id === c.id) + 1;
-  return `<div class="cab" style="background:linear-gradient(135deg,${c.cores[0]},${c.cores[1]})"><b>${esc(c.nome)}</b><div class="sm">${J!.m.ano} · rodada ${J!.est.rodada}/${J!.est.totalRodadas} · ${pos}º lugar · caixa ${mi(c.caixa ?? 0)}</div></div>`;
+  return `<div class="cab" style="background:linear-gradient(135deg,${c.cores[0]},${c.cores[0]} 55%,${c.cores[1]})"><div class="cabl">${escudoSvg(c, 44)}<div><b>${esc(c.nome)}</b><div class="sm">${J!.m.ano} · rodada ${J!.est.rodada}/${J!.est.totalRodadas} · ${pos}º lugar · caixa ${mi(c.caixa ?? 0)}</div></div></div></div>`;
 }
 
 function telaNovo(): string {
@@ -55,7 +58,7 @@ function telaNovo(): string {
   if (!ligas.some((l) => l.id === sel0.liga)) sel0.liga = ligas[0]!.id;
   const clubes = BASE.clubes.filter((c) => c.liga === sel0.liga).sort((a, b) => b.reputacao - a.reputacao);
   const op = (v: string, n: string, atual: string) => `<option value="${esc(v)}" ${v === atual ? 'selected' : ''}>${esc(n)}</option>`;
-  const salvo = (() => { try { return localStorage.getItem(CHAVE); } catch { return null; } })();
+  const salvo = temSave;
   return `<h1>Novo jogo</h1><div class="card"><div class="mut sm">Seu nome</div><input id="nome" value="Henrique"><div class="mut sm">País</div><select id="pais" data-muda="pais">${paises.map((p) => op(p.id, p.nome, sel0.pais)).join('')}</select><div class="mut sm">Divisão</div><select id="liga" data-muda="liga">${ligas.map((l) => op(l.id, `${l.nome} (${l.clubes} clubes)`, sel0.liga)).join('')}</select><div class="mut sm">Clube</div><select id="clube">${clubes.map((c) => `<option value="${c.id}">${esc(c.nome)} (rep. ${c.reputacao})</option>`).join('')}</select><button data-acao="comecar">Começar carreira</button></div>${salvo ? '<button class="sec" data-acao="continuar">Continuar jogo salvo</button>' : ''}<p class="mut sm">Base ${baseNome}: ${BASE.paises.length} países, ${BASE.ligas.length} divisões, ${BASE.clubes.length} clubes. Protótipo do motor novo.</p>`;
 }
 
@@ -90,7 +93,7 @@ function telaElenco(): string {
 
 function telaTabela(): string {
   const l = ligaDoClube(); const tab = ordenar(l.tabela);
-  const linhas = tab.map((x, i) => `<tr class="${x.id === J!.clube ? 'eu' : ''}"><td>${i + 1}</td><td>${esc(x.nome)}</td><td>${x.j}</td><td>${x.gp - x.gc}</td><td><b>${x.pts}</b></td></tr>`).join('');
+  const linhas = tab.map((x, i) => `<tr class="${x.id === J!.clube ? 'eu' : ''}"><td>${i + 1}</td><td><span class="tn">${escudoSvg(clube(x.id), 20)}${esc(x.nome)}</span></td><td>${x.j}</td><td>${x.gp - x.gc}</td><td><b>${x.pts}</b></td></tr>`).join('');
   return `${cabecalho()}<h2>Classificação</h2><div class="card"><table><tr><th>#</th><th>Clube</th><th>J</th><th>SG</th><th>Pts</th></tr>${linhas}</table></div>`;
 }
 
@@ -140,8 +143,10 @@ app.addEventListener('click', (ev) => {
   const a = el.dataset['acao'];
   if (a === 'comecar') { novoJogo(1, (document.getElementById('clube') as HTMLSelectElement).value, (document.getElementById('nome') as HTMLInputElement).value); return; }
   if (a === 'continuar') {
-    const r = carregar(localStorage.getItem(CHAVE) ?? '');
-    if (r.ok) { const c = r.mundo.treinadores.find((t) => t.humano)?.clube ?? r.mundo.base.clubes[0]!.id; J = { m: r.mundo, est: iniciarTemporada(r.mundo), clube: c, nome: r.nome, tatica: {} }; tela = 'home'; desenhar(); }
+    void ler(CHAVE).then((txt) => {
+      const r = carregar(txt ?? '');
+      if (r.ok) { const c = r.mundo.treinadores.find((t) => t.humano)?.clube ?? r.mundo.base.clubes[0]!.id; J = { m: r.mundo, est: iniciarTemporada(r.mundo), clube: c, nome: r.nome, tatica: {} }; tela = 'home'; desenhar(); }
+    });
     return;
   }
   if (!J) return;
@@ -166,6 +171,7 @@ app.addEventListener('click', (ev) => {
 /* expõe para testes de tela */
 (window as unknown as Record<string, unknown>)['__jogo'] = { avancarTemporada };
 desenhar();
+void ler(CHAVE).then((t) => { if (t) { temSave = true; if (tela === 'novo') desenhar(); } });
 fetch(`${import.meta.env.BASE_URL}base_dev.json`).then((r) => (r.ok ? r.json() : null)).then((b: BaseDados | null) => {
   if (b && b.versao === 1 && b.clubes?.length) { BASE = b; baseNome = 'de desenvolvimento (só teste)'; if (tela === 'novo') desenhar(); }
 }).catch(() => { /* sem base de dev: fica a fictícia */ });
