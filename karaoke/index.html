@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Jurado do karaokê de Natal</title>
+<title>The Voice Itaquaquecetuba</title>
+<meta name="apple-mobile-web-app-title" content="The Voice Itaquaquecetuba">
+<meta property="og:title" content="The Voice Itaquaquecetuba">
 <meta name="robots" content="noindex">
 <meta name="description" content="Grave, receba sua nota e entre no placar da noite.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M40 42L55 57' stroke='%23ffd23f' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='30' r='28' fill='%23ffd23f'/%3E%3Cellipse cx='30' cy='31' rx='19' ry='20' fill='%232b0710'/%3E%3Cpath d='M17 43Q30 30 43 43Q30 58 17 43z' fill='%23ff6b81'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Titan+One&display=swap" rel="stylesheet">
 <style>
@@ -12,6 +14,9 @@
 body{margin:0;background:var(--red);color:var(--snow);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Titan One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,8vw,50px);text-align:center;padding:22px 16px 14px}
+h1 span{display:block;white-space:nowrap}h1 .tv{font-size:clamp(26px,8vw,44px)}h1 .ita{font-size:clamp(20px,8vw,54px);margin-top:.62em;line-height:1}h1 .ita svg{height:1.16em;width:1.16em;overflow:visible;vertical-align:-.25em;margin:0 .03em}
+@keyframes onda{50%{opacity:.25}}h1 .o{animation:onda 1s infinite}h1 .o+.o{animation-delay:.25s}
+h1 small{display:block;font:600 17px/1.4 Figtree,sans-serif;margin-top:6px}
 h2{font-size:28px;margin-bottom:14px}
 main,.in{max-width:680px;margin:auto;padding:0 16px}
 button,input,label.file{font:inherit;min-height:48px;border-radius:14px;border:0;padding:10px 16px}
@@ -40,6 +45,15 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;p
 #mus{margin-bottom:14px}#mus label{display:block;font-weight:800;margin-bottom:6px}
 .semmus{background:none!important;color:var(--sun)!important;padding:0!important;min-height:44px;font-size:15px!important;text-align:left}
 #rank .linha{margin-top:6px}#rank .linha button{background:var(--sun);color:var(--ink);font-size:16px;padding:0 12px}
+#banca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.jur{text-align:center;font-size:14px;line-height:1.25}.jur b{display:block;font-size:15px}.jur .n{font:400 28px/1.1 "Titan One",sans-serif;color:var(--sun);display:block;min-height:31px}
+.cad svg{display:block;height:112px;width:100%}.cad svg+svg,.virou .cad svg{display:none}.virou .cad svg+svg{display:block}
+.virou .cad{animation:vira .6s cubic-bezier(.3,1.5,.5,1)}@keyframes vira{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}.vez b{color:var(--sun)}.vez .cad{background:radial-gradient(#ffd23f88,#ffd23f00 68%)}
+#dito{background:var(--snow);color:var(--ink);border-radius:16px;padding:14px 16px;font-weight:600;min-height:78px;margin:0 0 14px}
+#selo{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;border-radius:10px;padding:6px 14px}
+.selo{text-align:center;margin:0 0 14px}
+h3{margin:22px 0 4px;font:400 22px/1.1 "Titan One",sans-serif}.nota{margin:0 0 14px;font-size:15px}
+.extra i{background:var(--snow)!important}
 #aviso{position:fixed;left:16px;right:16px;bottom:18px;z-index:8;max-width:640px;margin:auto;background:var(--snow);color:var(--red);font-weight:800;text-align:center;border-radius:14px;padding:14px;box-shadow:0 6px 0 var(--deep)}
 .pilha{display:grid;gap:14px}
 .gente{display:flex;flex-wrap:wrap;gap:8px}
@@ -63,11 +77,11 @@ ol{list-style:none;margin:0;padding:0}
 .neve ol{counter-reset:p}.neve ol li{counter-increment:p;padding:0 0 12px 40px;position:relative}
 .neve ol li::before{content:counter(p);position:absolute;left:0;font:400 24px/1.1 "Titan One",sans-serif;color:var(--red)}
 .neve p{margin:0 0 12px}
-@media(prefers-reduced-motion:reduce){.gira .luz i{animation:none}}
+@media(prefers-reduced-motion:reduce){.virou .cad,h1 .o{animation:none}.gira .luz i{animation:none}}
 </style></head><body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="aviso" role="status" hidden></div>
-<h1>Jurado do karaokê de Natal</h1>
+<h1 aria-label="The Voice Itaquaquecetuba, especial karaokê de Natal"><span class="tv" aria-hidden="true">The Voice</span><span class="ita" aria-hidden="true">ITAQUA<svg viewBox="0 0 60 60"><g fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"><path class="o" d="M17-6Q30-15 43-6"/><path class="o" d="M9-17Q30-31 51-17"/></g><path d="M40 42L56 58" stroke="#ffd23f" stroke-width="12" stroke-linecap="round"/><circle cx="30" cy="30" r="28" fill="#ffd23f"/><ellipse cx="30" cy="31" rx="19" ry="20" fill="#2b0710"/><path d="M14 21Q30 6 46 21Q30 27 14 21z" fill="#fff8f2"/><path d="M17 43Q30 30 43 43Q30 58 17 43z" fill="#ff6b81"/></svg>UECETUBA</span><small aria-hidden="true">Especial karaokê de Natal</small></h1>
 <main>
  <div class="maq" id="maq"><div class="luz" id="l1"></div>
   <div class="rolos" id="rolos" role="img" aria-label="Nota 0"></div><div class="luz" id="l2"></div></div>
@@ -82,8 +96,9 @@ ol{list-style:none;margin:0;padding:0}
   <button class="alt" id="manual">Já tenho a nota, só girar a roleta</button>
   <div class="linha" id="mbox" hidden><input class="campo" id="mnota" inputmode="numeric" maxlength="3" placeholder="Nota de 0 a 100" aria-label="Nota de 0 a 100"><button id="mok">Usar</button></div>
  </div>
+ <div id="show" hidden><div id="banca"></div><p id="dito" aria-live="polite"></p><button class="alt" id="pula">Ir direto para a nota</button></div>
  <button class="go" id="girar" hidden>Girar a roleta</button>
- <section id="res" hidden><div id="fala"></div><div id="barras"></div><button class="go" id="prox">Próximo cantor</button></section>
+ <section id="res" hidden><p class="selo"><span id="selo"></span></p><div id="fala"></div><div id="barras"></div><button class="go" id="prox">Próximo cantor</button></section>
 </main>
 <div class="faixa"><div class="in"><h2>Placar da noite</h2><p style="margin:-6px 0 12px">Todo mundo com o link vê e alimenta este mesmo placar.</p><ol id="rank"></ol><p id="vazio">Ninguém cantou ainda. A primeira nota aparece aqui.</p><p id="rede" hidden>Sem conexão com o placar. As notas ficam guardadas neste celular e sobem quando a internet voltar.</p></div></div>
 <div class="neve"><div class="in"><h2>Como participar</h2>
@@ -92,8 +107,9 @@ ol{list-style:none;margin:0;padding:0}
 <ol><li>Grave a música no app Gravador, com o celular perto de quem canta e longe da caixa de som.</li><li>Abra o menu da gravação (três pontos), toque em Compartilhar e em Salvar em Arquivos.</li><li>Volte aqui, toque em Escolher a gravação e pegue o arquivo.</li><li>Ligue o celular na caixa de som para todo mundo ouvir a roleta.</li></ol>
 <h2 style="margin-top:24px">O que a nota mede</h2>
 <p>Afinação vale 35%, firmeza 20%, e ritmo, energia e presença valem 15% cada. Uma curva de festa puxa a nota para cima, porque ninguém aqui é profissional.</p>
+<p>O raio X mostra em separado algumas medidas que já ajudam a formar os critérios. As cadeiras viram a partir de 55 na categoria de cada jurado e não mudam a nota. A banca é inventada, só para a festa.</p>
 <p>O jurado não reconhece a música, a letra nem a emoção. Ele também não separa a voz do playback: quanto mais alta a voz na gravação, mais justa a nota.</p></div></div>
-<script src="jurado.js"></script><script src="som.js"></script>
+<script src="jurado.js?v=3"></script><script src="som.js?v=3"></script>
 <script>{
 const $=i=>document.getElementById(i),R=Math.random,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gravarLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -182,18 +198,55 @@ function fala(r){const o=$('fala');o.textContent='';const ab=document.createElem
 let semMus=false;
 $('girar').onclick=()=>{if(ocupado||!atual)return;
  if(!$('musica').value.trim()&&!semMus){semMus=true;status('Que música foi essa?','Escreva o nome para entrar no placar, ou toque de novo para girar sem ela.');$('musica').focus();return}
- semMus=false;$('musica').blur();$('mus').hidden=true;ocupado=true;Som.abrir();$('girar').hidden=true;$('maq').classList.add('gira');status('','Rufem os tambores');scrollTo({top:0,behavior:calmo?'auto':'smooth'});
+ semMus=false;$('musica').blur();$('mus').hidden=true;ocupado=true;Som.abrir();$('girar').hidden=true;scrollTo({top:0,behavior:calmo?'auto':'smooth'});
+ const mus=$('musica').value.trim();narra(`Com vocês, ${quem}${mus?', cantando '+mus:''}!`);
+ atual.crit?banca(atual,mus):roleta()};
+
+// Banca: três jurados inventados. As notas deles saem dos critérios medidos e não mudam a nota final.
+const BANCA=[
+ {n:'Dona Marlene',t:'Técnica',cor:'#7a4bd0',cab:'#e9e4f2',f:c=>(c.afinacao+c.firmeza)/2,
+  sim:['Afinou, sustentou e ainda sorriu. Virei a cadeira sem pensar!','Eu dou aula há quarenta anos e me arrepiei.'],nao:['Meu bem, a nota passou aqui e você deu tchau para ela.','Tem voz, falta ensaio. Me procura depois da ceia.']},
+ {n:'Rick Trovão',t:'Energia',cor:'#1f7fd1',cab:'#2b0710',f:c=>(c.ritmo+c.energia)/2,
+  sim:['Isso aqui foi show de estádio! Cadê o isqueiro?','Balançou, explodiu, entregou. Meu time precisa de você!'],nao:['Faltou bater o pé no chão e cantar para a última fileira.','Eu queria trovão e veio garoa. Solta essa voz!']},
+ {n:'Juju Purpurina',t:'Carisma',cor:'#e0448c',cab:'#d9791c',f:(c,x)=>(c.presenca*2+x.contraste)/3,
+  sim:['Eu não conseguia parar de olhar. Isso é estrela!','Itaquaquecetuba inteira está de pé!'],nao:['Você se escondeu atrás do playback. Eu quero te ver!','Tem brilho aí, só faltou acender a luz.']}];
+const EXTRAS={alcance:'Alcance vocal',folego:'Fôlego',clareza:'Clareza da voz',contraste:'Contraste',tom:'Casamento com o tom'};
+function extras(m){const f=(x,a,b)=>Math.round(Math.min(100,Math.max(0,100*(x-a)/(b-a))));return{alcance:f(m.extensao,3,15),folego:f(m.sustento,.15,.75),clareza:f(m.clareza,.68,.9),contraste:f(m.dinamica,2,11),tom:f(m.escala,.62,.95)}}
+const costas='<svg viewBox="0 0 100 112" aria-hidden="true"><rect x="16" y="6" width="68" height="84" rx="22" fill="#7d0720"/><rect x="8" y="52" width="16" height="40" rx="8" fill="#5c0417"/><rect x="76" y="52" width="16" height="40" rx="8" fill="#5c0417"/><path d="M50 26l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#ffd23f"/><rect x="44" y="90" width="12" height="12" fill="#2b0710"/><rect x="26" y="101" width="48" height="8" rx="4" fill="#2b0710"/></svg>';
+const frente=j=>`<svg viewBox="0 0 100 112" aria-hidden="true"><rect x="16" y="6" width="68" height="84" rx="22" fill="#ffd23f"/><path d="M28 90V74q0-16 22-16t22 16v16z" fill="${j.cor}"/><circle cx="50" cy="36" r="21" fill="${j.cab}"/><circle cx="50" cy="42" r="16" fill="#f0b48c"/><circle cx="44" cy="40" r="2.4" fill="#2b0710"/><circle cx="56" cy="40" r="2.4" fill="#2b0710"/><path d="M42 47q8 9 16 0z" fill="#b0102e"/><rect x="8" y="52" width="16" height="40" rx="8" fill="#b0102e"/><rect x="76" y="52" width="16" height="40" rx="8" fill="#b0102e"/><rect x="44" y="90" width="12" height="12" fill="#2b0710"/><rect x="26" y="101" width="48" height="8" rx="4" fill="#2b0710"/></svg>`;
+function narra(t){try{const v=window.speechSynthesis;if(!v)return;v.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.05;const p=v.getVoices().find(x=>/^pt[-_]BR/i.test(x.lang));if(p)u.voice=p;v.speak(u)}catch{}}
+let pular=null;
+async function banca(r,mus){
+ const x=extras(r.medidas),notas=BANCA.map(j=>Math.round(j.f(r.crit,x)));let saiu=false;
+ r.cadeiras=notas.filter(n=>n>=55).length;
+ $('banca').innerHTML=BANCA.map(j=>`<div class="jur"><div class="cad">${costas}${frente(j)}</div><b>${j.n}</b>${j.t}<span class="n"></span></div>`).join('');
+ const els=[...document.querySelectorAll('.jur')];$('show').hidden=false;
+ const espera=ms=>new Promise(ok=>{if(saiu)return ok();const t=setTimeout(ok,ms);pular=()=>{saiu=true;clearTimeout(t);ok()}});
+ status(`Com vocês, ${quem}!`,mus?`cantando ${mus}`:'');$('dito').textContent='A banca ouviu tudo. Será que alguma cadeira vira?';Som.impacto();await espera(3200);
+ for(let i=0;i<3&&!saiu;i++){const j=BANCA[i],e=els[i],sim=notas[i]>=55;e.classList.add('vez');status(j.n,'está decidindo');$('dito').textContent='...';
+  for(let k=0;k<6&&!saiu;k++){Som.tambor();await espera(170)}
+  if(saiu)break;
+  if(sim){e.classList.add('virou');Som.virou()}else Som.impacto();
+  e.querySelector('.n').textContent=notas[i];status(sim?'Virou a cadeira!':'Não virou',`${j.n}, ${j.t.toLowerCase()}: ${notas[i]}`);$('dito').textContent=sorteia(sim?j.sim:j.nao);await espera(3300);e.classList.remove('vez')}
+ if(!saiu){status('E a nota final é','');$('dito').textContent=['Nenhuma cadeira virou, mas a roleta é quem manda.','Uma cadeira virou. Tem torcida!','Duas cadeiras viraram! Itaquaquecetuba prende a respiração.','As três cadeiras viraram! Isso é histórico!'][r.cadeiras];Som.impacto();narra(`E a nota de ${quem} é`);await espera(2000)}
+ pular=null;$('show').hidden=true;roleta()}
+$('pula').onclick=()=>pular?.();
+const FASE=[[90,'Nível de grande final'],[78,'Direto para a final'],[62,'Passou para a próxima fase'],[42,'Foi para a repescagem'],[0,'Volta com tudo na próxima temporada']];
+
+function roleta(){$('maq').classList.add('gira');status('','Rufem os tambores');
  const alvo=atual.nota,D=calmo?1200:3500+45*alvo,t0=performance.now();let ult=-1,tb=0;
  (function q(t){const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-(1-p)**2.6,v=alvo*e,n=Math.floor(v+1e-6);
   if(p<1&&t-tb>75){Som.tambor();tb=t}
   if(n!==ult){ult=n;Som.tique(n/100)}
-  mostra(p<1?v:alvo);p<1?requestAnimationFrame(q):fim()})(t0)};
+  mostra(p<1?v:alvo);p<1?requestAnimationFrame(q):fim()})(t0)}
 function fim(){const r=atual,x={id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),nome:quem,musica:$('musica').value.trim(),nota:r.nota,t:Date.now()};
  $('maq').classList.remove('gira');$('rolos').setAttribute('aria-label','Nota '+r.nota);
  Som.final(r.nota);fogos(r.nota);
  const lider=!shows.some(s=>s.nota>=x.nota);shows.push(x);gravarLS('jk-shows',shows);manda(x);pintaRank();
  status(`${x.nome}: ${r.nota}`,(x.musica?`cantando ${x.musica}`:'')+(lider&&shows.length>1?(x.musica?' · ':'')+'Nova liderança da noite!':''));
- fala(r);$('barras').innerHTML=r.crit?Object.keys(NOMES).map(k=>`<div class="bar"><span>${NOMES[k]}</span><span>${r.crit[k]}</span><div><i style="width:${r.crit[k]}%"></i></div></div>`).join(''):'';
+ fala(r);setTimeout(()=>narra(`${r.nota}!`),500);
+ $('selo').textContent=FASE.find(f=>r.nota>=f[0])[1]+(r.cadeiras!=null?` · ${r.cadeiras} de 3 cadeiras`:'');const barra=(n,v,c='')=>`<div class="bar ${c}"><span>${n}</span><span>${v}</span><div><i style="width:${v}%"></i></div></div>`;
+ if(r.crit){const e=extras(r.medidas);$('barras').innerHTML='<h3>Valem nota</h3><p class="nota">Os cinco critérios da nota final.</p>'+Object.keys(NOMES).map(k=>barra(NOMES[k],r.crit[k])).join('')+'<h3>Raio X da voz</h3><p class="nota">Medidas extras do áudio, mostradas em separado.</p>'+Object.keys(EXTRAS).map(k=>barra(EXTRAS[k],e[k],'extra')).join('')}else $('barras').innerHTML='';
  $('res').hidden=false;ocupado=false}
 $('prox').onclick=()=>{atual=null;quem=null;gravarLS('jk-quem',null);$('musica').value='';gravarLS('jk-musica','');mostra(0);$('rolos').setAttribute('aria-label','Nota 0');$('mus').hidden=false;$('res').hidden=true;$('preparo').hidden=false;pintaGente();scrollTo({top:0})};
 
