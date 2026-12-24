@@ -74,5 +74,8 @@ window.Som = (() => {
     for (let i = 0; i < gritos; i++) uhul(t + 0.3 + R() * s * 0.65, 0.12 + 0.12 * f);
     if (nota >= 80) for (let i = 0; i < 3; i++) osc('sine', 1700, 2900, t + 0.8 + i * 1.3 + R(), 0.05, 0.07, 0.4);
   }
-  return { abrir, tique, tambor, final, fogo: v => ac && fogo(ac.currentTime, v), parar: () => { if (ac) { ac.close().catch(() => {}); ac = null; } } };
+  // Pancada de suspense e acorde de cadeira virando.
+  function impacto(v = 1) { if (!ac) return; const t = ac.currentTime; ruido(t, 'lowpass', 220, 0.8, 0.004, 1.2 * v, 0.8); osc('sine', 95, 34, t, 0.004, 0.9 * v, 0.9); osc('sawtooth', 73, 73, t, 0.02, 0.09 * v, 1.1); }
+  function virou() { if (!ac) return; impacto(0.7); const t = ac.currentTime; [392, 523, 659, 784].forEach((n, i) => { osc('triangle', n, n, t + 0.1 + i * 0.05, 0.01, 0.22, 0.6); osc('sawtooth', n, n, t + 0.1 + i * 0.05, 0.01, 0.05, 0.5); }); palmas(0.45, 1.8); uhul(t + 0.2, 0.16); uhul(t + 0.4, 0.14); }
+  return { abrir, impacto, virou, tique, tambor, final, fogo: v => ac && fogo(ac.currentTime, v), parar: () => { if (ac) { ac.close().catch(() => {}); ac = null; } } };
 })();
