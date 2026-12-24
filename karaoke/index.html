@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Jurado do karaokê de Natal</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Grave, receba sua nota e entre no placar da noite.">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#b0102e;--deep:#7d0720;--pine:#0c4a37;--snow:#fff8f2;--sun:#ffd23f;--ink:#2b0710}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--snow);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Titan One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,50px);text-align:center;padding:22px 16px 14px}
+h2{font-size:28px;margin-bottom:14px}
+main,.in{max-width:680px;margin:auto;padding:0 16px}
+button,input,label.file{font:inherit;min-height:48px;border-radius:14px;border:0;padding:10px 16px}
+button,label.file{cursor:pointer;font-weight:800;touch-action:manipulation}
+:focus-visible,label.file:focus-within{outline:4px solid var(--snow);outline-offset:3px}
+[hidden]{display:none!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.maq{background:var(--pine);border-radius:34px;padding:22px;box-shadow:0 12px 0 var(--deep);position:relative}
+.luz{display:flex;justify-content:space-between;padding:0 6px 14px}
+.luz:last-child{padding:14px 6px 0}
+.luz i{width:14px;height:14px;border-radius:50%;background:var(--sun)}
+.luz i:nth-child(even){background:var(--snow)}
+.gira .luz i{animation:pisca .5s steps(2) infinite}.gira .luz i:nth-child(even){animation-delay:.25s}
+@keyframes pisca{50%{opacity:.2}}
+.rolos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--ink);border-radius:20px;padding:10px;--h:clamp(120px,36vw,190px)}
+.rolo{height:var(--h);overflow:hidden;border-radius:12px;background:var(--snow);position:relative}
+.rolo::after{content:"";position:absolute;inset:0;background:linear-gradient(#2b0710aa,#2b071000 28% 72%,#2b0710aa)}
+.fita{will-change:transform}
+.fita b{display:grid;place-items:center;height:var(--h);font:400 calc(var(--h)*.86)/1 "Titan One",sans-serif;color:var(--red)}
+#status{text-align:center;min-height:58px;padding:26px 0 8px;font-weight:600;font-size:19px}
+#status .big{font-size:30px;display:block}
+.go{width:100%;background:var(--sun);color:var(--ink);font-size:21px;min-height:64px;display:grid;place-items:center;text-align:center;box-shadow:0 6px 0 var(--deep)}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+label.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.alt{background:var(--deep);color:var(--snow);width:100%}
+#aviso{position:fixed;left:16px;right:16px;bottom:18px;z-index:8;max-width:640px;margin:auto;background:var(--snow);color:var(--red);font-weight:800;text-align:center;border-radius:14px;padding:14px;box-shadow:0 6px 0 var(--deep)}
+.pilha{display:grid;gap:14px}
+.gente{display:flex;flex-wrap:wrap;gap:8px}
+.gente button{background:var(--deep);color:var(--snow)}
+.gente button[aria-pressed=true]{background:var(--snow);color:var(--red)}
+.campo{width:100%;background:var(--snow);color:var(--ink);font-size:17px}
+.campo::placeholder{color:#75505a}
+.linha{display:flex;gap:8px}.linha .campo{flex:1}
+.linha button{background:var(--pine);color:var(--snow)}
+.bar{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-weight:600;margin-bottom:12px}
+.bar div{grid-column:1/-1;height:14px;border-radius:7px;background:var(--deep);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--sun);border-radius:7px}
+#fala{background:var(--snow);color:var(--ink);border-radius:20px;padding:20px;margin:8px 0 22px}
+#fala p{margin:12px 0 0}#fala .big{margin:0;font-size:26px;color:var(--red)}#fala b{display:block;color:var(--red)}
+.faixa{background:var(--pine);padding:34px 0;margin-top:36px}
+.neve{background:var(--snow);color:var(--ink);padding:34px 0 48px}
+ol{list-style:none;margin:0;padding:0}
+#rank li{display:grid;grid-template-columns:34px 1fr auto 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff33}
+#rank .big{font-size:32px;color:var(--sun)}#rank small{display:block;font-size:15px;overflow-wrap:anywhere}
+#rank button{background:none;color:var(--snow);padding:0;font-size:22px}
+.neve ol{counter-reset:p}.neve ol li{counter-increment:p;padding:0 0 12px 40px;position:relative}
+.neve ol li::before{content:counter(p);position:absolute;left:0;font:400 24px/1.1 "Titan One",sans-serif;color:var(--red)}
+.neve p{margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){.gira .luz i{animation:none}}
+</style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="aviso" role="status" hidden></div>
+<h1>Jurado do karaokê de Natal</h1>
+<main>
+ <div class="maq" id="maq"><div class="luz" id="l1"></div>
+  <div class="rolos" id="rolos" role="img" aria-label="Nota 0"></div><div class="luz" id="l2"></div></div>
+ <div id="status" role="status">Quem cantou?</div>
+ <div class="pilha" id="preparo">
+  <div class="gente" id="gente"></div>
+  <div class="linha" id="novo" hidden><input class="campo" id="nome" maxlength="24" placeholder="Nome de quem vai cantar" aria-label="Nome de quem vai cantar"><button id="add">Incluir</button></div>
+  <button class="alt" id="tirar" hidden></button>
+  <input class="campo" id="musica" maxlength="80" placeholder="Música (opcional)" aria-label="Música">
+  <button class="go" id="gravar" hidden>Gravar aqui</button>
+  <label class="go file" id="lfile"><span>Escolher a gravação</span><input type="file" id="arq" accept="audio/*,.m4a,.qta,.caf,.mp3,.wav,.aac,.mp4,.webm"></label>
+  <button class="alt" id="manual">Já tenho a nota, só girar a roleta</button>
+  <div class="linha" id="mbox" hidden><input class="campo" id="mnota" inputmode="numeric" maxlength="3" placeholder="Nota de 0 a 100" aria-label="Nota de 0 a 100"><button id="mok">Usar</button></div>
+ </div>
+ <button class="go" id="girar" hidden>Girar a roleta</button>
+ <section id="res" hidden><div id="fala"></div><div id="barras"></div><button class="go" id="prox">Próximo cantor</button></section>
+</main>
+<div class="faixa"><div class="in"><h2>Placar da noite</h2><p style="margin:-6px 0 12px">Todo mundo com o link vê e alimenta este mesmo placar.</p><ol id="rank"></ol><p id="vazio">Ninguém cantou ainda. A primeira nota aparece aqui.</p><p id="rede" hidden>Sem conexão com o placar. As notas ficam guardadas neste celular e sobem quando a internet voltar.</p></div></div>
+<div class="neve"><div class="in"><h2>Como participar</h2>
+<ol><li>Toque no seu nome e em Gravar aqui quando a música começar. Permita o microfone.</li><li>Segure o celular perto da boca e longe da caixa de som, com a tela acesa.</li><li>No fim, toque em Parar e julgar e depois em Girar a roleta.</li></ol>
+<h2 style="margin-top:24px">Se preferir o Gravador do iPhone</h2>
+<ol><li>Grave a música no app Gravador, com o celular perto de quem canta e longe da caixa de som.</li><li>Abra o menu da gravação (três pontos), toque em Compartilhar e em Salvar em Arquivos.</li><li>Volte aqui, toque em Escolher a gravação e pegue o arquivo.</li><li>Ligue o celular na caixa de som para todo mundo ouvir a roleta.</li></ol>
+<h2 style="margin-top:24px">O que a nota mede</h2>
+<p>Afinação vale 35%, firmeza 20%, e ritmo, energia e presença valem 15% cada. Uma curva de festa puxa a nota para cima, porque ninguém aqui é profissional.</p>
+<p>O jurado não reconhece a música, a letra nem a emoção. Ele também não separa a voz do playback: quanto mais alta a voz na gravação, mais justa a nota.</p></div></div>
+<script src="jurado.js"></script><script src="som.js"></script>
+<script>{
+const $=i=>document.getElementById(i),R=Math.random,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gravarLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let gente=ler('jk-gente',['Henrique','Pai','Leandro','Tatiliana','Natasha','Karina','Letícia']);
+let shows=ler('jk-shows',[]),apagados=ler('jk-apagados',[]),quem=ler('jk-quem',null),atual=null,ocupado=false;
+$('musica').value=ler('jk-musica','');
+const txt=(el,big,p='')=>{el.textContent='';if(big){const b=document.createElement('span');b.className='big';b.textContent=big;el.append(b)}el.append(p)};
+const status=(b,p)=>txt($('status'),b,p);
+$('l1').innerHTML=$('l2').innerHTML='<i></i>'.repeat(11);
+$('rolos').innerHTML=('<div class="rolo"><div class="fita">'+[0,1,2,3,4,5,6,7,8,9,0].map(n=>`<b>${n}</b>`).join('')+'</div></div>').repeat(3);
+const fitas=[...document.querySelectorAll('.fita')];
+// Rolos de hodômetro: o dígito da esquerda só anda quando o da direita vira.
+function mostra(v){const u=v%10,c=Math.max(0,u-9),d=Math.floor(v/10)%10+c,h=Math.floor(v/100)+(Math.floor(v/10)%10===9?c:0);
+ [h,d,u].forEach((p,i)=>fitas[i].style.transform=`translateY(${-p/11*100}%)`)}
+mostra(0);
+
+function pintaGente(){const g=$('gente');g.textContent='';
+ for(const n of gente){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===quem);b.onclick=()=>{quem=n;gravarLS('jk-quem',quem);pintaGente()};g.append(b)}
+ const m=document.createElement('button');m.textContent='+ Nome';m.onclick=()=>{$('novo').hidden=!$('novo').hidden;if(!$('novo').hidden)$('nome').focus()};g.append(m);
+ $('tirar').hidden=$('novo').hidden||!quem;$('tirar').textContent=`Tirar ${quem} da lista`;
+ if(!ocupado&&!atual)status(quem?`Vai, ${quem}!`:'Quem cantou?',quem?'Agora escolha a gravação.':'Toque no nome.')}
+const novos=[];
+$('add').onclick=()=>{const n=$('nome').value.trim();if(!n)return;if(!gente.includes(n)){gente.push(n);novos.push(n);api('cantores',{method:'POST',body:JSON.stringify({nome:n})}).catch(()=>{})}quem=n;$('nome').value='';$('novo').hidden=true;salvaGente()};
+$('nome').onkeydown=e=>{if(e.key==='Enter')$('add').click()};
+$('tirar').onclick=()=>{api('cantores?nome=eq.'+encodeURIComponent(quem),{method:'DELETE'}).catch(()=>{});gente=gente.filter(n=>n!==quem);quem=null;$('novo').hidden=true;salvaGente()};
+function salvaGente(){gravarLS('jk-gente',gente);gravarLS('jk-quem',quem);pintaGente()}
+$('musica').oninput=()=>gravarLS('jk-musica',$('musica').value);
+
+function pintaRank(){const o=$('rank');o.textContent='';const s=[...shows].sort((a,b)=>b.nota-a.nota||a.t-b.t);
+ s.forEach((x,i)=>{const li=document.createElement('li'),p=document.createElement('b'),n=document.createElement('div'),k=document.createElement('span'),d=document.createElement('button');
+  p.textContent=i+1+'º';n.textContent=x.nome;if(x.musica){const m=document.createElement('small');m.textContent=x.musica;n.append(m)}
+  k.className='big';k.textContent=x.nota;d.textContent='×';d.setAttribute('aria-label','Apagar a nota de '+x.nome);let ok=0;
+  d.onclick=()=>{if(!ok){ok=1;d.textContent='?';d.setAttribute('aria-label','Toque de novo para apagar');setTimeout(()=>{ok=0;d.textContent='×'},3000);return}apaga([x])};li.append(p,n,k,d);o.append(li)});
+ $('vazio').hidden=!!s.length}
+function apaga(l){const ids=l.map(x=>x.id);shows=shows.filter(x=>!ids.includes(x.id));gravarLS('jk-shows',shows);apagados.push(...ids);gravarLS('jk-apagados',apagados);ids.forEach(tira);pintaRank()}
+const BASE='https://ttdfjakbjztwpgaybqkl.supabase.co/rest/v1/',CHAVE='sb_publishable_LC47Yyk8TxqAeRD0xsfY-w_YfuCxsop';
+async function api(c,o={}){const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);
+ try{const r=await fetch(BASE+c,{cache:'no-store',...o,signal:a.signal,headers:{apikey:CHAVE,'content-type':'application/json',prefer:'return=minimal'}});
+  if(!r.ok&&r.status!==409)throw new Error(r.status);return o.method?null:await r.json()}finally{clearTimeout(t)}}
+const manda=x=>api('shows',{method:'POST',body:JSON.stringify({id:x.id,nome:x.nome.slice(0,24),musica:x.musica,nota:x.nota})}).then(()=>{x.ok=1;gravarLS('jk-shows',shows)}).catch(()=>{});
+const tira=i=>api('shows?id=eq.'+encodeURIComponent(i),{method:'DELETE'}).then(()=>true,()=>false);
+
+const pode=()=>{if(ocupado)return false;if(!quem){status('Quem cantou?','Escolha o nome antes.');return false}return true};
+function pronto(r){atual=r;$('preparo').hidden=true;$('girar').hidden=false;status('O jurado já decidiu',`Toque para ver a nota de ${quem}.`)}
+async function julga(blob){
+ if(!pode())return;ocupado=true;$('preparo').hidden=true;$('maq').classList.add('gira');status('O jurado está ouvindo','0%');
+ try{const buf=await blob.arrayBuffer(),A=window.OfflineAudioContext||window.webkitOfflineAudioContext;let a,err;
+  for(const sr of[16000,44100]){try{const c=new A(1,1,sr);a=await new Promise((ok,no)=>{const p=c.decodeAudioData(buf.slice(0),ok,no);p?.then?.(ok,no)});break}catch(e){err=e}}
+  if(!a)throw err;
+  const n=a.length,x=new Float32Array(n),c=a.numberOfChannels;for(let k=0;k<c;k++){const y=a.getChannelData(k);for(let i=0;i<n;i++)x[i]+=y[i]/c}
+  const sr=a.sampleRate;a=null;
+  const r=await Jurado.analisar(x,sr,p=>status('O jurado está ouvindo',Math.round(p*100)+'%'));
+  if(r.erro)volta(r.erro==='curta'?'Gravação muito curta':'Não ouvi a voz',r.erro==='curta'?'Preciso de pelo menos 8 segundos.':'Grave com o celular mais perto de quem canta e tente de novo.');
+  else{ocupado=false;pronto(r)}
+ }catch(e){volta('Não consegui abrir esse arquivo','Confira se é um áudio, como m4a ou mp3, e tente de novo.')}
+ ocupado=false;$('maq').classList.remove('gira')}
+function volta(b,p){ocupado=false;atual=null;$('preparo').hidden=false;$('girar').hidden=true;$('res').hidden=true;status(b,p)}
+$('arq').onclick=e=>{if(!pode())e.preventDefault()};
+$('arq').onchange=()=>{const f=$('arq').files[0];if(f)julga(f);$('arq').value=''};
+$('manual').onclick=()=>{$('mbox').hidden=!$('mbox').hidden};
+$('mok').onclick=()=>{const s=$('mnota').value.trim(),n=+s;if(!pode())return;if(!/^\d+$/.test(s)||n>100)return status('Essa nota não vale','Digite um número de 0 a 100.');$('mnota').value='';$('mbox').hidden=true;pronto({nota:n})};
+
+const NOMES={afinacao:'Afinação',firmeza:'Firmeza',ritmo:'Ritmo',energia:'Energia',presenca:'Presença'};
+const BOM={afinacao:['Afinação no lugar. Você achou as notas e não largou mais.','Ouvido afiado. Caiu na nota certa quase sempre.'],firmeza:['Você sustenta as notas sem tremer, e isso passa segurança.','Voz firme nas notas longas, com controle de quem ensaiou no chuveiro.'],ritmo:['Você andou colado na batida, sem correr nem atrasar.','Tempo certinho. A música te levou e você foi junto.'],energia:['Muita entrega. Teve hora de segurar e hora de explodir.','Dinâmica de show: a voz subiu, desceu e contou uma história.'],presenca:['A voz apareceu e tomou conta da sala.','Presença de palco. Ninguém olhou para a ceia enquanto você cantava.']};
+const RUIM={afinacao:['A afinação escapou em vários trechos. Ouça o playback antes de entrar em cada frase.','Algumas notas passaram longe do alvo. Comece mais baixo e vá se achando na melodia.'],firmeza:['As notas longas balançaram. Encha o pulmão antes do refrão.','Faltou apoio para segurar o fim das frases. Respire antes, não durante.'],ritmo:['Você e a batida brigaram um pouco. Marque o tempo com o pé.','As entradas saíram fora do tempo. Olhe a letra uma linha adiante.'],energia:['Ficou tudo no mesmo volume. Comece baixinho e solte a voz no refrão.','Faltou contraste. Arrisque uma parte mais suave e outra mais forte.'],presenca:['A voz ficou tímida perto da música. Cole no microfone.','Faltou aparecer mais. Cante para o fundo da sala.']};
+const sorteia=a=>a[Math.floor(R()*a.length)];
+function estilo(r){const c=r.crit;
+ const e=c.energia>=75&&c.firmeza>=70?['Arena lotada','voz cheia, muita variação e refrão para o público cantar junto']:c.energia>=75?['Rock de garagem','solta, intensa e sem medo de arriscar']:c.firmeza>=75?['Baladão romântico','notas sustentadas e jeito de tema de novela']:c.ritmo>=65?['Pagode na laje','no balanço, conduzida pela batida']:c.presenca>=70?['Puxador de festa','voz na frente, chamando todo mundo para cantar']:['Barzinho, voz e violão','mais contida, íntima, de quem canta para a mesa do lado'];
+ const x=r.medidas?.extensao;return `${e[0]}: ${e[1]}.`+(x>=14?' E passeou bastante entre o grave e o agudo.':x<7?' Ficou numa faixa confortável, quase sem sair dela.':'')}
+const ABRE=[[90,['Eu levantei da cadeira!','Isso foi apresentação de final!','A noite tem um nome a ser batido!']],[78,['Que apresentação bonita!','Você está na próxima fase!','A plateia comprou, e eu também!']],[62,['Gostei, tem coisa boa aí.','Você tem carisma de sobra.','Foi um show honesto.']],[42,['Coragem você tem.','Valeu pela entrega.','Tem uma estrela aí, ainda aquecendo.']],[0,['Natal é tempo de perdão.','O importante é a ceia.','Eu já vi gente voltar mais forte depois disso.']]];
+function fala(r){const o=$('fala');o.textContent='';const ab=document.createElement('p');ab.className='big';ab.textContent=sorteia(ABRE.find(x=>r.nota>=x[0])[1]);o.append(ab);
+ const linha=(t,v)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=t;p.append(b,v);o.append(p)};
+ if(!r.crit){linha('Análise','Esta nota foi digitada. Para receber os comentários, grave ou escolha o áudio aqui.');return}
+ const k=Object.keys(r.crit).sort((x,y)=>r.crit[y]-r.crit[x]),s=r.medidas?.melhor;
+ linha('Estilo',estilo(r));linha('O melhor',sorteia(BOM[k[0]]));
+ if(s!=null)linha('Melhor momento',`Perto de ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}, o trecho mais afinado da gravação.`);
+ linha(r.crit[k[4]]<75?'O pior':'Onde dá para crescer',r.crit[k[4]]<75?sorteia(RUIM[k[4]]):`Seu ponto mais baixo foi ${NOMES[k[4]].toLowerCase()}, com ${r.crit[k[4]]}. Eu procurei defeito e quase não achei.`)}
+
+$('girar').onclick=()=>{if(ocupado||!atual)return;ocupado=true;Som.abrir();$('girar').hidden=true;$('maq').classList.add('gira');status('','Rufem os tambores');scrollTo({top:0,behavior:calmo?'auto':'smooth'});
+ const alvo=atual.nota,D=calmo?1200:3500+45*alvo,t0=performance.now();let ult=-1,tb=0;
+ (function q(t){const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-(1-p)**2.6,v=alvo*e,n=Math.floor(v+1e-6);
+  if(p<1&&t-tb>75){Som.tambor();tb=t}
+  if(n!==ult){ult=n;Som.tique(n/100)}
+  mostra(p<1?v:alvo);p<1?requestAnimationFrame(q):fim()})(t0)};
+function fim(){const r=atual,x={id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),nome:quem,musica:$('musica').value.trim(),nota:r.nota,t:Date.now()};
+ $('maq').classList.remove('gira');$('rolos').setAttribute('aria-label','Nota '+r.nota);
+ Som.final(r.nota);fogos(r.nota);
+ const lider=!shows.some(s=>s.nota>=x.nota);shows.push(x);gravarLS('jk-shows',shows);manda(x);pintaRank();
+ status(`${x.nome}: ${r.nota}`,lider&&shows.length>1?'Nova liderança da noite!':'');
+ fala(r);$('barras').innerHTML=r.crit?Object.keys(NOMES).map(k=>`<div class="bar"><span>${NOMES[k]}</span><span>${r.crit[k]}</span><div><i style="width:${r.crit[k]}%"></i></div></div>`).join(''):'';
+ $('res').hidden=false;ocupado=false}
+$('prox').onclick=()=>{atual=null;quem=null;gravarLS('jk-quem',null);$('musica').value='';gravarLS('jk-musica','');mostra(0);$('rolos').setAttribute('aria-label','Nota 0');$('res').hidden=true;$('preparo').hidden=false;pintaGente();scrollTo({top:0})};
+
+// Fogos
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],rodando=false;
+function fogos(nota){const n=nota<30?1:Math.round(nota/100*nota/100*20)+1,w=cv.width=innerWidth,h=cv.height=innerHeight;
+ for(let i=0;i<n;i++)setTimeout(()=>{if(i%2===0)Som.fogo(.35+.5*nota/100);if(calmo)return;const x=w*(.12+.76*R()),y=h*(.1+.4*R());
+  setTimeout(()=>{const c=['#ffd23f','#fff8f2','#3fd39a','#ff8fa3'][i%4],m=40+nota*.6;for(let j=0;j<m;j++){const a=R()*6.283,s=(1+R()*4)*(.6+nota/160);P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c})}if(!rodando){rodando=true;requestAnimationFrame(passo)}},600)},i*(nota>=80?380:550))}
+function passo(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>(p.l-=.014)>0);
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,4,4)}
+ if(P.length)requestAnimationFrame(passo);else{rodando=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+// Gravação na própria página, só onde o microfone existe (não no app do celular)
+let rec=null,trilha=null,tranca=null,cron=0;
+const micLigado=()=>{$('gravar').hidden=!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder)};
+$('gravar').onclick=async()=>{
+ if(rec){rec.stop();return}
+ if(!pode())return;
+ try{Som.parar();try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
+  trilha=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const ps=[],r=rec=new MediaRecorder(trilha),t0=Date.now();ocupado=true;
+  r.ondataavailable=e=>e.data.size&&ps.push(e.data);
+  r.onstop=()=>{trilha.getTracks().forEach(t=>t.stop());clearInterval(cron);tranca?.release?.().catch(()=>{});rec=null;ocupado=false;$('gravar').textContent='Gravar aqui';$('lfile').hidden=$('manual').hidden=$('gente').hidden=false;julga(new Blob(ps,{type:r.mimeType}))};
+  r.start(1000);$('gravar').textContent='Parar e julgar';$('lfile').hidden=$('manual').hidden=$('gente').hidden=true;$('novo').hidden=$('tirar').hidden=$('mbox').hidden=true;
+  const rel=()=>{const s=Math.floor((Date.now()-t0)/1000);status(`Gravando ${quem}`,`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · deixe a tela acesa`)};rel();cron=setInterval(rel,500);
+  try{tranca=await navigator.wakeLock?.request('screen')}catch{}
+ }catch(e){trilha?.getTracks().forEach(t=>t.stop());rec=null;ocupado=false;$('gravar').hidden=true;status('Microfone indisponível aqui','Permita o microfone nos ajustes do navegador, ou use o Gravador do celular e escolha o arquivo.')}};
+micLigado();
+
+// Placar compartilhado: consulta o banco a cada 4 segundos.
+let conhecidos=null,lendo=false,ta=0;
+function avisa(t){$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(ta);ta=setTimeout(()=>$('aviso').hidden=true,6000)}
+async function sincroniza(){if(lendo||document.hidden)return;lendo=true;
+ try{const antes=new Set(shows.map(x=>x.id)),[d,g]=await Promise.all([api('shows?select=id,nome,musica,nota,criado'),api('cantores?select=nome&order=criado')]);
+  $('rede').hidden=true;
+  for(const x of d)if(apagados.includes(x.id))tira(x.id);
+  const vivos=d.filter(x=>!apagados.includes(x.id)).map(x=>({id:x.id,nome:x.nome,musica:x.musica,nota:x.nota,t:Date.parse(x.criado),ok:1})),ids=new Set(vivos.map(x=>x.id));
+  const pend=shows.filter(x=>!ids.has(x.id)&&(!x.ok||!antes.has(x.id)));
+  if(conhecidos)for(const x of vivos)if(!antes.has(x.id)&&!conhecidos.has(x.id))avisa(`${x.nome} tirou ${x.nota}!`);
+  conhecidos=ids;shows=[...vivos,...pend];gravarLS('jk-shows',shows);pend.forEach(x=>{if(!x.ok)manda(x)});
+  const j=JSON.stringify(shows.map(x=>x.id));if(j!==sincroniza.j){sincroniza.j=j;pintaRank()}
+  const n=g.map(x=>x.nome);if(n.length&&JSON.stringify(n)!==JSON.stringify(gente)){gente=n;if(quem&&!ocupado&&!atual&&!n.includes(quem)&&!novos.includes(quem))quem=null;gravarLS('jk-gente',gente);pintaGente()}
+ }catch{$('rede').hidden=false}finally{lendo=false}}
+setInterval(sincroniza,4000);document.addEventListener('visibilitychange',sincroniza);
+pintaGente();pintaRank();sincroniza();
+}</script></body></html>
