@@ -37,6 +37,9 @@ button,label.file{cursor:pointer;font-weight:800;touch-action:manipulation}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
 label.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .alt{background:var(--deep);color:var(--snow);width:100%}
+#mus{margin-bottom:14px}#mus label{display:block;font-weight:800;margin-bottom:6px}
+.semmus{background:none!important;color:var(--sun)!important;padding:0!important;min-height:44px;font-size:15px!important;text-align:left}
+#rank .linha{margin-top:6px}#rank .linha button{background:var(--sun);color:var(--ink);font-size:16px;padding:0 12px}
 #aviso{position:fixed;left:16px;right:16px;bottom:18px;z-index:8;max-width:640px;margin:auto;background:var(--snow);color:var(--red);font-weight:800;text-align:center;border-radius:14px;padding:14px;box-shadow:0 6px 0 var(--deep)}
 .pilha{display:grid;gap:14px}
 .gente{display:flex;flex-wrap:wrap;gap:8px}
@@ -55,7 +58,7 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;p
 .neve{background:var(--snow);color:var(--ink);padding:34px 0 48px}
 ol{list-style:none;margin:0;padding:0}
 #rank li{display:grid;grid-template-columns:34px 1fr auto 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff33}
-#rank .big{font-size:32px;color:var(--sun)}#rank small{display:block;font-size:15px;overflow-wrap:anywhere}
+#rank .big{font-size:32px;color:var(--sun)}#rank small{display:block;font-size:16px;color:#ffe9a6;overflow-wrap:anywhere}
 #rank button{background:none;color:var(--snow);padding:0;font-size:22px}
 .neve ol{counter-reset:p}.neve ol li{counter-increment:p;padding:0 0 12px 40px;position:relative}
 .neve ol li::before{content:counter(p);position:absolute;left:0;font:400 24px/1.1 "Titan One",sans-serif;color:var(--red)}
@@ -69,11 +72,11 @@ ol{list-style:none;margin:0;padding:0}
  <div class="maq" id="maq"><div class="luz" id="l1"></div>
   <div class="rolos" id="rolos" role="img" aria-label="Nota 0"></div><div class="luz" id="l2"></div></div>
  <div id="status" role="status">Quem cantou?</div>
+ <div id="mus"><label for="musica">Qual música?</label><input class="campo" id="musica" maxlength="80" placeholder="Ex.: Evidências, Chitãozinho e Xororó" autocomplete="off" enterkeyhint="done"></div>
  <div class="pilha" id="preparo">
   <div class="gente" id="gente"></div>
   <div class="linha" id="novo" hidden><input class="campo" id="nome" maxlength="24" placeholder="Nome de quem vai cantar" aria-label="Nome de quem vai cantar"><button id="add">Incluir</button></div>
   <button class="alt" id="tirar" hidden></button>
-  <input class="campo" id="musica" maxlength="80" placeholder="Música (opcional)" aria-label="Música">
   <button class="go" id="gravar" hidden>Gravar aqui</button>
   <label class="go file" id="lfile"><span>Escolher a gravação</span><input type="file" id="arq" accept="audio/*,.m4a,.qta,.caf,.mp3,.wav,.aac,.mp4,.webm"></label>
   <button class="alt" id="manual">Já tenho a nota, só girar a roleta</button>
@@ -84,7 +87,7 @@ ol{list-style:none;margin:0;padding:0}
 </main>
 <div class="faixa"><div class="in"><h2>Placar da noite</h2><p style="margin:-6px 0 12px">Todo mundo com o link vê e alimenta este mesmo placar.</p><ol id="rank"></ol><p id="vazio">Ninguém cantou ainda. A primeira nota aparece aqui.</p><p id="rede" hidden>Sem conexão com o placar. As notas ficam guardadas neste celular e sobem quando a internet voltar.</p></div></div>
 <div class="neve"><div class="in"><h2>Como participar</h2>
-<ol><li>Toque no seu nome e em Gravar aqui quando a música começar. Permita o microfone.</li><li>Segure o celular perto da boca e longe da caixa de som, com a tela acesa.</li><li>No fim, toque em Parar e julgar e depois em Girar a roleta.</li></ol>
+<ol><li>Toque no seu nome, escreva a música e toque em Gravar aqui quando a música começar. Permita o microfone.</li><li>Segure o celular perto da boca e longe da caixa de som, com a tela acesa.</li><li>No fim, toque em Parar e julgar e depois em Girar a roleta.</li></ol>
 <h2 style="margin-top:24px">Se preferir o Gravador do iPhone</h2>
 <ol><li>Grave a música no app Gravador, com o celular perto de quem canta e longe da caixa de som.</li><li>Abra o menu da gravação (três pontos), toque em Compartilhar e em Salvar em Arquivos.</li><li>Volte aqui, toque em Escolher a gravação e pegue o arquivo.</li><li>Ligue o celular na caixa de som para todo mundo ouvir a roleta.</li></ol>
 <h2 style="margin-top:24px">O que a nota mede</h2>
@@ -119,9 +122,16 @@ $('tirar').onclick=()=>{api('cantores?nome=eq.'+encodeURIComponent(quem),{method
 function salvaGente(){gravarLS('jk-gente',gente);gravarLS('jk-quem',quem);pintaGente()}
 $('musica').oninput=()=>gravarLS('jk-musica',$('musica').value);
 
-function pintaRank(){const o=$('rank');o.textContent='';const s=[...shows].sort((a,b)=>b.nota-a.nota||a.t-b.t);
+let editando=null;const trocas=ler('jk-trocas',{});
+function salvaMusica(i,v){const x=shows.find(s=>s.id===i);if(x)x.musica=v;trocas[i]=v;gravarLS('jk-trocas',trocas);gravarLS('jk-shows',shows);mandaMusica(i)}
+const mandaMusica=i=>api('shows?id=eq.'+encodeURIComponent(i),{method:'PATCH',body:JSON.stringify({musica:trocas[i]})}).catch(()=>{});
+function pintaRank(){if(editando)return;const o=$('rank');o.textContent='';const s=[...shows].sort((a,b)=>b.nota-a.nota||a.t-b.t);
  s.forEach((x,i)=>{const li=document.createElement('li'),p=document.createElement('b'),n=document.createElement('div'),k=document.createElement('span'),d=document.createElement('button');
-  p.textContent=i+1+'º';n.textContent=x.nome;if(x.musica){const m=document.createElement('small');m.textContent=x.musica;n.append(m)}
+  p.textContent=i+1+'º';n.textContent=x.nome;
+  if(x.musica){const m=document.createElement('small');m.textContent=x.musica;n.append(m)}
+  else{const m=document.createElement('button');m.className='semmus';m.textContent='+ Colocar a música';m.onclick=()=>{editando=x.id;const l=document.createElement('div'),c=document.createElement('input'),b=document.createElement('button');l.className='linha';c.className='campo';c.maxLength=80;c.placeholder='Nome da música';c.setAttribute('aria-label','Música de '+x.nome);b.textContent='Salvar';
+   b.onclick=()=>{const v=c.value.trim();editando=null;if(v)salvaMusica(x.id,v);pintaRank()};c.onkeydown=e=>{if(e.key==='Enter')b.click()};l.append(c,b);m.replaceWith(l);c.focus()};n.append(m)}
+
   k.className='big';k.textContent=x.nota;d.textContent='×';d.setAttribute('aria-label','Apagar a nota de '+x.nome);let ok=0;
   d.onclick=()=>{if(!ok){ok=1;d.textContent='?';d.setAttribute('aria-label','Toque de novo para apagar');setTimeout(()=>{ok=0;d.textContent='×'},3000);return}apaga([x])};li.append(p,n,k,d);o.append(li)});
  $('vazio').hidden=!!s.length}
@@ -169,7 +179,10 @@ function fala(r){const o=$('fala');o.textContent='';const ab=document.createElem
  if(s!=null)linha('Melhor momento',`Perto de ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}, o trecho mais afinado da gravação.`);
  linha(r.crit[k[4]]<75?'O pior':'Onde dá para crescer',r.crit[k[4]]<75?sorteia(RUIM[k[4]]):`Seu ponto mais baixo foi ${NOMES[k[4]].toLowerCase()}, com ${r.crit[k[4]]}. Eu procurei defeito e quase não achei.`)}
 
-$('girar').onclick=()=>{if(ocupado||!atual)return;ocupado=true;Som.abrir();$('girar').hidden=true;$('maq').classList.add('gira');status('','Rufem os tambores');scrollTo({top:0,behavior:calmo?'auto':'smooth'});
+let semMus=false;
+$('girar').onclick=()=>{if(ocupado||!atual)return;
+ if(!$('musica').value.trim()&&!semMus){semMus=true;status('Que música foi essa?','Escreva o nome para entrar no placar, ou toque de novo para girar sem ela.');$('musica').focus();return}
+ semMus=false;$('musica').blur();$('mus').hidden=true;ocupado=true;Som.abrir();$('girar').hidden=true;$('maq').classList.add('gira');status('','Rufem os tambores');scrollTo({top:0,behavior:calmo?'auto':'smooth'});
  const alvo=atual.nota,D=calmo?1200:3500+45*alvo,t0=performance.now();let ult=-1,tb=0;
  (function q(t){const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-(1-p)**2.6,v=alvo*e,n=Math.floor(v+1e-6);
   if(p<1&&t-tb>75){Som.tambor();tb=t}
@@ -179,10 +192,10 @@ function fim(){const r=atual,x={id:Date.now().toString(36)+Math.floor(R()*1e6).t
  $('maq').classList.remove('gira');$('rolos').setAttribute('aria-label','Nota '+r.nota);
  Som.final(r.nota);fogos(r.nota);
  const lider=!shows.some(s=>s.nota>=x.nota);shows.push(x);gravarLS('jk-shows',shows);manda(x);pintaRank();
- status(`${x.nome}: ${r.nota}`,lider&&shows.length>1?'Nova liderança da noite!':'');
+ status(`${x.nome}: ${r.nota}`,(x.musica?`cantando ${x.musica}`:'')+(lider&&shows.length>1?(x.musica?' · ':'')+'Nova liderança da noite!':''));
  fala(r);$('barras').innerHTML=r.crit?Object.keys(NOMES).map(k=>`<div class="bar"><span>${NOMES[k]}</span><span>${r.crit[k]}</span><div><i style="width:${r.crit[k]}%"></i></div></div>`).join(''):'';
  $('res').hidden=false;ocupado=false}
-$('prox').onclick=()=>{atual=null;quem=null;gravarLS('jk-quem',null);$('musica').value='';gravarLS('jk-musica','');mostra(0);$('rolos').setAttribute('aria-label','Nota 0');$('res').hidden=true;$('preparo').hidden=false;pintaGente();scrollTo({top:0})};
+$('prox').onclick=()=>{atual=null;quem=null;gravarLS('jk-quem',null);$('musica').value='';gravarLS('jk-musica','');mostra(0);$('rolos').setAttribute('aria-label','Nota 0');$('mus').hidden=false;$('res').hidden=true;$('preparo').hidden=false;pintaGente();scrollTo({top:0})};
 
 // Fogos
 const cv=$('fx'),cx=cv.getContext('2d');let P=[],rodando=false;
@@ -216,12 +229,13 @@ function avisa(t){$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(
 async function sincroniza(){if(lendo||document.hidden)return;lendo=true;
  try{const antes=new Set(shows.map(x=>x.id)),[d,g]=await Promise.all([api('shows?select=id,nome,musica,nota,criado'),api('cantores?select=nome&order=criado')]);
   $('rede').hidden=true;
+  for(const x of d)if(x.id in trocas){if(x.musica===trocas[x.id]){delete trocas[x.id];gravarLS('jk-trocas',trocas)}else mandaMusica(x.id)}
   for(const x of d)if(apagados.includes(x.id))tira(x.id);
-  const vivos=d.filter(x=>!apagados.includes(x.id)).map(x=>({id:x.id,nome:x.nome,musica:x.musica,nota:x.nota,t:Date.parse(x.criado),ok:1})),ids=new Set(vivos.map(x=>x.id));
+  const vivos=d.filter(x=>!apagados.includes(x.id)).map(x=>({id:x.id,nome:x.nome,musica:trocas[x.id]??x.musica,nota:x.nota,t:Date.parse(x.criado),ok:1})),ids=new Set(vivos.map(x=>x.id));
   const pend=shows.filter(x=>!ids.has(x.id)&&(!x.ok||!antes.has(x.id)));
-  if(conhecidos)for(const x of vivos)if(!antes.has(x.id)&&!conhecidos.has(x.id))avisa(`${x.nome} tirou ${x.nota}!`);
+  if(conhecidos)for(const x of vivos)if(!antes.has(x.id)&&!conhecidos.has(x.id))avisa(`${x.nome} tirou ${x.nota}${x.musica?' com '+x.musica:''}!`);
   conhecidos=ids;shows=[...vivos,...pend];gravarLS('jk-shows',shows);pend.forEach(x=>{if(!x.ok)manda(x)});
-  const j=JSON.stringify(shows.map(x=>x.id));if(j!==sincroniza.j){sincroniza.j=j;pintaRank()}
+  const j=JSON.stringify(shows.map(x=>[x.id,x.musica]));if(j!==sincroniza.j&&!editando){sincroniza.j=j;pintaRank()}
   const n=g.map(x=>x.nome);if(n.length&&JSON.stringify(n)!==JSON.stringify(gente)){gente=n;if(quem&&!ocupado&&!atual&&!n.includes(quem)&&!novos.includes(quem))quem=null;gravarLS('jk-gente',gente);pintaGente()}
  }catch{$('rede').hidden=false}finally{lendo=false}}
 setInterval(sincroniza,4000);document.addEventListener('visibilitychange',sincroniza);
