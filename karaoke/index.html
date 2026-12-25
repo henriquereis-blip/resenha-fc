@@ -239,16 +239,16 @@ function roleta(){$('maq').classList.add('gira');status('','Rufem os tambores');
   if(p<1&&t-tb>75){Som.tambor();tb=t}
   if(n!==ult){ult=n;Som.tique(n/100)}
   mostra(p<1?v:alvo);p<1?requestAnimationFrame(q):fim()})(t0)}
-function fim(){const r=atual,x={id:Date.now().toString(36)+Math.floor(R()*1e6).toString(36),nome:quem,musica:$('musica').value.trim(),nota:r.nota,t:Date.now()};
+function fim(){const r=atual,x={id:r.id||Date.now().toString(36)+Math.floor(R()*1e6).toString(36),nome:quem,musica:$('musica').value.trim(),nota:r.nota,t:Date.now()};
  $('maq').classList.remove('gira');$('rolos').setAttribute('aria-label','Nota '+r.nota);
  Som.final(r.nota);fogos(r.nota);
- const lider=!shows.some(s=>s.nota>=x.nota);shows.push(x);gravarLS('jk-shows',shows);manda(x);pintaRank();
+ const lider=!shows.some(s=>s.nota>=x.nota);if(!shows.some(s=>s.id===x.id)){shows.push(x);gravarLS('jk-shows',shows);manda(x)}pintaRank();
  status(`${x.nome}: ${r.nota}`,(x.musica?`cantando ${x.musica}`:'')+(lider&&shows.length>1?(x.musica?' · ':'')+'Nova liderança da noite!':''));
  fala(r);setTimeout(()=>narra(`${r.nota}!`),500);
  $('selo').textContent=FASE.find(f=>r.nota>=f[0])[1]+(r.cadeiras!=null?` · ${r.cadeiras} de 3 cadeiras`:'');const barra=(n,v,c='')=>`<div class="bar ${c}"><span>${n}</span><span>${v}</span><div><i style="width:${v}%"></i></div></div>`;
  if(r.crit){const e=extras(r.medidas);$('barras').innerHTML='<h3>Valem nota</h3><p class="nota">Os cinco critérios da nota final.</p>'+Object.keys(NOMES).map(k=>barra(NOMES[k],r.crit[k])).join('')+'<h3>Raio X da voz</h3><p class="nota">Medidas extras do áudio, mostradas em separado.</p>'+Object.keys(EXTRAS).map(k=>barra(EXTRAS[k],e[k],'extra')).join('')}else $('barras').innerHTML='';
  $('res').hidden=false;ocupado=false}
-$('prox').onclick=()=>{atual=null;quem=null;gravarLS('jk-quem',null);$('musica').value='';gravarLS('jk-musica','');mostra(0);$('rolos').setAttribute('aria-label','Nota 0');$('mus').hidden=false;$('res').hidden=true;$('preparo').hidden=false;pintaGente();scrollTo({top:0})};
+$('prox').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname);atual=null;quem=null;gravarLS('jk-quem',null);$('musica').value='';gravarLS('jk-musica','');mostra(0);$('rolos').setAttribute('aria-label','Nota 0');$('mus').hidden=false;$('res').hidden=true;$('preparo').hidden=false;pintaGente();scrollTo({top:0})};
 
 // Fogos
 const cv=$('fx'),cx=cv.getContext('2d');let P=[],rodando=false;
@@ -292,5 +292,10 @@ async function sincroniza(){if(lendo||document.hidden)return;lendo=true;
   const n=g.map(x=>x.nome);if(n.length&&JSON.stringify(n)!==JSON.stringify(gente)){gente=n;if(quem&&!ocupado&&!atual&&!n.includes(quem)&&!novos.includes(quem))quem=null;gravarLS('jk-gente',gente);pintaGente()}
  }catch{$('rede').hidden=false}finally{lendo=false}}
 setInterval(sincroniza,4000);document.addEventListener('visibilitychange',sincroniza);
-pintaGente();pintaRank();sincroniza();
+// Apresentação já analisada: o endereço com #nome abre pronto para girar.
+async function preparada(){const h=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(h)||ocupado)return;
+ try{const q=await fetch(`prontas/${h}.json`,{cache:'no-store'});if(!q.ok)throw 0;const d=await q.json();if(ocupado)return;quem=d.nome;$('musica').value=d.musica;pronto(d)}
+ catch{status('Não achei essa apresentação','Confira a internet e abra o link de novo.')}}
+addEventListener('hashchange',preparada);
+pintaGente();pintaRank();sincroniza();preparada();
 }</script></body></html>
